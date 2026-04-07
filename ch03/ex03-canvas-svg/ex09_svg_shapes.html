@@ -1,0 +1,89 @@
+<!-- 기본 SVG 도형들 -->
+<svg width="600" height="300" viewBox="0 0 600 300"
+xmlns="http://www.w3.org/2000/svg">
+
+<!-- 사각형 -->
+<rect x="10" y="10" width="100" height="80"
+fill="#3498db" stroke="#2980b9" stroke-width="2" rx="8" ry="8"/>
+
+<!-- 원 -->
+<circle cx="190" cy="50" r="45"
+fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+
+<!-- 타원 -->
+<ellipse cx="310" cy="50" rx="70" ry="35"
+fill="#27ae60" opacity="0.8"/>
+
+<!-- 직선 -->
+<line x1="400" y1="10" x2="580" y2="90"
+stroke="#8e44ad" stroke-width="3" stroke-dasharray="8,4"/>
+
+<!-- 다각선(polyline) -->
+<polyline points="10,120 80,160 150,130 220,170 290,140"
+fill="none" stroke="#f39c12" stroke-width="2.5"/>
+
+<!-- 닫힌 다각형(polygon): 삼각형 -->
+<polygon points="350,180 420,120 490,180"
+fill="#1abc9c" stroke="#16a085" stroke-width="2"/>
+
+<!-- path: 자유 곡선 명령어 -->
+<!-- M=moveto, L=lineto, H=horizontal, V=vertical -->
+<!-- C=cubic bezier, Q=quadratic bezier, A=arc, Z=closepath -->
+<path d="M 510,180 L 560,120 L 590,150 Q 600,180 570,200 Z"
+fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+
+<!-- 텍스트 -->
+<text x="300" y="250" font-family="나눔고딕" font-size="20"
+fill="#2c3e50" text-anchor="middle" font-weight="bold">
+SVG 기본 도형 예제
+</text>
+
+<!-- tspan으로 일부 강조 -->
+<text x="10" y="280" font-size="14" fill="#555">
+안녕하세요
+<tspan fill="#e74c3c" font-weight="bold">SVG</tspan>
+세계에 오신 것을 환영합니다.
+</text>
+</svg>
+
+<!-- 그라디언트와 필터를 활용한 고급 SVG -->
+<svg width="300" height="200" viewBox="0 0 300 200">
+<defs>
+<!-- 선형 그라디언트 -->
+<linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%"   stop-color="#3498db" stop-opacity="1"/>
+<stop offset="100%" stop-color="#9b59b6" stop-opacity="1"/>
+</linearGradient>
+
+<!-- 방사형 그라디언트 -->
+<radialGradient id="grad2" cx="50%" cy="50%" r="50%">
+<stop offset="0%"   stop-color="#f1c40f"/>
+<stop offset="100%" stop-color="#e74c3c"/>
+</radialGradient>
+
+<!-- 드롭 섀도 필터 -->
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+<feDropShadow dx="4" dy="4" stdDeviation="4"
+flood-color="rgba(0,0,0,0.3)"/>
+</filter>
+
+<!-- 블러 필터 -->
+<filter id="blur">
+<feGaussianBlur in="SourceGraphic" stdDeviation="3"/>
+</filter>
+
+<!-- 클리핑 패스 -->
+<clipPath id="circleClip">
+<circle cx="230" cy="100" r="60"/>
+</clipPath>
+</defs>
+
+<!-- 그라디언트 적용 -->
+<rect x="10" y="20" width="120" height="80"
+fill="url(#grad1)" filter="url(#shadow)" rx="10"/>
+<circle cx="220" cy="80" r="60" fill="url(#grad2)"/>
+
+<!-- 클리핑으로 이미지 원형으로 자르기 -->
+<image href="images/profile.jpg" x="170" y="40"
+width="120" height="120" clip-path="url(#circleClip)"/>
+</svg>

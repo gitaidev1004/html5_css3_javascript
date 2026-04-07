@@ -1,0 +1,508 @@
+/* ============================================================
+   Chapter 5 - Section 5.2
+   ============================================================ */
+
+/* ============================================================
+   Grid 컨테이너 기본 속성·fr·minmax 예제
+   ============================================================ */
+
+/* ── Grid 기본 구조 예제 ── */
+
+/* 3열 균등 그리드 */
+
+.grid-3col {
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* 또는 repeat(3, 1fr) */
+  gap: 20px;
+
+}
+
+/* 12열 시스템 그리드 (Bootstrap 방식) */
+
+.grid-12 {
+
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+
+}
+
+.col-4 { grid-column: span 4; } /* 12열 중 4열 차지 (1/3 너비) */
+
+.col-8 { grid-column: span 8; } /* 12열 중 8열 차지 (2/3 너비) */
+
+.col-12 { grid-column: span 12; } /* 전체 너비 */
+
+/* 픽셀 + fr 혼합 */
+
+.mixed-grid {
+
+  display: grid;
+  grid-template-columns: 200px 1fr 300px;
+  /* 왼쪽 200px 고정, 가운데 유동, 오른쪽 300px 고정 */
+
+}
+
+/* 행 트랙 크기 지정 */
+
+.with-rows {
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 80px auto 60px;
+  /* 1행: 80px, 2행: 콘텐츠 크기, 3행: 60px */
+
+}
+
+/* 암묵적 그리드 트랙 */
+
+.auto-rows {
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(120px, auto);
+  /* 명시적 행 없이 모든 행이 최소 120px */
+  gap: 16px;
+
+}
+
+/* fr 단위 이해 */
+
+.fr-demo {
+
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  /* 전체 공간을 4등분: 왼쪽 1/4, 가운데 2/4, 오른쪽 1/4 */
+
+}
+
+/* minmax(): 최소 최대 크기 */
+
+.minmax-demo {
+
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 2fr minmax(150px, 300px);
+
+}
+
+/* ============================================================
+   Grid 영역 배치 --- grid-column·row·template-areas·dense
+   ============================================================ */
+
+/* ── grid-column / grid-row 배치 ── */
+
+.container {
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 120px);
+  gap: 16px;
+
+}
+
+/* 라인 번호로 지정 */
+
+.item-a {
+
+  grid-column: 1 / 3; /* 1번 라인 ~ 3번 라인 (2열 차지) */
+  grid-row: 1 / 2; /* 1번 라인 ~ 2번 라인 (1행 차지) */
+
+}
+
+.item-b {
+
+  grid-column: 3 / 5; /* 3~5 (2열) */
+  grid-row: 1 / 3; /* 1~3 (2행) */
+
+}
+
+/* span: 차지할 트랙 수로 지정 */
+
+.item-c {
+
+  grid-column: span 2; /* 현재 위치에서 2열 차지 */
+  grid-row: span 2; /* 현재 위치에서 2행 차지 */
+
+}
+
+/* 음수 라인 번호: 끝에서 거꾸로 */
+
+.full-width {
+
+  grid-column: 1 / -1; /* 전체 열 차지 (끝 라인이 -1) */
+
+}
+
+/* ── 라인 이름 지정 ── */
+
+.named-lines {
+
+  display: grid;
+  grid-template-columns:
+  [sidebar-start] 260px
+  [sidebar-end content-start] 1fr
+  [content-end];
+
+}
+
+.sidebar { grid-column: sidebar-start / sidebar-end; }
+
+.content { grid-column: content-start / content-end; }
+
+/* ── grid-template-areas: 이름으로 영역 배치 ── */
+
+.page-layout {
+
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--nav-h) 1fr auto;
+  grid-template-areas:
+  'header header'
+  'sidebar main'
+  'sidebar footer';
+  min-height: 100vh;
+  gap: 0;
+
+}
+
+.page-header { grid-area: header; }
+
+.page-sidebar { grid-area: sidebar; }
+
+.page-main { grid-area: main; }
+
+.page-footer { grid-area: footer; }
+
+/* 잡지 레이아웃 */
+
+.magazine {
+
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 200px 200px 150px;
+  grid-template-areas:
+  'hero hero hero aside aside aside'
+  'a a b b c c '
+  'foot foot foot foot foot foot';
+  gap: 12px;
+
+}
+
+.hero { grid-area: hero; background: #2c3e50; }
+
+.aside { grid-area: aside; }
+
+.card-a { grid-area: a; }
+
+.card-b { grid-area: b; }
+
+.card-c { grid-area: c; }
+
+.foot { grid-area: foot; }
+
+/* ── dense 배치: 빈 칸 채우기 ── */
+
+.masonry-like {
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 80px;
+  grid-auto-flow: dense; /* 빈 자리에 작은 아이템 채움 */
+  gap: 8px;
+
+}
+
+.item--tall { grid-row: span 2; }
+
+.item--wide { grid-column: span 2; }
+
+.item--large { grid-column: span 2; grid-row: span 2; }
+
+/* ============================================================
+   반응형 Grid --- auto-fill·auto-fit·minmax·subgrid
+   ============================================================ */
+
+/* ── auto-fill vs auto-fit ── */
+
+/* auto-fill: 빈 트랙 유지 (컨테이너 공간 채움) */
+
+.auto-fill {
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  /* 아이템 3개, 컨테이너 1000px → 5열 생성, 2열은 빈 트랙 */
+
+}
+
+/* auto-fit: 빈 트랙 접힘 (아이템이 공간 차지) */
+
+.auto-fit {
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  /* 아이템 3개, 컨테이너 1000px → 3개가 1fr씩 균등 분배 */
+
+}
+
+/* 가장 많이 쓰는 반응형 그리드 패턴 */
+
+.responsive-grid {
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px),
+  1fr));
+  gap: 20px;
+  /* min(100%, 280px): 컨테이너보다 크면 100%, 아니면 280px */
+  /* 뷰포트 변화에 따라 1~N열 자동 조절. 미디어 쿼리 불필요 */
+
+}
+
+/* 열 수 고정 반응형 */
+
+.fixed-col-responsive {
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 기본: 4열 */
+  gap: 16px;
+
+}
+
+@media (max-width: 1024px) {
+
+  .fixed-col-responsive { grid-template-columns: repeat(3, 1fr); }
+
+}
+
+@media (max-width: 768px) {
+
+  .fixed-col-responsive { grid-template-columns: repeat(2, 1fr); }
+
+}
+
+@media (max-width: 480px) {
+
+  .fixed-col-responsive { grid-template-columns: 1fr; }
+
+}
+
+/* 비대칭 반응형 레이아웃 */
+
+.asymmetric {
+
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+
+}
+
+@media (max-width: 768px) {
+
+  .asymmetric { grid-template-columns: 1fr; }
+
+}
+
+/* ── 이미지 갤러리 그리드 ── */
+
+.gallery {
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: 240px;
+  grid-auto-flow: dense;
+  gap: 8px;
+
+}
+
+.gallery__item { overflow: hidden; border-radius: 8px; }
+
+.gallery__item img {
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .3s;
+
+}
+
+.gallery__item:hover img { transform: scale(1.05); }
+
+.gallery__item--wide { grid-column: span 2; }
+
+.gallery__item--tall { grid-row: span 2; }
+
+.gallery__item--large { grid-column: span 2; grid-row: span 2; }
+
+/* ── subgrid ── (최신 CSS, Chrome 117+, Firefox 71+) */
+
+.parent-grid {
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+}
+
+.child-subgrid {
+
+  grid-column: span 3; /* 부모 3열 모두 차지 */
+  display: grid;
+  grid-template-columns: subgrid; /* 부모 그리드 라인 상속 */
+
+}
+
+/* ============================================================
+   5.2 실전 --- Grid 대시보드·잡지 레이아웃 완성
+   ============================================================ */
+
+/* 5.2 실전: CSS Grid 반응형 대시보드 레이아웃 */
+
+:root {
+
+  --header-h: 60px;
+  --sidebar-w: 240px;
+  --gap: 20px;
+  --radius: 10px;
+
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0;
+padding: 0; }
+
+/* ── 전체 페이지 그리드 ── */
+
+.app {
+
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--header-h) 1fr;
+  grid-template-areas:
+  'sidebar header'
+  'sidebar main';
+  min-height: 100vh;
+
+}
+
+.app__header { grid-area: header; position: sticky; top: 0;
+z-index: 10; }
+
+.app__sidebar { grid-area: sidebar; position: sticky; top: 0;
+height: 100vh; }
+
+.app__main { grid-area: main; padding: var(--gap); overflow-y:
+auto; }
+
+/* ── 대시보드 내부 그리드 ── */
+
+.dashboard-grid {
+
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: auto;
+  gap: var(--gap);
+
+}
+
+/* 12열 기반 영역 배치 */
+
+.stat-cards { grid-column: 1 / -1; } /* 전체 너비 */
+
+.chart-main { grid-column: span 8; } /* 8/12 = 2/3 너비 */
+
+.chart-side { grid-column: span 4; } /* 4/12 = 1/3 너비 */
+
+.table-section{ grid-column: 1 / -1; } /* 전체 너비 */
+
+/* ── 통계 카드 내부 그리드 ── */
+
+.stat-cards {
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--gap);
+
+}
+
+.stat-card {
+
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 4px 12px;
+
+}
+
+.stat-card__label { grid-column: 1; grid-row: 1; font-size:12px;
+color:#888; }
+
+.stat-card__value { grid-column: 1; grid-row: 2; font-size:1.8rem;
+font-weight:bold; }
+
+.stat-card__icon { grid-column: 2; grid-row: 1 / 3;
+align-self:center;
+
+  font-size:2rem; opacity:.6; }
+
+.stat-card__trend { grid-column: 1; font-size:11px; color:#27ae60;
+}
+
+/* ── 잡지형 뉴스 그리드 ── */
+
+.news-grid {
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: minmax(200px, auto);
+  gap: 16px;
+
+}
+
+.news-grid .featured {
+
+  grid-column: span 2;
+  grid-row: span 2;
+
+}
+
+/* ── 반응형 조정 ── */
+
+@media (max-width: 1100px) {
+
+  .chart-main { grid-column: 1 / -1; }
+  .chart-side { grid-column: 1 / -1; }
+
+}
+
+@media (max-width: 768px) {
+
+  /* 전체 페이지를 단일 열로 */
+  .app {
+  grid-template-columns: 1fr;
+  grid-template-rows: var(--header-h) 1fr auto;
+  grid-template-areas:
+  'header'
+  'main'
+  'sidebar';
+  }
+  .app__sidebar {
+  position: static;
+  height: auto;
+  display: none; /* 모바일에서 숨김 */
+  }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-grid .featured { grid-column: 1; grid-row: auto; }
+
+}
+
+@media (max-width: 480px) {
+
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+
+}

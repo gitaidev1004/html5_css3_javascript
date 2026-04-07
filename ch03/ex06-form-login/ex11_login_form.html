@@ -1,0 +1,51 @@
+<!-- ===================================================
+Inkscape로 만든 SVG를 HTML에 적용하는 워크플로
+=================================================== -->
+
+<!-- 1단계: Inkscape에서 SVG 내보내기 -->
+<!--
+파일 → 다른 이름으로 저장 → 'Inkscape SVG' 또는 '일반 SVG'
+'일반 SVG'를 선택하면 Inkscape 전용 메타데이터가 제거됩니다.
+-->
+
+<!-- 2단계: SVGO로 최적화 (Node.js 설치 필요) -->
+<!-- npm install -g svgo -->
+<!-- svgo input.svg -o output.min.svg --multipass -->
+<!-- 일반적으로 50~70% 파일 크기 감소 -->
+
+<!-- 3단계: 최적화된 SVG를 HTML에 적용하는 3가지 방법 -->
+
+<!-- 방법 A: 인라인 SVG (CSS·JS 완전 제어 가능, HTTP 요청 없음) -->
+<div class="icon">
+<!-- 최적화된 SVG 코드를 직접 붙여넣기 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"
+width="48" height="48" aria-label="HTML5 로고" role="img">
+<polygon points="10,0 90,0 82,90 50,100 18,90"
+fill="#e44d26"/>
+<polygon points="50,8 50,92.5 74,85.5 80,20"
+fill="#f16529"/>
+<text x="50" y="68" font-size="40" fill="white"
+text-anchor="middle" font-weight="bold">5</text>
+</svg>
+</div>
+
+<!-- 방법 B: <img> 태그로 외부 SVG 파일 참조 (DOM 제어 불가) -->
+<img src="images/logo.svg" alt="회사 로고" width="120" height="40">
+
+<!-- 방법 C: CSS background-image로 SVG 사용 -->
+<style>
+.icon-logo {
+width: 120px;
+height: 40px;
+background-image: url('images/logo.svg');
+background-size: contain;
+background-repeat: no-repeat;
+}
+</style>
+<div class="icon-logo" role="img" aria-label="회사 로고"></div>
+
+<!-- 방법 D: <object> 태그 (외부 파일, 일부 CSS·JS 제어 가능) -->
+<object type="image/svg+xml" data="images/logo.svg"
+width="120" height="40">
+<img src="images/logo.png" alt="회사 로고 (대체)">
+</object>

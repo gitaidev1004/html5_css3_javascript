@@ -1,0 +1,428 @@
+/* ============================================================
+   4.4 박스 모델 - margin, padding, border, box-sizing, border-radius
+   ============================================================ */
+
+/* ── margin 예제 ── */
+
+/* 단축 속성 */
+.m-all  { margin: 16px; }               /* 상하좌우 16px */
+.m-v-h  { margin: 16px 24px; }          /* 상하 16px, 좌우 24px */
+.m-t-h-b{ margin: 10px 24px 20px; }     /* 상 10, 좌우 24, 하 20 */
+.m-trbl { margin: 10px 20px 30px 40px; }/* 상 우 하 좌 순서 */
+
+/* 가운데 정렬 */
+.center-block {
+  width: 600px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  /* 또는 단축: margin: 0 auto; */
+}
+
+/* 음수 마진: 요소를 겹치거나 끌어당김 */
+.pull-up   { margin-top: -20px; }
+.bleed-left{ margin-left: -24px; } /* 부모 padding 넘어서기 */
+
+/* 마진 상쇄(Collapse) 예제 */
+/* h1의 margin-bottom: 24px + p의 margin-top: 16px = 실제 간격 24px (큰 쪽) */
+h1 { margin-bottom: 24px; }
+p  { margin-top: 16px; }
+
+/* 마진 상쇄 해결 방법 */
+.no-collapse-flex    { display: flex; flex-direction: column; } /* flex 컨테이너 */
+.no-collapse-padding { padding-top: 1px; }                      /* 부모에 padding 추가 */
+.no-collapse-border  { border-top: 1px solid transparent; }     /* 테두리 추가 */
+.no-collapse-overflow{ overflow: hidden; }                       /* overflow 설정 */
+
+/* CSS 논리 속성 (방향 독립적) */
+.logical-margin {
+  margin-block: 16px;  /* 블록 방향 (기본: 상하) */
+  margin-inline: 24px; /* 인라인 방향 (기본: 좌우) */
+}
+
+
+/* ── padding 예제 ── */
+
+/* 단축 속성: 마진과 동일한 1~4값 패턴 */
+.p-all  { padding: 20px; }
+.p-v-h  { padding: 12px 24px; }
+.p-trbl { padding: 10px 20px 15px 20px; }
+
+/* 버튼 패딩 */
+.btn {
+  padding: 10px 24px;
+  /* 클릭 영역이 텍스트보다 넓어져 터치 친화적 */
+}
+
+/* 비율 유지 박스 (패딩 트릭) */
+.aspect-16-9 {
+  width: 100%;
+  padding-bottom: 56.25%; /* 9/16 = 56.25% */
+  height: 0;
+  position: relative;
+}
+
+.aspect-16-9 > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* aspect-ratio 속성 (최신 CSS --- 패딩 트릭 대체) */
+.video-wrapper {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* padding으로 접근성 있는 클릭 영역 확장 */
+nav a {
+  display: block;
+  padding: 12px 16px; /* 링크 영역을 패딩으로 확장 */
+  /* min-height: 44px; 터치 최소 크기 */
+}
+
+/* CSS 논리 속성 */
+.logical-padding {
+  padding-block: 16px;  /* 상하 패딩 */
+  padding-inline: 24px; /* 좌우 패딩 */
+}
+
+
+/* ── border 스타일 예제 ── */
+
+/* 기본 단축 속성 */
+.border-solid  { border: 2px solid #2c3e50; }
+.border-dashed { border: 2px dashed #3498db; }
+.border-dotted { border: 2px dotted #e74c3c; }
+.border-double { border: 4px double #27ae60; }
+.border-none   { border: none; }
+
+/* 방향별 테두리 */
+.border-top-only    { border: none; border-top: 3px solid #2c3e50; }
+.border-bottom-only { border: none; border-bottom: 3px solid #3498db; }
+
+.border-left-accent {
+  border: 1px solid #dee2e6;
+  border-left: 4px solid #e74c3c; /* 왼쪽 강조 */
+}
+
+/* 방향별 세부 속성 */
+.mixed-border {
+  border-top-width: 3px;
+  border-top-style: solid;
+  border-top-color: #e74c3c;
+  border-right-width: 1px;
+  border-right-style: dashed;
+  border-right-color: #ccc;
+  border-bottom-width: 2px;
+  border-bottom-style: dotted;
+  border-bottom-color: #3498db;
+  border-left-width: 0;
+  border-left-style: none;
+}
+
+/* 테두리로 삼각형 만들기 */
+.triangle-up {
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 30px solid #e74c3c;
+}
+
+.triangle-right {
+  width: 0;
+  height: 0;
+  border-top: 20px solid transparent;
+  border-bottom: 20px solid transparent;
+  border-left: 30px solid #3498db;
+}
+
+/* border-image: 그라디언트 테두리 */
+.gradient-border {
+  border: 3px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #3498db, #e74c3c) border-box;
+}
+/* 설명: padding-box에 흰 배경, border-box에 그라디언트 → 테두리만 그라디언트 효과 */
+
+/* 애니메이션 테두리 */
+@keyframes borderDance {
+  from { border-color: #3498db; }
+  to   { border-color: #e74c3c; }
+}
+
+.animated-border {
+  border: 2px solid #3498db;
+  animation: borderDance 1s ease-in-out infinite alternate;
+}
+
+
+/* ── box-sizing --- content-box vs border-box 비교·전역 설정 ── */
+
+/* content-box (기본값): 실제 크기 = 200 + 40 + 4 = 244px */
+.content-box {
+  box-sizing: content-box;
+  width: 200px;
+  padding: 20px;       /* 좌우 각 20px */
+  border: 2px solid;   /* 좌우 각 2px */
+  /* 화면 표시 너비: 244px (의도보다 커짐!) */
+}
+
+/* border-box: 실제 크기 = 200px (padding·border 포함) */
+.border-box {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 2px solid;
+  /* 화면 표시 너비: 정확히 200px */
+  /* content 영역: 200 - 40 - 4 = 156px */
+}
+
+/* 현대 CSS 초기화: 전체에 border-box 적용 (권장) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 100% 너비 + 패딩 문제 해결 */
+input {
+  box-sizing: border-box;
+  width: 100%; /* 부모 너비를 정확히 채움 */
+  padding: 10px 12px; /* 패딩이 있어도 100% 유지 */
+}
+
+/* 상속 패턴 (컴포넌트 라이브러리에서 유용) */
+html { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+/* 컴포넌트가 box-sizing을 명시적으로 바꿀 수 있음 */
+
+
+/* ── border-radius --- 모서리 둥글기·타원·불규칙 도형·말풍선 ── */
+
+/* 모든 모서리 동일 */
+.round-4  { border-radius: 4px; }
+.round-8  { border-radius: 8px; }
+.round-50 { border-radius: 50%; } /* 원(정사각형일 때) */
+.pill     { border-radius: 9999px; } /* 필 모양 */
+
+/* 2값: 대각선 방향 */
+.r-diag { border-radius: 8px 20px; }
+/* 좌상+우하: 8px, 우상+좌하: 20px */
+
+/* 4값: 각 모서리 개별 (좌상 → 우상 → 우하 → 좌하 시계 방향) */
+.r-each { border-radius: 4px 8px 12px 16px; }
+
+/* 개별 속성 */
+.r-corners {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 0;
+}
+
+/* 타원형 모서리 (가로/세로 반지름 다르게) */
+.r-ellipse { border-radius: 50% / 20%; }
+/* 가로 반지름 50%, 세로 반지름 20% */
+
+.leaf {
+  border-radius: 50% 0 50% 0;
+  /* 나뭇잎 모양: 좌상·우하 50%, 우상·좌하 0 */
+}
+
+.blob {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  /* 불규칙 유기체 모양 */
+}
+
+/* 대화 말풍선 (::after + 삼각형 + border-radius) */
+.speech-bubble {
+  position: relative;
+  background: #2c3e50;
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -14px;
+  left: 20px;
+  border-width: 14px 10px 0;
+  border-style: solid;
+  border-color: #2c3e50 transparent transparent;
+}
+
+/* CSS 도형 모음 */
+.circle  { width: 100px; height: 100px; border-radius: 50%; }
+.stadium { width: 200px; height: 60px; border-radius: 30px; }
+.squircle {
+  width: 100px; height: 100px;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+
+/* ============================================================
+   4.4 종합 실습 --- 박스 모델 카드·버튼·입력필드·뱃지 컴포넌트
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --card-radius: 12px;
+  --card-shadow: 0 4px 20px rgba(0,0,0,.1);
+  --card-border: 1px solid #dee2e6;
+  --card-padding: 24px;
+  --c-primary: #2c3e50;
+  --c-accent: #3498db;
+  --c-danger: #e74c3c;
+  --c-success: #27ae60;
+}
+
+/* 카드 기본 */
+.card {
+  background: #fff;
+  border: var(--card-border);
+  border-radius: var(--card-radius);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+  /* 콘텐츠가 border-radius 밖으로 삐져나가지 않음 */
+}
+
+/* 카드 헤더: 좌측 강조 테두리 */
+.card__header {
+  padding: var(--card-padding);
+  border-bottom: var(--card-border);
+  border-left: 4px solid var(--c-accent);
+  background: #f8f9fa;
+}
+
+/* 카드 본문 */
+.card__body {
+  padding: var(--card-padding);
+  margin: 0; /* 블록 기본 마진 제거 */
+}
+
+/* 카드 본문 단락 마진 상쇄 방지 */
+.card__body > * + * {
+  margin-top: 1em; /* 형제 요소 사이 간격 */
+}
+
+/* 카드 푸터 */
+.card__footer {
+  padding: 16px var(--card-padding);
+  border-top: var(--card-border);
+  background: #f8f9fa;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 카드 이미지 --- padding 없이 꽉 채움 */
+.card__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  /* margin: 0; --- 이미지 하단 공백 제거 */
+}
+
+/* 뱃지 --- padding으로 내부 여백, border-radius로 둥근 모양 */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;   /* 필 모양 */
+  font-size: 12px;
+  font-weight: bold;
+  border: 1px solid transparent;
+}
+
+.badge--primary { background: var(--c-primary); color: #fff; }
+.badge--outline {
+  background: transparent;
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+/* 버튼 --- box-sizing, border, padding, border-radius 종합 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+  min-height: 44px; /* 접근성 최소 터치 크기 */
+}
+
+.btn-primary {
+  background: var(--c-primary);
+  color: #fff;
+  border-color: var(--c-primary);
+}
+
+.btn-primary:hover {
+  background: #3d5166;
+  border-color: #3d5166;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--c-accent);
+  border-color: var(--c-accent);
+}
+
+.btn-outline:hover {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+/* 그라디언트 border 버튼 */
+.btn-gradient-border {
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #3498db, #e74c3c) border-box;
+  border: 2px solid transparent;
+  color: #333;
+}
+
+/* 입력 필드 --- 포커스 border 강조 */
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .2s;
+}
+
+.input:focus      { border-color: var(--c-accent); }
+.input.is-error   { border-color: var(--c-danger); }
+.input.is-success { border-color: var(--c-success); }
+
+/* 텍스트 말풍선 */
+.bubble {
+  position: relative;
+  background: var(--c-primary);
+  color: #fff;
+  border-radius: 16px 16px 16px 0;
+  padding: 10px 16px;
+  display: inline-block;
+  margin-bottom: 12px;
+  max-width: 280px;
+}
+
+.bubble.mine {
+  background: var(--c-accent);
+  border-radius: 16px 16px 0 16px;
+  margin-left: auto;
+}

@@ -1,0 +1,114 @@
+/* 크로스 미디어 CSS 종합 예제 */
+
+/* ── 1. 모바일 퍼스트 반응형 레이아웃 */
+/* 기본값: 모바일 (320px~) */
+.container {
+width: 100%;
+padding: 0 16px;
+margin: 0 auto;
+}
+.grid { display: flex; flex-direction: column; gap: 16px; }
+
+/* 태블릿 (768px~) */
+@media (min-width: 48em) {
+.container { padding: 0 24px; }
+.grid { flex-direction: row; flex-wrap: wrap; }
+.grid > * { flex: 1 1 calc(50% - 8px); }
+}
+
+/* 데스크톱 (1024px~) */
+@media (min-width: 64em) {
+.container { max-width: 1200px; padding: 0 32px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 와이드 (1440px~) */
+@media (min-width: 90em) {
+.container { max-width: 1400px; }
+}
+
+/* ── 2. 다크 모드 */
+:root {
+--bg:    #ffffff;
+--text:  #1a1a2e;
+--card:  #f8f9fa;
+--border:#dee2e6;
+--accent:#3498db;
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg:    #1a1a2e;
+--text:  #e0e0e0;
+--card:  #16213e;
+--border:#2c3e50;
+--accent:#5dade2;
+}
+}
+body  { background: var(--bg); color: var(--text); }
+.card { background: var(--card); border: 1px solid var(--border); }
+
+/* ── 3. 터치 기기 vs 마우스 기기 */
+/* hover 가능한 기기에만 호버 효과 */
+@media (hover: hover) and (pointer: fine) {
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+a:hover    { text-decoration: underline; }
+}
+/* 터치 기기: 충분한 터치 영역 확보 */
+@media (pointer: coarse) {
+button, a { min-height: 44px; padding: 12px 20px; }
+}
+
+/* ── 4. 방향 전환 */
+@media (orientation: landscape) and (max-height: 500px) {
+/* 가로 모드 소형 기기(폴드·작은 폰)에서 헤더 높이 줄이기 */
+header { padding: 8px 16px; }
+nav { display: flex; flex-direction: row; }
+}
+
+/* ── 5. 인쇄 스타일 */
+@media print {
+/* 인쇄 불필요한 UI 숨기기 */
+header, footer, nav, aside,
+.btn, .modal, .cookie-banner,
+#comments { display: none !important; }
+
+/* 인쇄 배경 및 색상 */
+body   { background: #fff !important; color: #000 !important;
+font-size: 11pt; line-height: 1.5; }
+.card  { border: 1pt solid #999; box-shadow: none; }
+
+/* 링크 URL 표시 */
+a[href]::after { content: ' (' attr(href) ')'; font-size: 9pt; color: #555; }
+a[href^="#"]::after { content: ''; }  /* 내부 앵커는 URL 불필요 */
+
+/* 페이지 분리 제어 */
+h2, h3   { page-break-after: avoid; }
+img, pre { page-break-inside: avoid; }
+p        { orphans: 3; widows: 3; }  /* 고아/과부 줄 방지 */
+
+/* 인쇄 여백 설정 */
+@page {
+margin: 20mm 15mm;
+size: A4 portrait;
+}
+@page :first { margin-top: 30mm; }
+}
+
+/* ── 6. PWA / 앱 모드 */
+@media (display-mode: standalone) {
+/* 홈 화면에 추가 후 실행 시 */
+header { padding-top: env(safe-area-inset-top); }
+footer { padding-bottom: env(safe-area-inset-bottom); }
+/* 네이티브 앱처럼 보이도록 */
+.add-to-homescreen-banner { display: none; }
+}
+
+/* ── 7. 고해상도 디스플레이 (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+/* 고해상도용 이미지 교체 */
+.logo {
+background-image: url('images/logo@2x.png');
+background-size: 140px 45px;
+}
+}

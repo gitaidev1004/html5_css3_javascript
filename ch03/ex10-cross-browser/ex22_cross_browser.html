@@ -1,0 +1,111 @@
+<!-- 크로스 브라우징 CSS 기법 -->
+<style>
+/* ── 1. CSS 초기화 (간단한 버전) */
+*, *::before, *::after {
+box-sizing: border-box;
+margin:  0;
+padding: 0;
+}
+img, video, canvas, svg { max-width: 100%; height: auto; display: block; }
+input, button, select, textarea { font: inherit; }
+
+/* ── 2. 벤더 프리픽스 (Autoprefixer 없이 수동) */
+.flex-box {
+display: -webkit-box;      /* 구형 iOS Safari */
+display: -ms-flexbox;      /* IE 10 */
+display:     flex;         /* 표준 */
+-webkit-flex-wrap: wrap;
+flex-wrap: wrap;
+}
+.user-select-none {
+-webkit-user-select: none; /* Safari */
+-moz-user-select:    none; /* Firefox */
+-ms-user-select:     none; /* IE/Edge */
+user-select:         none;
+}
+.scrollbar-thin {
+scrollbar-width: thin;              /* Firefox */
+scrollbar-color: #888 #f1f1f1;
+}
+.scrollbar-thin::-webkit-scrollbar       { width: 6px; }  /* Chrome/Safari */
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #888; border-radius: 3px; }
+
+/* ── 3. @supports: 기능 지원 여부 분기 */
+@supports (display: grid) {
+/* Grid 지원 브라우저 */
+.layout { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; }
+}
+@supports not (display: grid) {
+/* Grid 미지원 브라우저 — Flexbox 대체 */
+.layout { display: flex; }
+.layout > aside { flex: 1; }
+.layout > main  { flex: 3; }
+}
+
+@supports (backdrop-filter: blur(10px)) {
+.glass { backdrop-filter: blur(10px); background: rgba(255,255,255,.1); }
+}
+@supports not (backdrop-filter: blur(10px)) {
+.glass { background: rgba(255,255,255,.9); }  /* 대체 스타일 */
+}
+
+/* ── 4. 폼 요소 크로스 브라우징 */
+/* Safari의 기본 appearance 제거 후 커스텀 스타일 */
+input[type=search] {
+-webkit-appearance: none;
+appearance: none;
+}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+-webkit-appearance: none;  /* Chrome/Safari 스핀 버튼 숨기기 */
+}
+input[type=number] { -moz-appearance: textfield; }  /* Firefox */
+
+/* ── 5. 이미지 포맷 크로스 브라우징 */
+</style>
+
+<!-- <picture>로 AVIF → WebP → JPEG 순서 제공 -->
+<picture>
+<source srcset="images/hero.avif" type="image/avif">  <!-- AVIF 우선 -->
+<source srcset="images/hero.webp" type="image/webp">  <!-- WebP 대안 -->
+<img src="images/hero.jpg" alt="히어로 이미지"
+width="1200" height="600" loading="lazy">      <!-- 최종 폴백 -->
+</picture>
+
+<!-- JavaScript 기능 탐지 -->
+<script>
+// Intersection Observer 폴리필 예시
+if ('IntersectionObserver' in window) {
+// 지연 로딩
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+const img = entry.target;
+img.src = img.dataset.src;
+observer.unobserve(img);
+}
+});
+});
+document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img));
+} else {
+// 폴리필 또는 즉시 로드
+document.querySelectorAll('img[data-src]').forEach(img => {
+img.src = img.dataset.src;
+});
+}
+
+// CSS Custom Properties 지원 감지
+if (window.CSS && CSS.supports('color', 'var(--fake)')) {
+document.documentElement.classList.add('supports-css-vars');
+} else {
+document.documentElement.classList.add('no-css-vars');
+}
+</script>
+
+<!-- .browserslistrc 파일 (프로젝트 루트에 배치) -->
+<!--
+> 0.5%           # 글로벌 점유율 0.5% 이상
+last 2 versions  # 각 브라우저 최신 2개 버전
+not dead         # 공식 지원 종료 브라우저 제외
+not IE 11        # IE 11 제외
+-->

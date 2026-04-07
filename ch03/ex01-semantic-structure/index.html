@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1 예제 — 시맨틱 태그 완전한 페이지 구조</title>
+    <style>
+        body{font-family:'나눔고딕',sans-serif;margin:0;padding:0}
+        header,nav,main,aside,footer{padding:16px;border:2px dashed #3498db;margin:8px;border-radius:6px}
+        header{background:#eaf4fb} nav{background:#f0fff0} aside{background:#fff8e1}
+        footer{background:#fce4ec} article{border:1px solid #ccc;padding:12px;margin:8px 0;border-radius:4px}
+        section{border:1px dashed #999;padding:12px;margin:8px 0}
+        .label{font-size:11px;font-weight:bold;color:#3498db;text-transform:uppercase}
+    </style>
+</head>
+<body>
+<!-- ====== 아래는 교재 3.1절 시맨틱 태그 예제 코드 ====== -->
+<!-- 시맨틱 태그 완전한 페이지 구조 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시맨틱 HTML5 페이지 구조</title>
+</head>
+<body>
+<header>
+<a href="/"><img src="images/logo.svg" alt="HTML5 학습 로고"></a>
+<nav aria-label="주요 메뉴">
+<ul>
+<li><a href="/html">HTML5</a></li>
+<li><a href="/css">CSS3</a></li>
+<li><a href="/js">JavaScript</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section aria-labelledby="hero-title">
+<h1 id="hero-title">웹 개발의 시작, HTML5</h1>
+<p>초보자도 쉽게 따라할 수 있는 단계별 학습 가이드</p>
+</section>
+<section aria-labelledby="articles-title">
+<h2 id="articles-title">최신 학습 자료</h2>
+<article>
+<header>
+<h3>HTML5 시맨틱 태그 완벽 정리</h3>
+<address><a href="mailto:author@example.com">홍길동</a></address>
+<time datetime="2024-03-15">2024년 3월 15일</time>
+</header>
+<p>HTML5의 시맨틱 태그들을 실전 예제와 함께 알아봅니다...</p>
+<figure>
+<img src="images/semantic-chart.png" alt="시맨틱 태그 구조도">
+<figcaption>그림 1. HTML5 시맨틱 태그 구조 및 배치</figcaption>
+</figure>
+<footer>
+<p>태그: <mark>HTML5</mark>, <mark>시맨틱</mark>, <mark>SEO</mark></p>
+</footer>
+</article>
+</section>
+</main>
+<aside aria-label="사이드바">
+<section>
+<h2>인기 강좌</h2>
+<ul>
+<li><a href="/html-basic">HTML5 기초 (★ 4.9)</a></li>
+</ul>
+</section>
+<details>
+<summary>자주 묻는 질문</summary>
+<p>수강 기간: 기초 4주, 심화 8주</p>
+</details>
+</aside>
+<footer>
+<nav aria-label="하단 메뉴">
+<ul>
+<li><a href="/privacy">개인정보처리방침</a></li>
+<li><a href="/terms">이용약관</a></li>
+</ul>
+</nav>
+<address><a href="mailto:info@example.com">info@example.com</a></address>
+<p><small>© 2024 HTML5 학습. All rights reserved.</small></p>
+</footer>
+</body>
+</html>
+</body>
+</html>

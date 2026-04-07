@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7 - JS 고급 DOM 종합 데모</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #2c3e50; --accent: #3498db; --danger: #e74c3c;
+      --success: #27ae60; --bg: #f4f6f8; --radius: 8px;
+      --shadow: 0 2px 12px rgba(0,0,0,.08);
+    }
+    body { font-family: 'Noto Sans KR', system-ui, sans-serif; background: var(--bg); color: #1a1a2e; padding: 24px; }
+    h1 { font-size: 1.6rem; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 4px; }
+    h2 { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 28px 0 10px; padding: 7px 12px; background: #e8f0fe; border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; }
+    .card h3 { font-size: .85rem; color: #888; margin-bottom: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    button { padding: 7px 14px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; transition: all .15s; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #2980b9; }
+    .btn-danger  { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+    input[type=text], input[type=search] { width: 100%; padding: 8px 10px; border: 2px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; transition: border-color .2s; }
+    input:focus { border-color: var(--accent); }
+    code { font-family: 'D2Coding', monospace; font-size: 12px; background: #f0f0f0; padding: 2px 6px; border-radius: 4px; color: var(--danger); }
+    .log { background: #1a1a2e; color: #a8ff78; font-family: monospace; font-size: 12px; padding: 10px; border-radius: 6px; min-height: 60px; max-height: 120px; overflow-y: auto; white-space: pre-wrap; margin-top: 8px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+    .badge-blue  { background: #e8f0fe; color: var(--accent); }
+    .badge-green { background: #e8f8f0; color: var(--success); }
+    .badge-red   { background: #fde8e8; color: var(--danger); }
+    .flex-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+    .todo-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+    .todo-item:last-child { border-bottom: none; }
+    .todo-item.done span { text-decoration: line-through; color: #aaa; }
+    .todo-del { margin-left: auto; background: none; border: none; color: #ccc; cursor: pointer; font-size: 16px; padding: 0 4px; }
+    .todo-del:hover { color: var(--danger); }
+    #todo-list { margin-top: 8px; min-height: 40px; }
+    .skeleton { background: linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 4px; height: 14px; margin-bottom: 8px; }
+    @keyframes shimmer { from{background-position:-200% 0} to{background-position:200% 0} }
+    #fetch-result { font-size: 12px; color: #555; margin-top: 8px; min-height: 40px; }
+    .progress-bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; margin-top: 8px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--success)); border-radius: 4px; transition: width .3s; }
+    .tab-nav { display: flex; border-bottom: 2px solid #eee; margin-bottom: 12px; }
+    .tab-btn { padding: 7px 14px; border: none; background: none; cursor: pointer; font-size: 13px; font-weight: 600; color: #888; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-panel { display: none; font-size: 13px; color: #555; }
+    .tab-panel.active { display: block; }
+    .drag-zone { border: 2px dashed #ccc; border-radius: 6px; padding: 16px; text-align: center; font-size: 13px; color: #aaa; transition: all .2s; margin-top: 8px; }
+    .drag-zone.over { border-color: var(--accent); background: #e8f0fe; color: var(--accent); }
+    .intersection-box { height: 80px; background: #eee; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #888; transition: background .3s, color .3s; margin-top: 8px; }
+    .intersection-box.visible { background: #e8f8f0; color: var(--success); font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<h1>Chapter 7 — JS 고급 DOM 종합 데모</h1>
+<p style="color:#888;font-size:13px;margin-bottom:16px;">7.1 DOM 조작 · 7.2 이벤트 · 7.3 배열/객체 · 7.4 비동기 · 7.5 브라우저 API</p>
+
+<!-- 7.1 DOM 조작 -->
+<h2>7.1 DOM 조작 — createElement · classList · dataset · Todo CRUD</h2>
+<div class="grid">
+  <div class="card">
+    <h3>동적 요소 생성 & classList</h3>
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-add-el">요소 추가</button>
+      <button class="btn-outline" id="btn-toggle-class">클래스 토글</button>
+      <button class="btn-danger" id="btn-clear-el">초기화</button>
+    </div>
+    <div id="dynamic-area" style="margin-top:10px;min-height:36px;"></div>
+  </div>
+
+  <div class="card">
+    <h3>Todo 리스트 (localStorage 저장)</h3>
+    <div class="flex-row">
+      <input type="text" id="todo-input" placeholder="할 일을 입력하세요" style="flex:1">
+      <button class="btn-primary" id="btn-add-todo">추가</button>
+    </div>
+    <div id="todo-list"></div>
+    <div style="margin-top:8px;font-size:11px;color:#aaa;">새로고침 후에도 유지됩니다 (localStorage)</div>
+  </div>
+</div>
+
+<!-- 7.2 이벤트 처리 -->
+<h2>7.2 이벤트 처리 — 버블링 · 위임 · 키보드 · 드래그&드롭</h2>
+<div class="grid">
+  <div class="card">
+    <h3>이벤트 버블링 & 위임</h3>
+    <div id="outer" style="background:#e8f0fe;padding:12px;border-radius:6px;cursor:pointer;">
+      <span style="font-size:12px;color:#888">outer (click me)</span>
+      <div id="inner" style="background:#fff;margin-top:8px;padding:10px;border-radius:4px;cursor:pointer;">
+        <span style="font-size:12px;color:#888">inner (click me)</span>
+        <button id="btn-event" class="btn-primary" style="margin-top:8px;display:block;">버튼 (click me)</button>
+      </div>
+    </div>
+    <div class="log" id="event-log">이벤트 로그...</div>
+  </div>
+
+  <div class="card">
+    <h3>키보드 이벤트 & 단축키</h3>
+    <input type="text" id="key-input" placeholder="타이핑 해보세요 (Ctrl+Enter=전송)">
+    <div class="log" id="key-log">키 이벤트 로그...</div>
+    <div style="margin-top:6px;font-size:11px;color:#aaa">Ctrl+Enter: 전송 / Escape: 초기화</div>
+  </div>
+
+  <div class="card">
+    <h3>드래그 & 드롭</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;" id="drag-items">
+      <div draggable="true" class="badge badge-blue" style="cursor:grab;padding:6px 12px;" data-id="1">🟦 항목 A</div>
+      <div draggable="true" class="badge badge-green" style="cursor:grab;padding:6px 12px;" data-id="2">🟩 항목 B</div>
+      <div draggable="true" class="badge badge-red" style="cursor:grab;padding:6px 12px;" data-id="3">🟥 항목 C</div>
+    </div>
+    <div class="drag-zone" id="drop-zone">여기에 드롭하세요</div>
+  </div>
+</div>
+
+<!-- 7.3 배열 & 객체 -->
+<h2>7.3 배열 & 객체 — map · filter · reduce · 구조분해</h2>
+<div class="grid">
+  <div class="card">
+    <h3>배열 메서드 파이프라인</h3>
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-map">map</button>
+      <button class="btn-success" id="btn-filter">filter ≥3000</button>
+      <button class="btn-outline" id="btn-reduce">reduce 합계</button>
+      <button class="btn-danger" id="btn-sort">sort</button>
+    </div>
+    <div class="log" id="array-log">결과...</div>
+  </div>
+
+  <div class="card">
+    <h3>객체 구조분해 & 스프레드</h3>
+    <button class="btn-primary" id="btn-destruct">실행</button>
+    <div class="log" id="obj-log">결과...</div>
+  </div>
+
+  <div class="card">
+    <h3>실시간 데이터 필터링</h3>
+    <input type="search" id="filter-input" placeholder="이름 또는 직업 검색...">
+    <div id="filter-result" style="margin-top:8px;font-size:13px;"></div>
+  </div>
+</div>
+
+<!-- 7.4 비동기 -->
+<h2>7.4 비동기 처리 — Promise · async/await · fetch</h2>
+<div class="grid">
+  <div class="card">
+    <h3>setTimeout / Promise 체인</h3>
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-promise">Promise 체인</button>
+      <button class="btn-success" id="btn-promise-all">Promise.all</button>
+    </div>
+    <div class="log" id="promise-log">결과...</div>
+  </div>
+
+  <div class="card">
+    <h3>async/await — JSONPlaceholder API</h3>
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-fetch">게시글 불러오기</button>
+      <button class="btn-outline" id="btn-fetch-user">사용자 정보</button>
+    </div>
+    <div id="fetch-result">버튼을 눌러 API를 호출하세요.</div>
+  </div>
+
+  <div class="card">
+    <h3>타이머 & 진행 바</h3>
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-start-timer">시작</button>
+      <button class="btn-danger" id="btn-stop-timer">정지</button>
+      <button class="btn-outline" id="btn-reset-timer">리셋</button>
+    </div>
+    <div class="progress-bar" style="margin-top:10px;"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+    <div style="text-align:center;font-size:13px;margin-top:6px;" id="timer-display">0 / 100</div>
+  </div>
+</div>
+
+<!-- 7.5 브라우저 API -->
+<h2>7.5 브라우저 API — localStorage · IntersectionObserver · Clipboard</h2>
+<div class="grid">
+  <div class="card">
+    <h3>localStorage 읽기/쓰기</h3>
+    <input type="text" id="ls-key" placeholder="키" style="margin-bottom:6px;">
+    <input type="text" id="ls-val" placeholder="값" style="margin-bottom:6px;">
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-ls-set">저장</button>
+      <button class="btn-outline" id="btn-ls-get">읽기</button>
+      <button class="btn-danger" id="btn-ls-del">삭제</button>
+    </div>
+    <div class="log" id="ls-log">결과...</div>
+  </div>
+
+  <div class="card">
+    <h3>Clipboard API</h3>
+    <input type="text" id="copy-text" value="복사할 텍스트입니다!" style="margin-bottom:8px;">
+    <div class="flex-row">
+      <button class="btn-primary" id="btn-copy">클립보드에 복사</button>
+      <button class="btn-outline" id="btn-paste">붙여넣기</button>
+    </div>
+    <div class="log" id="clipboard-log">결과...</div>
+  </div>
+
+  <div class="card">
+    <h3>IntersectionObserver (스크롤 감지)</h3>
+    <div style="font-size:12px;color:#888;margin-bottom:6px;">아래 박스가 뷰포트에 들어오면 색이 바뀝니다</div>
+    <div class="intersection-box" id="observe-target">스크롤해서 확인</div>
+    <div style="height:40px;"></div>
+    <div class="intersection-box" id="observe-target2">두 번째 감지 대상</div>
+  </div>
+
+  <!-- Tab UI 예제 -->
+  <div class="card">
+    <h3>탭 UI (이벤트 위임)</h3>
+    <div class="tab-nav" id="tab-nav">
+      <button class="tab-btn active" data-tab="tab1">JavaScript</button>
+      <button class="tab-btn" data-tab="tab2">비동기</button>
+      <button class="tab-btn" data-tab="tab3">DOM API</button>
+    </div>
+    <div class="tab-panel active" id="tab1">JavaScript는 웹 브라우저에서 동작하는 프로그래밍 언어입니다.</div>
+    <div class="tab-panel" id="tab2">비동기 처리: Promise, async/await, fetch API를 활용합니다.</div>
+    <div class="tab-panel" id="tab3">DOM API로 HTML 요소를 동적으로 생성·수정·삭제할 수 있습니다.</div>
+  </div>
+</div>
+
+<script>
+/* ── 7.1 DOM 조작 ── */
+let elCount = 0;
+const dynamicArea = document.getElementById('dynamic-area');
+document.getElementById('btn-add-el').addEventListener('click', () => {
+  elCount++;
+  const el = document.createElement('span');
+  el.className = 'badge badge-blue';
+  el.style.margin = '2px';
+  el.textContent = `item ${elCount}`;
+  el.dataset.id = elCount;
+  dynamicArea.appendChild(el);
+});
+document.getElementById('btn-toggle-class').addEventListener('click', () => {
+  dynamicArea.querySelectorAll('.badge').forEach(el => {
+    el.classList.toggle('badge-blue');
+    el.classList.toggle('badge-red');
+  });
+});
+document.getElementById('btn-clear-el').addEventListener('click', () => {
+  dynamicArea.innerHTML = '';
+  elCount = 0;
+});
+
+/* ── Todo CRUD + localStorage ── */
+const todoInput = document.getElementById('todo-input');
+const todoList  = document.getElementById('todo-list');
+
+function saveTodos(todos) { localStorage.setItem('ch7_todos', JSON.stringify(todos)); }
+function loadTodos() { return JSON.parse(localStorage.getItem('ch7_todos') || '[]'); }
+
+function renderTodos() {
+  const todos = loadTodos();
+  todoList.innerHTML = todos.map((t, i) => `
+    <div class="todo-item ${t.done ? 'done' : ''}" data-index="${i}">
+      <input type="checkbox" ${t.done ? 'checked' : ''} class="todo-check">
+      <span>${t.text}</span>
+      <button class="todo-del" data-del="${i}">✕</button>
+    </div>`).join('') || '<div style="color:#ccc;font-size:12px;text-align:center;padding:8px">할 일을 추가하세요</div>';
+}
+
+document.getElementById('btn-add-todo').addEventListener('click', () => {
+  const text = todoInput.value.trim();
+  if (!text) return;
+  const todos = loadTodos();
+  todos.push({ text, done: false });
+  saveTodos(todos);
+  renderTodos();
+  todoInput.value = '';
+});
+todoInput.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('btn-add-todo').click(); });
+
+todoList.addEventListener('click', e => {
+  if (e.target.classList.contains('todo-check')) {
+    const idx = +e.target.closest('[data-index]').dataset.index;
+    const todos = loadTodos();
+    todos[idx].done = !todos[idx].done;
+    saveTodos(todos); renderTodos();
+  }
+  if (e.target.dataset.del !== undefined) {
+    const idx = +e.target.dataset.del;
+    const todos = loadTodos();
+    todos.splice(idx, 1);
+    saveTodos(todos); renderTodos();
+  }
+});
+renderTodos();
+
+/* ── 7.2 이벤트 처리 ── */
+const eventLog = document.getElementById('event-log');
+function logEvent(msg) {
+  eventLog.textContent = new Date().toLocaleTimeString() + ' ' + msg + '\n' + eventLog.textContent;
+}
+['outer','inner','btn-event'].forEach(id => {
+  document.getElementById(id).addEventListener('click', e => {
+    logEvent(`[${id}] clicked — target: ${e.target.tagName}`);
+  });
+});
+
+const keyInput = document.getElementById('key-input');
+const keyLog   = document.getElementById('key-log');
+keyInput.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter') {
+    keyLog.textContent = '✅ 전송: ' + keyInput.value + '\n' + keyLog.textContent;
+    keyInput.value = '';
+  } else if (e.key === 'Escape') {
+    keyInput.value = '';
+    keyLog.textContent = '🗑 초기화\n' + keyLog.textContent;
+  } else {
+    keyLog.textContent = `key: "${e.key}"  code: "${e.code}"  ctrl:${e.ctrlKey}\n` + keyLog.textContent;
+  }
+});
+
+/* Drag & Drop */
+const dropZone = document.getElementById('drop-zone');
+let dragged = null;
+document.querySelectorAll('[draggable]').forEach(el => {
+  el.addEventListener('dragstart', e => { dragged = el; el.style.opacity = '.5'; });
+  el.addEventListener('dragend',   e => { el.style.opacity = ''; });
+});
+dropZone.addEventListener('dragover',  e => { e.preventDefault(); dropZone.classList.add('over'); });
+dropZone.addEventListener('dragleave', e => { dropZone.classList.remove('over'); });
+dropZone.addEventListener('drop',      e => {
+  e.preventDefault();
+  dropZone.classList.remove('over');
+  if (dragged) {
+    dropZone.appendChild(dragged.cloneNode(true));
+    dropZone.style.textAlign = 'left';
+  }
+});
+
+/* ── 7.3 배열 & 객체 ── */
+const products = [
+  { id:1, name:'노트북', price:1200000, category:'전자' },
+  { id:2, name:'마우스', price:25000,   category:'전자' },
+  { id:3, name:'키보드', price:89000,   category:'전자' },
+  { id:4, name:'모니터', price:350000,  category:'전자' },
+  { id:5, name:'책상',   price:280000,  category:'가구' },
+];
+
+const arrayLog = document.getElementById('array-log');
+document.getElementById('btn-map').addEventListener('click', () => {
+  const names = products.map(p => `${p.name}(${p.price.toLocaleString()}원)`);
+  arrayLog.textContent = 'map: ' + names.join(', ');
+});
+document.getElementById('btn-filter').addEventListener('click', () => {
+  const filtered = products.filter(p => p.price >= 100000).map(p => p.name);
+  arrayLog.textContent = 'filter(≥10만): ' + filtered.join(', ');
+});
+document.getElementById('btn-reduce').addEventListener('click', () => {
+  const total = products.reduce((acc, p) => acc + p.price, 0);
+  arrayLog.textContent = 'reduce 합계: ' + total.toLocaleString() + '원';
+});
+document.getElementById('btn-sort').addEventListener('click', () => {
+  const sorted = [...products].sort((a,b) => a.price - b.price).map(p => p.name);
+  arrayLog.textContent = 'sort(오름차순): ' + sorted.join(' < ');
+});
+
+document.getElementById('btn-destruct').addEventListener('click', () => {
+  const user = { name:'홍길동', age:28, address:{ city:'서울', zip:'12345' } };
+  const { name, age, address: { city } } = user;
+  const updated = { ...user, age: 29, role: 'admin' };
+  document.getElementById('obj-log').textContent =
+    `구조분해: name=${name}, age=${age}, city=${city}\n스프레드: ${JSON.stringify(updated)}`;
+});
+
+const people = [
+  { name:'김철수', job:'개발자' }, { name:'이영희', job:'디자이너' },
+  { name:'박민준', job:'개발자' }, { name:'최수진', job:'기획자' },
+  { name:'정하늘', job:'개발자' },
+];
+const filterInput  = document.getElementById('filter-input');
+const filterResult = document.getElementById('filter-result');
+function renderPeople(list) {
+  filterResult.innerHTML = list.map(p =>
+    `<span class="badge badge-blue" style="margin:2px">${p.name} <small>(${p.job})</small></span>`
+  ).join('') || '<span style="color:#aaa;font-size:12px">결과 없음</span>';
+}
+filterInput.addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  renderPeople(people.filter(p => p.name.includes(q) || p.job.includes(q)));
+});
+renderPeople(people);
+
+/* ── 7.4 비동기 ── */
+const promiseLog = document.getElementById('promise-log');
+document.getElementById('btn-promise').addEventListener('click', () => {
+  promiseLog.textContent = '실행 중...';
+  new Promise(resolve => setTimeout(() => resolve('1단계 완료'), 500))
+    .then(msg => { promiseLog.textContent = msg; return new Promise(r => setTimeout(() => r('2단계 완료'), 500)); })
+    .then(msg => { promiseLog.textContent = msg; return new Promise(r => setTimeout(() => r('✅ 모두 완료!'), 500)); })
+    .then(msg => { promiseLog.textContent = msg; });
+});
+document.getElementById('btn-promise-all').addEventListener('click', async () => {
+  promiseLog.textContent = 'Promise.all 실행 중...';
+  const [a, b, c] = await Promise.all([
+    new Promise(r => setTimeout(() => r('A(300ms)'), 300)),
+    new Promise(r => setTimeout(() => r('B(500ms)'), 500)),
+    new Promise(r => setTimeout(() => r('C(200ms)'), 200)),
+  ]);
+  promiseLog.textContent = `✅ 병렬 완료: ${a}, ${b}, ${c}`;
+});
+
+const fetchResult = document.getElementById('fetch-result');
+document.getElementById('btn-fetch').addEventListener('click', async () => {
+  fetchResult.innerHTML = '<div class="skeleton"></div><div class="skeleton" style="width:70%"></div>';
+  try {
+    const res  = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+    const data = await res.json();
+    fetchResult.innerHTML = `<strong>${data.title}</strong><p style="color:#666;font-size:12px;margin-top:4px">${data.body.slice(0,80)}...</p>`;
+  } catch(e) { fetchResult.textContent = '❌ 오류: ' + e.message; }
+});
+document.getElementById('btn-fetch-user').addEventListener('click', async () => {
+  fetchResult.innerHTML = '<div class="skeleton"></div>';
+  try {
+    const res  = await fetch('https://jsonplaceholder.typicode.com/users/1');
+    const u    = await res.json();
+    fetchResult.innerHTML = `<strong>${u.name}</strong> &lt;${u.email}&gt;<br><small style="color:#888">${u.address.city} / ${u.company.name}</small>`;
+  } catch(e) { fetchResult.textContent = '❌ 오류: ' + e.message; }
+});
+
+/* Timer */
+let timerInterval = null, timerVal = 0;
+const progress = document.getElementById('progress');
+const timerDisplay = document.getElementById('timer-display');
+document.getElementById('btn-start-timer').addEventListener('click', () => {
+  if (timerInterval) return;
+  timerInterval = setInterval(() => {
+    timerVal = Math.min(timerVal + 1, 100);
+    progress.style.width = timerVal + '%';
+    timerDisplay.textContent = timerVal + ' / 100';
+    if (timerVal >= 100) clearInterval(timerInterval), timerInterval = null;
+  }, 50);
+});
+document.getElementById('btn-stop-timer').addEventListener('click', () => {
+  clearInterval(timerInterval); timerInterval = null;
+});
+document.getElementById('btn-reset-timer').addEventListener('click', () => {
+  clearInterval(timerInterval); timerInterval = null;
+  timerVal = 0; progress.style.width = '0%'; timerDisplay.textContent = '0 / 100';
+});
+
+/* ── 7.5 브라우저 API ── */
+const lsLog = document.getElementById('ls-log');
+document.getElementById('btn-ls-set').addEventListener('click', () => {
+  const k = document.getElementById('ls-key').value.trim();
+  const v = document.getElementById('ls-val').value.trim();
+  if (!k) return;
+  localStorage.setItem(k, v);
+  lsLog.textContent = `저장: "${k}" = "${v}"`;
+});
+document.getElementById('btn-ls-get').addEventListener('click', () => {
+  const k = document.getElementById('ls-key').value.trim();
+  const v = localStorage.getItem(k);
+  lsLog.textContent = v !== null ? `읽기: "${k}" = "${v}"` : `"${k}" 키 없음`;
+});
+document.getElementById('btn-ls-del').addEventListener('click', () => {
+  const k = document.getElementById('ls-key').value.trim();
+  localStorage.removeItem(k);
+  lsLog.textContent = `삭제: "${k}"`;
+});
+
+/* Clipboard */
+const clipLog = document.getElementById('clipboard-log');
+document.getElementById('btn-copy').addEventListener('click', async () => {
+  const text = document.getElementById('copy-text').value;
+  try {
+    await navigator.clipboard.writeText(text);
+    clipLog.textContent = '✅ 복사 완료: ' + text;
+  } catch(e) { clipLog.textContent = '❌ ' + e.message; }
+});
+document.getElementById('btn-paste').addEventListener('click', async () => {
+  try {
+    const text = await navigator.clipboard.readText();
+    clipLog.textContent = '📋 붙여넣기: ' + text;
+  } catch(e) { clipLog.textContent = '❌ ' + e.message; }
+});
+
+/* IntersectionObserver */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    entry.target.classList.toggle('visible', entry.isIntersecting);
+    entry.target.textContent = entry.isIntersecting ? '✅ 뷰포트 안!' : '스크롤해서 확인';
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('#observe-target, #observe-target2').forEach(el => io.observe(el));
+
+/* Tab UI */
+const tabNav = document.getElementById('tab-nav');
+tabNav.addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.tab).classList.add('active');
+});
+</script>
+</body>
+</html>

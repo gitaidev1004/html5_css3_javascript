@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.1 JavaScript 소개</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'나눔고딕',sans-serif;background:#0f0f1a;color:#e0e0e0;padding:32px 20px}
+        .wrap{max-width:900px;margin:0 auto}
+        h1{font-size:1.5rem;color:#89b4fa;margin-bottom:6px}
+        .sub{color:#6c7086;font-size:.9rem;margin-bottom:28px}
+        .card{background:#1e1e2e;border:1px solid #313244;border-radius:10px;padding:20px;margin-bottom:20px}
+        .card h2{font-size:1rem;color:#cba6f7;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+        .card h2 span{font-size:11px;background:#313244;padding:2px 8px;border-radius:4px;color:#a6adc8}
+        pre{background:#11111b;border-radius:6px;padding:14px;overflow-x:auto;font-family:'D2Coding',Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cdd6f4}
+        .note{background:#1e3a5f;border-left:3px solid #89b4fa;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;margin-top:12px;color:#b4c7f5}
+        .output{background:#11111b;border:1px solid #313244;border-radius:6px;padding:12px 14px;margin-top:10px;font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#a6e3a1;min-height:60px}
+        .output::before{content:'▶ 콘솔 출력 (F12 → Console)';display:block;color:#6c7086;font-size:11px;margin-bottom:8px;font-family:'나눔고딕',sans-serif}
+        kbd{background:#313244;padding:2px 6px;border-radius:4px;font-size:12px;color:#cdd6f4}
+        a{color:#89b4fa;text-decoration:none}
+        a:hover{text-decoration:underline}
+        .file-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+        .file-list li a{display:flex;align-items:center;gap:8px;background:#1e1e2e;border:1px solid #313244;border-radius:6px;padding:10px 14px;color:#cdd6f4;transition:border-color .2s}
+        .file-list li a:hover{border-color:#89b4fa;text-decoration:none;color:#89b4fa}
+        .badge{font-size:10px;background:#313244;padding:2px 7px;border-radius:10px;color:#6c7086}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>📖 6.1 JavaScript 소개</h1>
+    <p class="sub">역할과 특징 · 자바스크립트의 역사 · 실행 방식</p>
+
+    <div class="card">
+        <h2>📂 이 폴더의 예제 파일 <span>sec61/</span></h2>
+        <ul class="file-list">
+            <li><a href="ex01_script_loading.html">📄 ex01_script_loading.html <span class="badge">HTML</span></a></li>
+            <li><a href="ex02_event_loop.js">📄 ex02_event_loop.js <span class="badge">JS</span></a></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>⚡ 이벤트 루프 동작 순서</h2>
+        <pre id="code2">// 아래 코드의 실행 순서를 예측해보세요
+console.log('1. 동기 코드 시작');
+
+setTimeout(function() {
+    console.log('3. setTimeout 콜백');   // Callback Queue
+}, 0);
+
+Promise.resolve().then(function() {
+    console.log('2.5. Promise 마이크로태스크');  // Microtask Queue
+});
+
+console.log('2. 동기 코드 끝');</pre>
+        <div class="note">💡 Microtask Queue(Promise)가 Callback Queue(setTimeout)보다 <strong>먼저</strong> 실행됩니다.</div>
+        <div class="output" id="out2"></div>
+    </div>
+
+    <div class="card">
+        <h2>🖥 console 메서드 모음</h2>
+        <pre>console.log('일반 출력');
+console.info('정보 메시지');
+console.warn('경고 메시지');
+console.error('오류 메시지');
+console.table([{name:'홍길동', age:28}, {name:'김철수', age:32}]);
+console.time('성능측정');
+for(let i=0; i&lt;1_000_000; i++){}
+console.timeEnd('성능측정');</pre>
+        <div class="note">👆 <kbd>F12</kbd> → Console 탭을 열어 실제 출력 결과를 확인하세요.</div>
+    </div>
+</div>
+
+<script>
+// ── 이벤트 루프 실행 ──
+const out2 = document.getElementById('out2');
+const logs = [];
+const capture = (msg, style='color:#a6e3a1') => {
+    logs.push(`<span style="${style}">${msg}</span>`);
+    out2.innerHTML = logs.join('<br>');
+};
+
+capture('1. 동기 코드 시작');
+
+setTimeout(() => capture('3. setTimeout 콜백', 'color:#f38ba8'), 0);
+
+Promise.resolve().then(() => capture('2.5. Promise 마이크로태스크', 'color:#fab387'));
+
+capture('2. 동기 코드 끝');
+
+// ── console 실제 실행 ──
+console.log('=== 6.1 이벤트 루프 + console 예제 ===');
+console.table([{이름:'홍길동', 나이:28}, {이름:'김철수', 나이:32}]);
+console.time('100만 반복');
+for(let i=0; i<1_000_000; i++){}
+console.timeEnd('100만 반복');
+</script>
+</body>
+</html>

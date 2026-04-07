@@ -1,0 +1,24 @@
+/* style.css --- 표현(Presentation): CSS */
+
+body {
+  font-family: '나눔고딕', sans-serif; /* 폰트 지정 */
+  background-color: #f0f4f8;          /* 배경색 */
+  display: flex;
+  justify-content: center;            /* 가로 중앙 정렬 */
+  padding: 40px;
+}
+
+#main-title {
+  color: #1a1a2e;                     /* 제목 색상 */
+  font-size: 2rem;
+  transition: color 0.3s ease;        /* 색상 전환 애니메이션 */
+}
+
+#btn {
+  background: #2c3e50;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  cursor: pointer;
+}

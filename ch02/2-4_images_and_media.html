@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.4 이미지와 미디어</title>
+</head>
+<body>
+
+  <!-- 1. 기본 이미지 삽입 -->
+  <img src="images/logo.png" alt="회사 로고">
+
+  <!-- 2. 크기 지정 + 지연 로딩 (성능 최적화) -->
+  <img src="images/hero.jpg" alt="메인 히어로 이미지"
+    width="1200" height="600" loading="lazy" decoding="async">
+
+  <!-- 3. srcset으로 고해상도 디스플레이 대응 -->
+  <img
+    src="images/photo-800w.jpg"
+    srcset="images/photo-400w.jpg 400w,
+            images/photo-800w.jpg 800w,
+            images/photo-1600w.jpg 1600w"
+    sizes="(max-width: 600px) 100vw,
+           (max-width: 1200px) 50vw,
+           800px"
+    alt="반응형 이미지 예제"
+  >
+
+  <!-- 4. 장식용 이미지 (alt 빈 문자열 --- 스크린 리더 무시) -->
+  <img src="images/divider.png" alt="" role="presentation">
+
+  <!-- 5. 이미지 맵 (클릭 영역 분할) -->
+  <img src="images/korea-map.jpg" alt="한국 지도" usemap="#koreaMap">
+  <map name="koreaMap">
+    <area shape="rect" coords="100,50,200,150" href="seoul.html" alt="서울">
+    <area shape="circle" coords="300,200,50" href="busan.html" alt="부산">
+    <area shape="poly" coords="10,10,100,10,50,80" href="jeju.html" alt="제주">
+  </map>
+
+  <!-- 6. <figure>와 <figcaption>으로 이미지+캡션 묶기 -->
+  <figure>
+    <img src="images/web-structure.png" alt="웹 구조 다이어그램">
+    <figcaption>그림 1. HTML, CSS, JavaScript의 역할 구분</figcaption>
+  </figure>
+
+  <!-- 1. 기본 오디오 플레이어 -->
+  <audio src="music/bgm.mp3" controls></audio>
+
+  <!-- 2. 다중 소스로 크로스 브라우징 (MP3 → OGG → WAV 순서로 지원 여부 확인) -->
+  <audio controls preload="metadata">
+    <source src="music/bgm.mp3" type="audio/mpeg">
+    <source src="music/bgm.ogg" type="audio/ogg">
+    <source src="music/bgm.wav" type="audio/wav">
+    <!-- 오디오를 지원하지 않는 브라우저용 대체 텍스트 -->
+    <p>브라우저가 오디오 태그를 지원하지 않습니다.
+      <a href="music/bgm.mp3">오디오 파일 다운로드</a></p>
+  </audio>
+
+  <!-- 3. 자동재생 + 반복 + 음소거 (배경음악) -->
+  <audio src="music/ambient.mp3" autoplay loop muted id="bgMusic"></audio>
+
+  <!-- 4. JavaScript로 오디오 제어 -->
+  <audio id="myAudio" src="music/effect.mp3"></audio>
+  <button onclick="document.getElementById('myAudio').play()">재생</button>
+  <button onclick="document.getElementById('myAudio').pause()">일시정지</button>
+  <button onclick="document.getElementById('myAudio').currentTime = 0">처음으로</button>
+
+  <!-- 5. JavaScript Audio API로 세부 제어 -->
+  <script>
+    const audio = document.getElementById('myAudio');
+    audio.volume = 0.5; // 볼륨 50%
+    audio.playbackRate = 1.5; // 재생 속도 1.5배
+    audio.addEventListener('ended', () => {
+      console.log('오디오 재생 완료');
+    });
+  </script>
+
+  <!-- 1. 기본 비디오 플레이어 -->
+  <video src="videos/intro.mp4" width="800" height="450" controls
+    poster="images/video-thumbnail.jpg">
+  </video>
+
+  <!-- 2. 다중 소스 + 자막(track) + 접근성 -->
+  <video width="800" height="450" controls poster="images/thumb.jpg"
+    preload="metadata">
+    <!-- 크로스 브라우징: 브라우저가 지원하는 첫 번째 형식 사용 -->
+    <source src="videos/movie.mp4" type="video/mp4">
+    <source src="videos/movie.webm" type="video/webm">
+    <source src="videos/movie.ogv" type="video/ogg">
+    <!-- 자막 트랙 (WebVTT 형식) -->
+    <track kind="subtitles" src="subtitles/ko.vtt" srclang="ko" label="한국어" default>
+    <track kind="subtitles" src="subtitles/en.vtt" srclang="en" label="English">
+    <track kind="captions" src="captions/ko.vtt" srclang="ko" label="한국어 캡션">
+    <track kind="descriptions" src="desc/ko.vtt" srclang="ko" label="화면 해설">
+    <p>이 브라우저는 비디오 태그를 지원하지 않습니다.
+      <a href="videos/movie.mp4">동영상 다운로드</a></p>
+  </video>
+
+  <!-- 3. 자동재생 배경 비디오 (모바일 호환) -->
+  <video autoplay muted loop playsinline
+    style="width:100%; height:auto;">
+    <source src="videos/background.mp4" type="video/mp4">
+    <source src="videos/background.webm" type="video/webm">
+  </video>
+
+  <!-- 4. JavaScript로 비디오 제어 -->
+  <video id="myVideo" src="videos/demo.mp4" width="640" height="360"></video>
+  <script>
+    const vid = document.getElementById('myVideo');
+    vid.play(); // 재생
+    vid.pause(); // 일시정지
+    vid.currentTime = 30; // 30초 위치로 이동
+    vid.playbackRate = 2.0; // 2배속 재생
+    vid.volume = 0.3; // 볼륨 30%
+    console.log(vid.duration); // 전체 길이(초)
+  </script>
+
+  <!-- JavaScript로 미디어 형식 지원 여부 확인 -->
+  <script>
+    // JavaScript로 미디어 형식 지원 여부 확인
+    const video = document.createElement('video');
+    // canPlayType() 반환값: '' (불가), 'maybe' (가능성), 'probably' (거의 확실)
+    console.log(video.canPlayType('video/mp4')); // 'probably' (대부분)
+    console.log(video.canPlayType('video/webm')); // 'probably' 또는 'maybe'
+    console.log(video.canPlayType('video/ogg')); // Safari: ''
+
+    // 조건부 소스 동적 설정
+    if (video.canPlayType('video/webm') !== '') {
+      video.src = 'video.webm'; // WebM 지원 시 (화질 우수, 용량 작음)
+    } else {
+      video.src = 'video.mp4'; // 그 외 모든 브라우저
+    }
+  </script>
+
+  <!-- PDF 파일 인라인 표시 -->
+  <object
+    data="documents/report.pdf"
+    type="application/pdf"
+    width="100%"
+    height="600">
+    <!-- 브라우저가 PDF를 지원하지 않을 때 표시할 대체 콘텐츠 -->
+    <p>PDF 뷰어를 지원하지 않는 브라우저입니다.
+      <a href="documents/report.pdf">PDF 파일 다운로드</a></p>
+  </object>
+
+  <!-- SVG 파일 삽입 -->
+  <object data="images/logo.svg" type="image/svg+xml" width="200" height="100">
+    <img src="images/logo.png" alt="회사 로고 (대체 이미지)">
+  </object>
+
+  <!-- PDF 삽입 (현재에도 일부 사용) -->
+  <embed src="documents/manual.pdf" type="application/pdf"
+    width="100%" height="500px">
+
+  <!-- 1. YouTube 동영상 임베드 -->
+  <iframe
+    width="560" height="315"
+    src="https://www.youtube.com/embed/VIDEO_ID?rel=0&autoplay=0"
+    title="HTML5 튜토리얼 강의 영상"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write;
+    encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen
+    loading="lazy">
+  </iframe>
+
+  <!-- 2. Google Maps 지도 임베드 -->
+  <iframe
+    src="https://maps.google.com/maps?q=서울+광화문&output=embed"
+    width="600" height="450"
+    title="광화문 위치"
+    style="border:0;"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+
+  <!-- 3. sandbox로 보안 강화 -->
+  <iframe
+    src="https://external-content.example.com"
+    title="외부 콘텐츠"
+    sandbox="allow-scripts allow-same-origin"
+    width="100%" height="300">
+  </iframe>
+
+  <!-- 4. 반응형 iframe (16:9 비율 유지) -->
+  <style>
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 9/16 = 0.5625 = 56.25% */
+      height: 0;
+      overflow: hidden;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+  </style>
+  <div class="video-wrapper">
+    <iframe src="https://www.youtube.com/embed/VIDEO_ID"
+      title="반응형 유튜브 임베드" allowfullscreen></iframe>
+  </div>
+
+</body>
+</html>

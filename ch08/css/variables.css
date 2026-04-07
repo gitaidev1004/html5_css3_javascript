@@ -1,0 +1,53 @@
+/* ── css/variables.css ── */
+
+:root {
+/* ── 색상 ── */
+--c-primary:   #2c3e50;
+--c-accent:    #3498db;
+--c-accent2:   #9b59b6;
+--c-success:   #27ae60;
+--c-danger:    #e74c3c;
+--c-warning:   #f39c12;
+--c-bg:        #f8f9fa;
+--c-white:     #ffffff;
+--c-text:      #1a1a2e;
+--c-text-muted:#6c757d;
+--c-border:    #dee2e6;
+
+/* ── 폰트 ── */
+--ff-body:  'Noto Sans KR', '나눔고딕', sans-serif;
+--ff-code:  'D2Coding', Consolas, monospace;
+--fs-xs:    0.75rem;  /* 12px */
+--fs-sm:    0.875rem; /* 14px */
+--fs-base:  1rem;     /* 16px */
+--fs-lg:    1.125rem; /* 18px */
+--fs-xl:    1.5rem;   /* 24px */
+--fs-2xl:   2rem;     /* 32px */
+--fs-3xl:   clamp(1.8rem, 5vw, 3rem);
+
+/* ── 간격 ── */
+--sp-xs:    4px;
+--sp-sm:    8px;
+--sp-md:    16px;
+--sp-lg:    32px;
+--sp-xl:    64px;
+--sp-section: clamp(40px, 8vw, 100px);
+
+/* ── 기타 ── */
+--radius:   10px;
+--radius-lg:16px;
+--shadow:   0 4px 16px rgba(0,0,0,.08);
+--shadow-lg:0 12px 40px rgba(0,0,0,.15);
+--transition:.25s ease;
+--nav-h:    64px;
+}
+
+/* ── 다크 모드 ── */
+[data-theme="dark"] {
+--c-bg:    #0f0f1a;
+--c-white: #16213e;
+--c-text:  #e0e0e0;
+--c-text-muted:#9aa0a6;
+--c-border:#2c3e50;
+--shadow:  0 4px 16px rgba(0,0,0,.3);
+}

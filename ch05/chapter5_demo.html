@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5 - CSS3 레이아웃 종합 데모</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c-primary: #2c3e50;
+      --c-accent: #3498db;
+      --c-danger: #e74c3c;
+      --c-success: #27ae60;
+      --c-warning: #f39c12;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(0,0,0,.1);
+      --gap: 16px;
+    }
+
+    body {
+      font-family: '나눔고딕', 'Noto Sans KR', system-ui, sans-serif;
+      background: #f4f6f8;
+      color: #1a1a2e;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--c-primary);
+      margin: 36px 0 12px;
+      padding: 8px 14px;
+      background: #e8f0fe;
+      border-left: 4px solid var(--c-accent);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .section { margin-bottom: 40px; }
+
+    /* ── 5.1 Flexbox 데모 ── */
+    .flex-demo {
+      display: flex;
+      gap: var(--gap);
+      flex-wrap: wrap;
+      background: #fff;
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .flex-item {
+      flex: 1 1 80px;
+      padding: 16px;
+      background: var(--c-accent);
+      color: #fff;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .flex-item:nth-child(2) { flex-grow: 2; background: var(--c-primary); }
+    .flex-item:nth-child(4) { background: var(--c-success); }
+
+    .flex-center-demo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: var(--c-primary);
+      font-weight: bold;
+      gap: 8px;
+    }
+
+    /* sticky footer pattern */
+    .sticky-footer-demo {
+      display: flex;
+      flex-direction: column;
+      height: 200px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .sf-header { padding: 12px 16px; background: var(--c-primary); color: #fff; font-size: 13px; }
+    .sf-body   { flex: 1; padding: 16px; font-size: 13px; color: #555; }
+    .sf-footer { padding: 10px 16px; background: #f4f6f8; border-top: 1px solid #ddd; font-size: 12px; color: #888; margin-top: auto; }
+
+    /* ── 5.2 Grid 데모 ── */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: var(--gap);
+    }
+    .grid-item {
+      padding: 20px 12px;
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      font-size: 13px;
+      font-weight: bold;
+      color: var(--c-primary);
+    }
+
+    .grid-areas-demo {
+      display: grid;
+      grid-template-areas:
+        "header header header"
+        "sidebar main main"
+        "sidebar aside aside"
+        "footer footer footer";
+      grid-template-columns: 180px 1fr 1fr;
+      grid-template-rows: 50px 1fr 80px 40px;
+      gap: 8px;
+      height: 260px;
+    }
+    .ga-header  { grid-area: header;  background: var(--c-primary); color: #fff; display: flex; align-items: center; padding: 0 16px; border-radius: 6px; font-weight: bold; font-size: 13px; }
+    .ga-sidebar { grid-area: sidebar; background: #e8f0fe; border-radius: 6px; padding: 12px; font-size: 12px; font-weight: bold; color: var(--c-accent); }
+    .ga-main    { grid-area: main;    background: #fff; border-radius: 6px; padding: 12px; font-size: 12px; box-shadow: var(--shadow); }
+    .ga-aside   { grid-area: aside;   background: #fff3e0; border-radius: 6px; padding: 12px; font-size: 12px; }
+    .ga-footer  { grid-area: footer;  background: #1a1a2e; color: #fff; display: flex; align-items: center; padding: 0 16px; border-radius: 6px; font-size: 12px; }
+
+    /* ── 5.3 반응형 데모 ── */
+    .rwd-cards {
+      display: grid;
+      gap: var(--gap);
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 480px) { .rwd-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 768px) { .rwd-cards { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px){ .rwd-cards { grid-template-columns: repeat(4, 1fr); } }
+    .rwd-card {
+      background: #fff;
+      padding: 16px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      text-align: center;
+    }
+    .rwd-card .tag {
+      display: inline-block;
+      background: var(--c-accent);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    /* ── 5.4 애니메이션 데모 ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.05); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to   { transform: translateX(0);    opacity: 1; }
+    }
+
+    .anim-demo {
+      display: flex;
+      gap: var(--gap);
+      flex-wrap: wrap;
+    }
+    .anim-box {
+      width: 100px; height: 80px;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: bold; color: #fff; text-align: center;
+    }
+    .anim-fade    { background: var(--c-accent);  animation: fadeInUp 1s ease infinite alternate; }
+    .anim-pulse   { background: var(--c-danger);  animation: pulse 1.5s ease infinite; }
+    .anim-spin    { background: var(--c-success); animation: spin 2s linear infinite; }
+    .anim-slide   { background: var(--c-primary); animation: slideIn 1s ease infinite alternate; }
+
+    .hover-btn {
+      padding: 12px 24px;
+      background: var(--c-accent);
+      color: #fff;
+      border: none; border-radius: 8px;
+      font-size: 14px; font-weight: bold; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s;
+    }
+    .hover-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(52,152,219,.4);
+      background: #2980b9;
+    }
+
+    /* card flip */
+    .flip-card {
+      width: 120px; height: 80px;
+      perspective: 600px; cursor: pointer;
+    }
+    .flip-inner {
+      position: relative; width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      transition: transform .6s;
+    }
+    .flip-card:hover .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute; inset: 0;
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: bold; color: #fff;
+    }
+    .flip-front { background: var(--c-primary); }
+    .flip-back  { background: var(--c-accent); transform: rotateY(180deg); }
+
+    /* ── 5.5 실전 UI 데모 ── */
+    .nav-demo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--c-primary);
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      margin-bottom: 8px;
+    }
+    .nav-brand { color: #fff; font-weight: bold; font-size: 15px; margin-right: auto; }
+    .nav-link {
+      color: rgba(255,255,255,.8); font-size: 13px;
+      padding: 6px 12px; border-radius: 6px;
+      transition: background .2s; text-decoration: none;
+    }
+    .nav-link:hover { background: rgba(255,255,255,.15); color: #fff; }
+
+    .btn-system { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      padding: 8px 18px; border: 2px solid transparent;
+      border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-primary   { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+    .btn-secondary { background: var(--c-accent);  color: #fff; border-color: var(--c-accent); }
+    .btn-danger    { background: var(--c-danger);   color: #fff; border-color: var(--c-danger); }
+    .btn-outline   { background: transparent; color: var(--c-accent); border-color: var(--c-accent); }
+    .btn-outline:hover { background: var(--c-accent); color: #fff; }
+    .btn-gradient  { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border: none; }
+
+    .card-ui {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card-ui:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.14); }
+    .card-img { width: 100%; height: 120px; background: linear-gradient(135deg, var(--c-accent), var(--c-primary)); }
+    .card-body { padding: 14px; }
+    .card-title { font-weight: bold; font-size: 14px; margin-bottom: 6px; }
+    .card-text  { font-size: 12px; color: #666; }
+    .card-footer-ui { display: flex; justify-content: flex-end; gap: 6px; padding: 10px 14px; border-top: 1px solid #f0f0f0; }
+
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: bold; }
+    .badge-primary  { background: var(--c-primary); color: #fff; }
+    .badge-danger   { background: var(--c-danger);   color: #fff; }
+    .badge-success  { background: var(--c-success);  color: #fff; }
+    .badge-outline  { background: transparent; border: 1px solid var(--c-accent); color: var(--c-accent); }
+
+    /* Tab UI */
+    .tab-wrap { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .tab-nav  { display: flex; border-bottom: 2px solid #eee; }
+    .tab-btn  {
+      padding: 10px 18px; font-size: 13px; font-weight: 600;
+      border: none; background: none; cursor: pointer; color: #888;
+      border-bottom: 2px solid transparent; margin-bottom: -2px;
+      transition: color .2s, border-color .2s;
+    }
+    .tab-btn.active { color: var(--c-accent); border-bottom-color: var(--c-accent); }
+    .tab-content { padding: 16px; font-size: 13px; color: #555; }
+
+    /* Accordion */
+    details { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 8px; }
+    details summary {
+      padding: 12px 16px; font-weight: bold; font-size: 14px;
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between;
+    }
+    details summary::after { content: '+'; font-size: 18px; color: var(--c-accent); transition: transform .3s; }
+    details[open] summary::after { content: '−'; }
+    details .details-body { padding: 12px 16px; font-size: 13px; color: #555; border-top: 1px solid #f0f0f0; }
+
+    /* Skeleton */
+    @keyframes shimmer {
+      from { background-position: -200% 0; }
+      to   { background-position:  200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+      border-radius: 4px;
+    }
+    .sk-card { background: #fff; padding: 16px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .sk-img   { height: 100px; margin-bottom: 12px; border-radius: 6px; }
+    .sk-line  { height: 12px; margin-bottom: 8px; }
+    .sk-line-short { width: 60%; }
+  </style>
+</head>
+<body>
+
+<h1>Chapter 5 - CSS3 레이아웃 종합 데모</h1>
+<p style="color:#666; margin-bottom:8px;">5.1 Flexbox · 5.2 Grid · 5.3 반응형 · 5.4 애니메이션 · 5.5 실전 UI</p>
+
+<!-- 5.1 Flexbox -->
+<div class="section">
+  <h2>5.1 Flexbox — flex-grow·wrap·justify-content·align-items</h2>
+  <div class="flex-demo">
+    <div class="flex-item">flex: 1<br>item A</div>
+    <div class="flex-item">flex-grow: 2<br>item B</div>
+    <div class="flex-item">flex: 1<br>item C</div>
+    <div class="flex-item">flex: 1<br>item D</div>
+  </div>
+  <br>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+    <div class="flex-center-demo">
+      ✅ justify-content: center<br>align-items: center
+    </div>
+    <div class="sticky-footer-demo">
+      <div class="sf-header">flex-direction: column</div>
+      <div class="sf-body">flex: 1 (본문 영역이 늘어남)</div>
+      <div class="sf-footer">margin-top: auto (항상 하단)</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5.2 Grid -->
+<div class="section">
+  <h2>5.2 Grid — auto-fill·minmax·grid-template-areas</h2>
+  <div class="grid-demo" style="margin-bottom:16px;">
+    <div class="grid-item">Grid Item 1</div>
+    <div class="grid-item">Grid Item 2</div>
+    <div class="grid-item">Grid Item 3</div>
+    <div class="grid-item">Grid Item 4</div>
+    <div class="grid-item">Grid Item 5</div>
+    <div class="grid-item">Grid Item 6</div>
+  </div>
+  <div class="grid-areas-demo">
+    <div class="ga-header">Header (grid-area: header)</div>
+    <div class="ga-sidebar">Sidebar</div>
+    <div class="ga-main">Main Content (grid-area: main)</div>
+    <div class="ga-aside">Aside (grid-area: aside)</div>
+    <div class="ga-footer">Footer (grid-area: footer)</div>
+  </div>
+</div>
+
+<!-- 5.3 반응형 -->
+<div class="section">
+  <h2>5.3 반응형 — 미디어쿼리 auto-fill grid (창 크기를 바꿔보세요)</h2>
+  <div class="rwd-cards">
+    <div class="rwd-card"><span class="tag">mobile</span><br>1열 → 2열 → 3열 → 4열</div>
+    <div class="rwd-card"><span class="tag">tablet</span><br>480px+</div>
+    <div class="rwd-card"><span class="tag">desktop</span><br>768px+</div>
+    <div class="rwd-card"><span class="tag">wide</span><br>1024px+</div>
+  </div>
+</div>
+
+<!-- 5.4 애니메이션 -->
+<div class="section">
+  <h2>5.4 애니메이션 & 전환 — @keyframes · transition · transform</h2>
+  <div class="anim-demo" style="margin-bottom:16px;">
+    <div class="anim-box anim-fade">fadeInUp<br>무한반복</div>
+    <div class="anim-box anim-pulse">pulse<br>박동</div>
+    <div class="anim-box anim-spin">spin<br>회전</div>
+    <div class="anim-box anim-slide">slideIn<br>슬라이드</div>
+  </div>
+  <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+    <button class="hover-btn">hover 효과 버튼 (마우스 올려보세요)</button>
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="flip-front">앞면<br>(hover)</div>
+        <div class="flip-back">뒷면<br>3D Flip!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5.5 실전 UI -->
+<div class="section">
+  <h2>5.5 실전 UI — 네비·버튼·카드·배지·탭·아코디언·스켈레톤</h2>
+
+  <p style="font-size:12px;color:#888;margin-bottom:6px;">Navigation Bar</p>
+  <nav class="nav-demo">
+    <span class="nav-brand">MyApp</span>
+    <a href="#" class="nav-link">홈</a>
+    <a href="#" class="nav-link">소개</a>
+    <a href="#" class="nav-link">서비스</a>
+    <a href="#" class="nav-link">문의</a>
+  </nav>
+
+  <p style="font-size:12px;color:#888;margin:16px 0 6px;">Button System</p>
+  <div class="btn-system">
+    <button class="btn btn-primary">Primary</button>
+    <button class="btn btn-secondary">Secondary</button>
+    <button class="btn btn-danger">Danger</button>
+    <button class="btn btn-outline">Outline</button>
+    <button class="btn btn-gradient">Gradient</button>
+  </div>
+
+  <p style="font-size:12px;color:#888;margin:16px 0 6px;">Badges</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <span class="badge badge-primary">Primary</span>
+    <span class="badge badge-danger">Danger</span>
+    <span class="badge badge-success">Success</span>
+    <span class="badge badge-outline">Outline</span>
+  </div>
+
+  <p style="font-size:12px;color:#888;margin:16px 0 6px;">Card UI</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;margin-bottom:16px;">
+    <div class="card-ui">
+      <div class="card-img"></div>
+      <div class="card-body">
+        <div class="card-title">카드 제목</div>
+        <div class="card-text">hover 시 위로 부상하는 카드 컴포넌트</div>
+      </div>
+      <div class="card-footer-ui">
+        <button class="btn btn-outline" style="padding:4px 10px;font-size:12px;">더보기</button>
+      </div>
+    </div>
+    <div class="card-ui">
+      <div class="card-img" style="background:linear-gradient(135deg,#27ae60,#2c3e50);"></div>
+      <div class="card-body">
+        <div class="card-title">두 번째 카드</div>
+        <div class="card-text">카드 시스템은 재사용 가능한 컴포넌트입니다.</div>
+      </div>
+      <div class="card-footer-ui">
+        <button class="btn btn-primary" style="padding:4px 10px;font-size:12px;">시작</button>
+      </div>
+    </div>
+    <!-- Skeleton Card -->
+    <div class="sk-card">
+      <div class="skeleton sk-img"></div>
+      <div class="skeleton sk-line"></div>
+      <div class="skeleton sk-line sk-line-short"></div>
+      <div class="skeleton sk-line" style="width:80%;"></div>
+    </div>
+  </div>
+
+  <p style="font-size:12px;color:#888;margin-bottom:6px;">Tab UI</p>
+  <div class="tab-wrap" style="margin-bottom:16px;">
+    <div class="tab-nav">
+      <button class="tab-btn active">탭 1</button>
+      <button class="tab-btn">탭 2</button>
+      <button class="tab-btn">탭 3</button>
+    </div>
+    <div class="tab-content">탭 콘텐츠 영역입니다. JavaScript로 탭 전환을 구현합니다.</div>
+  </div>
+
+  <p style="font-size:12px;color:#888;margin-bottom:6px;">Accordion (details/summary)</p>
+  <details>
+    <summary>CSS Flexbox는 무엇인가요?</summary>
+    <div class="details-body">Flexbox는 1차원 레이아웃 시스템으로, 아이템을 행 또는 열 방향으로 배치하고 정렬하는 CSS 모듈입니다.</div>
+  </details>
+  <details>
+    <summary>CSS Grid와의 차이점은?</summary>
+    <div class="details-body">Grid는 2차원 레이아웃 시스템으로, 행과 열을 동시에 제어합니다. 복잡한 페이지 레이아웃에 적합합니다.</div>
+  </details>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,422 @@
+/* ============================================================
+   4.3 텍스트 스타일링 - 폰트 속성, 정렬, 자간, 장식, 말줄임
+   ============================================================ */
+
+/* ── @font-face: 웹폰트 자체 호스팅 ── */
+@font-face {
+  font-family: 'MyFont';
+  src:
+    url('fonts/myfont.woff2') format('woff2'),  /* 최우선: 최소 용량 */
+    url('fonts/myfont.woff') format('woff'),    /* IE11 이상 지원 */
+    url('fonts/myfont.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* 폰트 로딩 전 시스템 폰트 표시, 로딩 후 교체 */
+}
+
+/*
+  Google Fonts 연결 (HTML에서 <link>로 연결):
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?
+    family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+*/
+
+/* ── 폰트 기본 속성 예제 ── */
+body {
+  font-family: '나눔명조', 'Noto Serif KR', Georgia, serif;
+  font-size: 16px;   /* 브라우저 기본값 유지 */
+  font-weight: 400;
+  line-height: 1.7;  /* 단위 없는 숫자: 자식 상속 안전 */
+  color: #1a1a2e;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: '나눔고딕', 'Noto Sans KR', Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+code, pre, kbd, samp {
+  font-family: 'D2Coding', Consolas, 'Courier New', monospace;
+  font-size: 0.9em; /* 부모 기준 0.9배 */
+}
+
+/* font 단축 속성 (size/line-height family 필수) */
+h1 { font: bold 2.5rem/1.2 '나눔고딕', sans-serif; }
+p  { font: 400 1rem/1.7 '나눔명조', serif; }
+
+/* 반응형 폰트 크기 */
+h1 {
+  /* clamp(최소, 선호, 최대) --- 반응형 타이포그래피 */
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}
+
+p { font-size: clamp(0.9rem, 2vw, 1.1rem); }
+
+
+/* ── 텍스트 정렬·장식·변환 예제 ── */
+
+/* 정렬 */
+.text-left    { text-align: left; }
+.text-center  { text-align: center; }
+.text-right   { text-align: right; }
+.text-justify {
+  text-align: justify;
+  text-align-last: left;  /* 마지막 줄 좌정렬 */
+  hyphens: auto;          /* 자동 하이픈 삽입 */
+}
+
+/* 자간·행간·들여쓰기 */
+.tracking-wide   { letter-spacing: 0.1em; }
+.tracking-tight  { letter-spacing: -0.02em; }
+.leading-loose   { line-height: 2.0; }
+.leading-snug    { line-height: 1.25; }
+.indent          { text-indent: 2em; }
+.hanging-indent  { text-indent: -1.5em; padding-left: 1.5em; }
+
+/* 대소문자 변환 */
+.uppercase   { text-transform: uppercase; }
+.lowercase   { text-transform: lowercase; }
+.capitalize  { text-transform: capitalize; }
+
+/* 글자 장식 */
+.underline    { text-decoration: underline; }
+.line-through { text-decoration: line-through; }
+.no-underline { text-decoration: none; }
+
+/* 커스텀 밑줄 */
+.fancy-underline {
+  text-decoration: underline;
+  text-decoration-color: #e74c3c;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* 링크 밑줄 애니메이션 (::after 사용) */
+.animated-link {
+  position: relative;
+  text-decoration: none;
+  color: #3498db;
+}
+
+.animated-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: currentColor;
+  transition: width .3s ease;
+}
+
+.animated-link:hover::after { width: 100%; }
+
+/* 텍스트 그림자 */
+.shadow-subtle { text-shadow: 1px 1px 2px rgba(0,0,0,.2); }
+.shadow-bold   { text-shadow: 2px 2px 0 #000, -1px -1px 0 #000; }
+
+.shadow-glow {
+  color: #fff;
+  text-shadow:
+    0 0 5px #3498db,
+    0 0 20px #3498db,
+    0 0 40px rgba(52,152,219,.6);
+}
+
+.shadow-3d {
+  color: #e74c3c;
+  text-shadow:
+    1px 1px 0 #c0392b,
+    2px 2px 0 #a93226,
+    3px 3px 0 #922b21,
+    4px 4px 8px rgba(0,0,0,.4);
+}
+
+
+/* ── 텍스트 방향·세로쓰기·말줄임·white-space·word-break ── */
+
+.ltr { direction: ltr; } /* 좌→우 (기본) */
+.rtl { direction: rtl; } /* 우→좌 (아랍어·히브리어) */
+
+/* writing-mode: 텍스트 흐름 방향 */
+.horizontal-tb { writing-mode: horizontal-tb; } /* 기본: 가로 */
+.vertical-rl   { writing-mode: vertical-rl; }   /* 세로, 오른쪽→왼쪽 */
+.vertical-lr   { writing-mode: vertical-lr; }   /* 세로, 왼쪽→오른쪽 */
+
+/* text-orientation: 세로 쓰기 모드에서 글자 방향 */
+.mixed   { text-orientation: mixed; }   /* 한글: 세로, 영문: 가로 (기본) */
+.upright { text-orientation: upright; } /* 모든 글자 정방향(세로) */
+
+/* 세로 쓰기 메뉴 */
+.vertical-nav {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.1em;
+}
+
+/* 한 줄 말줄임(...) */
+.ellipsis-single {
+  white-space: nowrap;      /* 줄바꿈 방지 */
+  overflow: hidden;         /* 넘치는 텍스트 숨김 */
+  text-overflow: ellipsis;  /* 말줄임표(...) 표시 */
+  max-width: 200px;         /* 너비 제한 필수 */
+}
+
+/* 여러 줄 말줄임 (WebKit 전용, 최신 브라우저는 표준화됨) */
+.ellipsis-multi {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;  /* 3줄 제한 */
+  overflow: hidden;
+  /* 표준 CSS (최신 브라우저) */
+  line-clamp: 3;
+}
+
+/* white-space 상세 */
+.ws-normal      { white-space: normal; }       /* 연속 공백 합치기, 자동 줄바꿈 */
+.ws-nowrap      { white-space: nowrap; }       /* 줄바꿈 없음 */
+.ws-pre         { white-space: pre; }          /* 모든 공백·줄바꿈 보존 */
+.ws-pre-wrap    { white-space: pre-wrap; }     /* 공백 보존 + 자동 줄바꿈 */
+.ws-pre-line    { white-space: pre-line; }     /* 연속 공백 합치기 + \n 줄바꿈 보존 */
+.ws-break-spaces{ white-space: break-spaces; } /* pre-wrap + 줄 끝 공백도 보존 */
+
+/* word-break */
+.word-break-normal   { word-break: normal; }    /* 영어: 단어 단위, CJK: 글자 단위 */
+.word-break-all      { word-break: break-all; } /* 모든 언어 글자 단위 강제 줄바꿈 */
+.word-break-keep-all { word-break: keep-all; }  /* 한글 단어 단위 줄바꿈 (권장) */
+
+/* 코드 블록: 가로 스크롤 */
+pre {
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 4; /* 탭 문자 너비 설정 */
+}
+
+/* 카드 제목 2줄 말줄임 */
+.card-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.4;
+  max-height: 2.8em; /* line-height * 줄수 폴백 */
+}
+
+
+/* ── 폰트 고급 속성 --- OpenType·가변폰트·타이포그래피 스케일·Fluid Typography ── */
+
+/* font-variant 고급 */
+.small-caps { font-variant-caps: small-caps; }
+.all-smcp   { font-variant-caps: all-small-caps; }
+
+/* OpenType 기능 (font-feature-settings) */
+.ligature    { font-feature-settings: 'liga' 1; } /* 합자(fi→ﬁ) */
+.tabular-nums{ font-feature-settings: 'tnum' 1; } /* 등폭 숫자(표 정렬) */
+.oldstyle    { font-feature-settings: 'onum' 1; } /* 구식 숫자 */
+.kerning     { font-feature-settings: 'kern' 1; } /* 커닝 */
+.swash       { font-feature-settings: 'swsh' 1; } /* 장식 문자 */
+
+/* font-variant-numeric 단축 */
+.tabular    { font-variant-numeric: tabular-nums; }
+.oldstyle-num{ font-variant-numeric: oldstyle-nums; }
+
+/* variable font (가변 폰트) */
+@font-face {
+  font-family: 'MyVariableFont';
+  src: url('fonts/variable.woff2') format('woff2 supports variations');
+  font-weight: 100 900; /* 가중치 범위 */
+  font-style: oblique 0deg 20deg;
+}
+
+/* 가변 폰트 축(axis) 제어 */
+.variable-test {
+  font-family: 'MyVariableFont';
+  font-weight: 350; /* 100~900 사이 임의값 */
+  font-stretch: 110%;
+  font-variation-settings:
+    'wght' 650, /* 굵기 */
+    'wdth' 90,  /* 너비 */
+    'slnt' -5,  /* 기울기 */
+    'GRAD' 100; /* 커스텀 축(대문자) */
+}
+
+/* 타이포그래피 스케일 시스템 */
+:root {
+  --type-ratio: 1.25;       /* 메이저 서드 비율 */
+  --type-base: 1rem;
+  --type-sm:  calc(var(--type-base) / var(--type-ratio));           /* 0.8rem */
+  --type-md:  var(--type-base);                                     /* 1rem */
+  --type-lg:  calc(var(--type-base) * var(--type-ratio));           /* 1.25rem */
+  --type-xl:  calc(var(--type-lg) * var(--type-ratio));             /* 1.56rem */
+  --type-2xl: calc(var(--type-xl) * var(--type-ratio));             /* 1.95rem */
+  --type-3xl: calc(var(--type-2xl) * var(--type-ratio));            /* 2.44rem */
+}
+
+h1 { font-size: var(--type-3xl); }
+h2 { font-size: var(--type-2xl); }
+h3 { font-size: var(--type-xl); }
+p  { font-size: var(--type-md); }
+
+/* 반응형 폰트: fluid typography */
+h1 { font-size: clamp(1.8rem, 5vw + 1rem, 4rem); }
+h2 { font-size: clamp(1.4rem, 3vw + 0.8rem, 2.5rem); }
+p  { font-size: clamp(0.9rem, 1vw + 0.6rem, 1.1rem); }
+
+/* 시스템 폰트 스택 (네이티브 앱 느낌) */
+.system-font {
+  font-family:
+    system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+/* ============================================================
+   4.3 종합 실습 --- 아티클 타이포그래피 시스템 완성
+   ============================================================ */
+
+:root {
+  --ff-body: '나눔명조', 'Noto Serif KR', Georgia, serif;
+  --ff-head: '나눔고딕', 'Noto Sans KR', system-ui, sans-serif;
+  --ff-code: 'D2Coding', Consolas, 'Courier New', monospace;
+  --fs-sm:   0.875rem; /* 14px */
+  --fs-base: 1rem;     /* 16px */
+  --fs-lg:   1.125rem; /* 18px */
+  --fs-xl:   1.5rem;   /* 24px */
+  --fs-2xl:  2rem;     /* 32px */
+  --fs-3xl:  clamp(1.8rem, 5vw, 3rem);
+  --lh-tight: 1.25;
+  --lh-base:  1.7;
+  --lh-loose: 2.0;
+  --ls-tight: -0.02em;
+  --ls-wide:   0.05em;
+}
+
+/* 아티클 래퍼 */
+.article {
+  max-width: 68ch; /* 최적 독서 너비 (약 68자) */
+  margin: 0 auto;
+  padding: 0 20px;
+  font-family: var(--ff-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: #1a1a2e;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 제목 계층 */
+.article h1 {
+  font-family: var(--ff-head);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  margin-bottom: 0.5em;
+  /* 그라디언트 텍스트 */
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.article h2 {
+  font-family: var(--ff-head);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-tight);
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 3px solid #3498db;
+}
+
+.article h3 {
+  font-family: var(--ff-head);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.4em;
+}
+
+/* 단락 */
+.article p {
+  margin-bottom: 1.2em;
+  text-indent: 0;
+}
+
+/* 첫 단락 드롭 캡 */
+.article > p:first-of-type::first-letter {
+  font-size: 3.5em;
+  font-weight: 800;
+  font-family: var(--ff-head);
+  float: left;
+  line-height: 0.75;
+  margin: 0.05em 0.1em 0 0;
+  color: #2c3e50;
+}
+
+/* 링크 */
+.article a {
+  color: #3498db;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color .2s;
+}
+
+.article a:hover { border-bottom-color: currentColor; }
+
+/* 인라인 코드 */
+.article code {
+  font-family: var(--ff-code);
+  font-size: 0.875em;
+  background: #f4f4f4;
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  color: #e74c3c;
+}
+
+/* 블록 인용 */
+.article blockquote {
+  border-left: 4px solid #3498db;
+  margin: 1.5em 0;
+  padding: 12px 20px;
+  background: #f0f8ff;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  color: #555;
+}
+
+.article blockquote::before {
+  content: '\201C'; /* 왼쪽 이중 인용 부호 */
+  font-size: 3em;
+  color: #3498db;
+  line-height: 0.1em;
+  vertical-align: -0.4em;
+  margin-right: 0.1em;
+}
+
+/* 한 줄 말줄임 */
+.article .card-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 3줄 말줄임 */
+.article .card-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* 선택 영역 색상 */
+.article ::selection {
+  background: #2c3e50;
+  color: #fff;
+}

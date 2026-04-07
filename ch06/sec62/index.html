@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.2 변수와 데이터 타입</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'나눔고딕',sans-serif;background:#0f0f1a;color:#e0e0e0;padding:32px 20px}
+        .wrap{max-width:960px;margin:0 auto}
+        h1{font-size:1.5rem;color:#89b4fa;margin-bottom:6px}
+        .sub{color:#6c7086;font-size:.9rem;margin-bottom:28px}
+        .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:20px}
+        .tab{padding:7px 16px;border:1px solid #313244;border-radius:6px;cursor:pointer;font-size:13px;background:#1e1e2e;color:#a6adc8;transition:all .15s}
+        .tab.active,.tab:hover{border-color:#89b4fa;color:#89b4fa;background:#1e2a3e}
+        .panel{display:none}
+        .panel.active{display:block}
+        .card{background:#1e1e2e;border:1px solid #313244;border-radius:10px;padding:20px;margin-bottom:16px}
+        h2{font-size:1rem;color:#cba6f7;margin-bottom:12px}
+        pre{background:#11111b;border-radius:6px;padding:14px;overflow-x:auto;font-family:'D2Coding',Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cdd6f4;white-space:pre-wrap;word-break:break-all}
+        .run-btn{margin-top:10px;background:#313244;border:1px solid #45475a;color:#cdd6f4;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit}
+        .run-btn:hover{border-color:#89b4fa;color:#89b4fa}
+        .output{background:#11111b;border:1px solid #313244;border-radius:6px;padding:12px;margin-top:8px;font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#a6e3a1;min-height:48px;white-space:pre-wrap}
+        .output:empty::before{content:'▶ 실행 버튼을 누르면 결과가 여기에 표시됩니다';color:#45475a;font-size:11px}
+        .file-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+        .file-list li a{display:flex;align-items:center;gap:8px;background:#1e1e2e;border:1px solid #313244;border-radius:6px;padding:9px 14px;color:#cdd6f4;text-decoration:none;font-size:13px;transition:border-color .2s}
+        .file-list li a:hover{border-color:#89b4fa;color:#89b4fa}
+        .badge{font-size:10px;background:#313244;padding:2px 7px;border-radius:10px;color:#6c7086;margin-left:auto}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>📖 6.2 변수와 데이터 타입</h1>
+    <p class="sub">var · let · const · 문자열 · 숫자 · 배열 · 객체 · 타입 확인</p>
+
+    <div class="card">
+        <h2>📂 예제 파일 목록 <small style="color:#6c7086">(sec62/)</small></h2>
+        <ul class="file-list">
+            <li><a href="ex03_var_let_const.js">ex03_var_let_const.js <span class="badge">var·let·const·스코프·TDZ</span></a></li>
+            <li><a href="ex04_string.js">ex04_string.js <span class="badge">문자열 생성·메서드 26개</span></a></li>
+            <li><a href="ex05_number.js">ex05_number.js <span class="badge">숫자·BigInt·Math 객체</span></a></li>
+            <li><a href="ex06_array.js">ex06_array.js <span class="badge">배열 생성·추가·제거·변환</span></a></li>
+            <li><a href="ex07_object.js">ex07_object.js <span class="badge">객체·Map·Set·구조분해</span></a></li>
+            <li><a href="ex08_type_check.js">ex08_type_check.js <span class="badge">typeof·Falsy·Truthy</span></a></li>
+            <li><a href="ex09_grade_system.js">ex09_grade_system.js <span class="badge">종합 실전: 성적 관리</span></a></li>
+        </ul>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active" onclick="show('t1',this)">var·let·const</button>
+        <button class="tab" onclick="show('t2',this)">문자열</button>
+        <button class="tab" onclick="show('t3',this)">배열</button>
+        <button class="tab" onclick="show('t4',this)">객체</button>
+        <button class="tab" onclick="show('t5',this)">종합 실전</button>
+    </div>
+
+    <!-- 탭1: var/let/const -->
+    <div id="t1" class="panel active">
+        <div class="card">
+            <h2>var · let · const 비교</h2>
+            <pre id="c1">// const: 기본값 — 재할당 불가
+const PI = 3.14159;
+const user = { name: '홍길동', age: 28 };
+user.age = 29;  // OK — 객체 내용은 변경 가능
+// user = {};   // TypeError — 참조 자체는 변경 불가
+
+// let: 재할당 필요 시
+let score = 80;
+score = 95;  // OK
+
+// 블록 스코프 확인
+{
+    let blockVar = 'let은 블록 안에서만';
+    var funcVar  = 'var는 함수 전체에서';
+    console.log(blockVar); // OK
+}
+// console.log(blockVar); // ReferenceError!
+console.log(funcVar);     // OK
+
+console.log('score:', score);
+console.log('user.age:', user.age);</pre>
+            <button class="run-btn" onclick="runCode('c1','o1')">▶ 실행</button>
+            <div class="output" id="o1"></div>
+        </div>
+    </div>
+
+    <!-- 탭2: 문자열 -->
+    <div id="t2" class="panel">
+        <div class="card">
+            <h2>문자열 주요 메서드</h2>
+            <pre id="c2">const name = '홍길동';
+const age  = 28;
+const msg  = `안녕하세요, ${name}님! 나이: ${age}세, 내년: ${age+1}세`;
+console.log(msg);
+
+const str = '  Hello, World!  ';
+console.log('trim:', str.trim());
+console.log('upper:', str.trim().toUpperCase());
+console.log('includes World:', str.includes('World'));
+console.log('slice(2,7):', str.slice(2, 7));
+console.log('split:', '사과,바나나,딸기'.split(','));
+console.log('padStart:', '5'.padStart(3,'0'));
+console.log('repeat:', 'ha'.repeat(3));
+console.log('replace:', '안녕 세계'.replace('세계','World'));</pre>
+            <button class="run-btn" onclick="runCode('c2','o2')">▶ 실행</button>
+            <div class="output" id="o2"></div>
+        </div>
+    </div>
+
+    <!-- 탭3: 배열 -->
+    <div id="t3" class="panel">
+        <div class="card">
+            <h2>배열 고차 함수 체이닝</h2>
+            <pre id="c3">const numbers = [3, 1, 4, 1, 5, 9, 2, 6, 5, 3];
+
+// 중복 제거 (Set 활용)
+const unique = [...new Set(numbers)];
+console.log('중복 제거:', unique);
+
+// 정렬
+console.log('오름차순:', [...unique].sort((a,b)=>a-b));
+
+// map + filter + reduce
+const result = unique
+    .filter(n => n > 3)        // 3 초과 필터
+    .map(n => n * 2)           // 2배
+    .reduce((sum,n) => sum+n, 0); // 합계
+console.log('필터→2배→합계:', result);
+
+// 구조 분해
+const [first, second, ...rest] = [10, 20, 30, 40, 50];
+console.log('first:', first, 'second:', second, 'rest:', rest);</pre>
+            <button class="run-btn" onclick="runCode('c3','o3')">▶ 실행</button>
+            <div class="output" id="o3"></div>
+        </div>
+    </div>
+
+    <!-- 탭4: 객체 -->
+    <div id="t4" class="panel">
+        <div class="card">
+            <h2>객체 · Map · Set · 구조 분해</h2>
+            <pre id="c4">const person = { name:'홍길동', age:28, city:'서울' };
+
+// 구조 분해 + 별칭 + 기본값
+const { name, age, job = '개발자' } = person;
+console.log(name, age, job);
+
+// 스프레드로 불변 업데이트
+const updated = { ...person, age: 29, email:'hong@test.com' };
+console.log('updated:', updated);
+
+// Object 메서드
+console.log('keys:', Object.keys(person));
+console.log('entries:', Object.entries(person));
+
+// Map
+const map = new Map([['a',1],['b',2],['c',3]]);
+console.log('Map size:', map.size, 'get b:', map.get('b'));
+
+// Set - 중복 제거
+const set = new Set([1,2,2,3,3,3,4]);
+console.log('Set:', [...set]);</pre>
+            <button class="run-btn" onclick="runCode('c4','o4')">▶ 실행</button>
+            <div class="output" id="o4"></div>
+        </div>
+    </div>
+
+    <!-- 탭5: 종합 실전 -->
+    <div id="t5" class="panel">
+        <div class="card">
+            <h2>종합 실전 — 학생 성적 관리</h2>
+            <pre id="c5">const students = [
+    { id:1, name:'홍길동', scores:{ korean:85, english:90, math:78 }, grade:'A' },
+    { id:2, name:'김철수', scores:{ korean:72, english:68, math:95 }, grade:'B' },
+    { id:3, name:'이영희', scores:{ korean:91, english:88, math:82 }, grade:'A' },
+    { id:4, name:'박민준', scores:{ korean:65, english:70, math:60 }, grade:'C' },
+    { id:5, name:'정수연', scores:{ korean:88, english:95, math:91 }, grade:'A' },
+];
+
+// 1. 각 학생 평균 계산
+const withAvg = students.map(s => {
+    const { korean, english, math } = s.scores;
+    return { ...s, avg: Math.round((korean+english+math)/3*10)/10 };
+});
+
+// 2. 우수자 필터링 (평균 85점 이상, 내림차순)
+const top = withAvg
+    .filter(s => s.avg >= 85)
+    .sort((a,b) => b.avg - a.avg)
+    .map(s => `${s.name}: ${s.avg}점 (${s.grade})`);
+console.log('우수자:', top);
+
+// 3. 학점 분포
+const dist = students.reduce((acc,s)=>{
+    acc[s.grade] = (acc[s.grade]||0)+1; return acc;
+},{});
+console.log('학점 분포:', dist);
+
+// 4. 전체 평균
+const totalAvg = withAvg.reduce((s,st)=>s+st.avg,0)/withAvg.length;
+console.log('전체 평균:', totalAvg.toFixed(1)+'점');</pre>
+            <button class="run-btn" onclick="runCode('c5','o5')">▶ 실행</button>
+            <div class="output" id="o5"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function show(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
+
+function runCode(codeId, outId) {
+    const code = document.getElementById(codeId).textContent;
+    const out  = document.getElementById(outId);
+    const logs = [];
+    const origLog = console.log;
+    console.log = (...args) => {
+        logs.push(args.map(a => typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a)).join(' '));
+        origLog(...args);
+    };
+    try {
+        eval(code);
+        out.style.color = '#a6e3a1';
+        out.textContent = logs.join('\n') || '(출력 없음)';
+    } catch(e) {
+        out.style.color = '#f38ba8';
+        out.textContent = '오류: ' + e.message;
+    }
+    console.log = origLog;
+}
+</script>
+</body>
+</html>

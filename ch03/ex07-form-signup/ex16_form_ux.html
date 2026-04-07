@@ -1,0 +1,149 @@
+<!-- UX 개선 기법 종합 예제 -->
+<style>
+.fg { margin-bottom: 16px; }
+.fg input, .fg textarea { width:100%; padding:10px 12px;
+box-sizing:border-box; border:2px solid #ccc;
+border-radius:6px; transition:border-color .2s; }
+.fg input:focus { border-color:#3498db; outline:none; }
+.fg input.ok  { border-color:#27ae60; }
+.fg input.err { border-color:#e74c3c; }
+.err-msg { color:#e74c3c; font-size:12px; display:none; margin-top:4px; }
+.err-msg.show { display:block; }
+.hint     { color:#888;   font-size:11px; margin-top:3px; }
+.counter  { text-align:right; font-size:11px; color:#888; }
+.pw-wrap  { position:relative; }
+.pw-wrap button { position:absolute; right:10px; top:9px;
+background:none; border:none; cursor:pointer; font-size:16px; }
+.strength-track { height:4px; background:#eee;
+border-radius:2px; margin-top:4px; }
+.strength-fill  { height:100%; border-radius:2px;
+width:0%; transition:width .3s, background .3s; }
+</style>
+
+<form id="uxForm" novalidate>
+<!-- 이메일 — 실시간 검증 -->
+<div class="fg">
+<label for="ux-email">이메일 *</label>
+<input type="email" id="ux-email" name="email"
+required autocomplete="email"
+aria-required="true" aria-describedby="email-err">
+<span id="email-err" class="err-msg" role="alert"></span>
+</div>
+
+<!-- 비밀번호 — 강도 표시기 + 보기/숨기기 -->
+<div class="fg">
+<label for="ux-pw">비밀번호 *</label>
+<div class="pw-wrap">
+<input type="password" id="ux-pw" name="password"
+required minlength="8" autocomplete="new-password"
+aria-describedby="pw-err pw-hint">
+<button type="button" id="togglePw" aria-label="비밀번호 표시">👁</button>
+</div>
+<div class="strength-track">
+<div class="strength-fill" id="strFill"></div>
+</div>
+<span id="pw-hint" class="hint"></span>
+<span id="pw-err" class="err-msg" role="alert"></span>
+</div>
+
+<!-- 소개글 — 문자 수 카운터 -->
+<div class="fg">
+<label for="bio">소개글 (최대 200자)</label>
+<textarea id="bio" name="bio" rows="4" maxlength="200"
+style="width:100%;box-sizing:border-box;padding:10px;
+border:2px solid #ccc;border-radius:6px;"
+aria-describedby="bio-counter"></textarea>
+<div class="counter">
+<span id="bio-cnt">0</span>/200자
+</div>
+</div>
+
+<!-- 직업 — datalist 자동완성 -->
+<div class="fg">
+<label for="job">직업</label>
+<input type="text" id="job" name="job" list="jobList"
+placeholder="직업을 입력하거나 선택하세요">
+<datalist id="jobList">
+<option value="웹 개발자">
+<option value="UI/UX 디자이너">
+<option value="데이터 사이언티스트">
+<option value="프로덕트 매니저">
+</datalist>
+</div>
+
+<button type="submit" id="submitBtn">가입하기</button>
+</form>
+
+<script>
+// ── 비밀번호 강도 계산
+function strength(pw) {
+return [pw.length >= 8, /[A-Z]/.test(pw),
+/[0-9]/.test(pw), /[!@#$%^&*]/.test(pw)]
+.filter(Boolean).length;
+}
+
+const pwInput = document.getElementById('ux-pw');
+const fill    = document.getElementById('strFill');
+const pwHint  = document.getElementById('pw-hint');
+
+pwInput.addEventListener('input', () => {
+const s = strength(pwInput.value);
+const colors = ['','#e74c3c','#f39c12','#3498db','#27ae60'];
+const labels = ['','매우 약함','약함','보통','강함'];
+fill.style.width      = s * 25 + '%';
+fill.style.background = colors[s];
+pwHint.textContent    = labels[s];
+pwHint.style.color    = colors[s];
+});
+
+// ── 비밀번호 보기/숨기기
+document.getElementById('togglePw').addEventListener('click', function() {
+const show = pwInput.type === 'password';
+pwInput.type          = show ? 'text' : 'password';
+this.textContent      = show ? '🙈' : '👁';
+this.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시');
+});
+
+// ── 문자 수 카운터
+const bioEl  = document.getElementById('bio');
+const bioCnt = document.getElementById('bio-cnt');
+bioEl.addEventListener('input', () => {
+bioCnt.textContent = bioEl.value.length;
+bioCnt.style.color = bioEl.value.length >= 180 ? '#e74c3c' : '#888';
+});
+
+// ── 이메일 실시간 검증
+const emailEl  = document.getElementById('ux-email');
+const emailErr = document.getElementById('email-err');
+emailEl.addEventListener('blur', () => {
+if (!emailEl.validity.valid) {
+emailErr.textContent = emailEl.validity.valueMissing
+? '이메일을 입력하세요.' : '올바른 이메일 형식이 아닙니다.';
+emailErr.classList.add('show');
+emailEl.classList.add('err');
+} else {
+emailErr.classList.remove('show');
+emailEl.classList.replace('err','ok') || emailEl.classList.add('ok');
+}
+});
+
+// ── localStorage 자동 저장 (3초마다)
+setInterval(() => {
+localStorage.setItem('form_draft', JSON.stringify({
+email: emailEl.value,
+bio:   bioEl.value,
+job:   document.getElementById('job').value
+}));
+}, 3000);
+
+// ── 페이지 로딩 시 임시 저장값 복원
+(function loadDraft() {
+const d = localStorage.getItem('form_draft');
+if (!d) return;
+const p = JSON.parse(d);
+emailEl.value = p.email || '';
+bioEl.value   = p.bio   || '';
+document.getElementById('job').value = p.job || '';
+bioCnt.textContent = bioEl.value.length;
+})();
+</script>

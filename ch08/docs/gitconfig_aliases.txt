@@ -1,0 +1,15 @@
+# ~/.gitconfig 에 추가하는 Git 별칭(alias)
+[alias]
+st  = status
+co  = checkout
+br  = branch
+cm  = commit -m
+lg  = log --oneline --graph --decorate --all
+last= log -1 HEAD --stat
+undo= reset --soft HEAD~1
+df  = diff --color
+
+# 사용 예시
+git st         # git status
+git cm "메시지" # git commit -m "메시지"
+git lg         # 예쁜 그래프 로그

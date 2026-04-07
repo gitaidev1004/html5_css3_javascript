@@ -1,0 +1,30 @@
+/* ── css/layout.css — Flex + Grid 혼합 레이아웃 ── */
+
+.container { width:min(100% - 32px, 1200px); margin:0 auto; }
+
+/* About — 2열 Grid */
+.about__grid {
+display:grid; grid-template-columns:1fr 1fr;
+gap:var(--sp-xl); align-items:center;
+}
+
+/* Skills — auto-fit Grid */
+.skills__grid {
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(160px, 1fr));
+gap:var(--sp-md);
+}
+
+/* Projects — 3열 Grid + dense */
+.projects__grid {
+display:grid;
+grid-template-columns:repeat(3, 1fr);
+gap:var(--sp-lg);
+grid-auto-flow:dense;
+}
+
+/* Contact — 2열 Grid */
+.contact__grid {
+display:grid; grid-template-columns:1fr 1.5fr;
+gap:var(--sp-xl); align-items:start;
+}

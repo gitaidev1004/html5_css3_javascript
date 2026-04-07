@@ -1,0 +1,85 @@
+<!-- 접근성 고려 디자인 핵심 CSS + HTML -->
+<style>
+/* ── 1. 포커스 스타일: 키보드 사용자에게만 표시 */
+:focus { outline: none; }   /* 마우스 클릭 시 outline 제거 */
+:focus-visible {
+outline: 3px solid #3498db;
+outline-offset: 2px;
+border-radius: 3px;
+}
+
+/* ── 2. 색상 대비가 충분한 텍스트 색상 */
+body  { color: #1a1a2e; }   /* 배경 #fff 기준 대비 약 17:1 */
+.hint { color: #6c757d; }   /* 배경 #fff 기준 대비 약 4.6:1 (AA 통과) */
+/* 절대 금지: color: #aaa; (배경 #fff 기준 대비 약 2.3:1 — 미통과) */
+
+/* ── 3. 폰트 크기 rem 단위 사용 */
+html { font-size: 16px; }  /* 1rem = 16px */
+body { font-size: 1rem; line-height: 1.6; }
+h1   { font-size: 2rem; }
+h2   { font-size: 1.5rem; }
+h3   { font-size: 1.25rem; }
+small, .caption { font-size: 0.875rem; }  /* 14px */
+
+/* ── 4. 터치 타겟 최소 크기 */
+button, a, input[type=checkbox], input[type=radio] {
+min-height: 44px;
+min-width:  44px;
+padding:    10px 16px;
+}
+
+/* ── 5. 애니메이션 줄이기 */
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after {
+animation-duration:       0.01ms !important;
+animation-iteration-count: 1      !important;
+transition-duration:      0.01ms !important;
+scroll-behavior: auto !important;
+}
+}
+
+/* ── 6. 다크 모드 지원 */
+@media (prefers-color-scheme: dark) {
+body  { background: #1a1a2e; color: #e0e0e0; }
+a     { color: #5dade2; }
+input { background: #2c3e50; color: #e0e0e0;
+border-color: #4a5568; }
+}
+
+/* ── 7. 고대비 모드 */
+@media (forced-colors: active) {
+/* Windows 고대비 모드에서 CSS 배경 이미지는 표시 안 됨 */
+/* 아이콘을 CSS bg로만 표현하면 안 되는 이유 */
+.icon { forced-color-adjust: none; }
+}
+</style>
+
+<!-- 오류 표시: 색상 + 아이콘 + 텍스트 모두 사용 -->
+<div class="field-group">
+<label for="email2">이메일</label>
+<input type="email" id="email2" name="email"
+aria-invalid="true"
+aria-describedby="email2-err"
+style="border-color:#e74c3c;">
+<span id="email2-err" role="alert"
+style="color:#e74c3c; font-size:12px;">
+⚠ 올바른 이메일 형식을 입력하세요. (예: user@domain.com)
+</span>
+</div>
+
+<!-- 이미지 접근성 -->
+<!-- 의미 있는 이미지 -->
+<img src="chart.png" alt="2024년 1분기 매출이 1,200만 원으로
+전분기 대비 15% 증가한 막대 그래프">
+
+<!-- 장식용 이미지 (alt 빈 문자열 + role=presentation) -->
+<img src="divider.png" alt="" role="presentation">
+
+<!-- 복잡한 그래프: 인접 텍스트로 상세 설명 -->
+<figure>
+<img src="complex-chart.png" alt="월별 방문자 추이 그래프">
+<figcaption>
+2024년 1월~12월 월별 방문자 수. 1월 1,200명에서 시작해
+성수기인 7~8월에 최대 3,500명을 기록했으며, 12월 2,100명으로 마감.
+</figcaption>
+</figure>

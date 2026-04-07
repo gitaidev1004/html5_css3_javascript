@@ -1,0 +1,40 @@
+/* ── css/responsive.css — 모바일 퍼스트 반응형 ── */
+
+/* 모바일 기본 */
+.about__grid,
+.contact__grid    { grid-template-columns:1fr; }
+.projects__grid   { grid-template-columns:1fr; }
+.header__nav      { display:none; }
+.btn-hamburger    { display:flex; }
+
+/* 모바일 메뉴 오픈 */
+.header__nav.open {
+display:flex; flex-direction:column;
+position:fixed; top:var(--nav-h); left:0; right:0;
+background:var(--c-white); padding:12px;
+border-top:1px solid var(--c-border);
+box-shadow:var(--shadow);
+}
+.header__nav.open ul { flex-direction:column; margin-left:0; }
+
+/* 태블릿 (768px~) */
+@media (min-width:48em) {
+.projects__grid { grid-template-columns:repeat(2, 1fr); }
+.about__grid    { grid-template-columns:1fr 1fr; }
+}
+
+/* 데스크톱 (1024px~) */
+@media (min-width:64em) {
+.header__nav   { display:flex; }
+.btn-hamburger { display:none; }
+.projects__grid{ grid-template-columns:repeat(3, 1fr); }
+.contact__grid { grid-template-columns:1fr 1.5fr; }
+}
+
+/* 섹션 공통 여백 */
+.hero, .about, .skills, .projects, .contact {
+padding:var(--sp-section) 0;
+}
+.about  { background:var(--c-bg); }
+.skills { background:var(--c-white); }
+.contact{ background:var(--c-bg); }

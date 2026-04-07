@@ -1,0 +1,35 @@
+/* 성능 최적화 체크리스트 */
+
+/* ── 이미지 최적화 ── */
+// 1. WebP 변환 (PNG·JPG 대비 25-35% 크기 절감)
+//    cwebp -q 80 image.jpg -o image.webp
+
+// 2. width·height 속성 명시 (CLS 방지)
+<img src="profile.webp" alt="" width="400" height="400" loading="lazy">
+
+// 3. 히어로 이미지는 preload (LCP 개선)
+<link rel="preload" as="image" href="images/hero-bg.webp"
+fetchpriority="high">
+
+/* ── CSS 최적화 ── */
+// Critical CSS 인라인 (<head> 내 <style>)
+// 위에 접힌 콘텐츠(Above the fold) 렌더에 필요한 CSS만
+
+// 나머지 CSS는 비블로킹 로드
+<link rel="preload" href="css/components.css" as="style"
+onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/components.css"></noscript>
+
+/* ── JS 최적화 ── */
+// defer: HTML 파싱 완료 후 실행 (기본 권장)
+<script src="js/main.js" defer></script>
+
+// 폰트 표시 최적화
+// font-display: swap — 폰트 로딩 전 시스템 폰트 표시
+// Google Fonts URL에 &display=swap 파라미터 이미 포함
+
+/* ── 캐싱 헤더 (서버 또는 .htaccess) ── */
+// GitHub Pages는 자동으로 캐싱 헤더 설정
+// 커스텀 서버 사용 시:
+// Cache-Control: public, max-age=31536000 (1년) — 이미지·폰트
+// Cache-Control: no-cache — HTML (항상 최신 버전 확인)

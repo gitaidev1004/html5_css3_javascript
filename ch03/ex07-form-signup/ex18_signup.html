@@ -1,0 +1,284 @@
+<!-- 회원가입 폼 완전 예제 -->
+<form id="signupForm" action="/api/signup" method="POST"
+enctype="multipart/form-data" novalidate>
+
+<!-- ── 기본 정보 fieldset ── -->
+<fieldset>
+<legend>기본 정보</legend>
+
+<div class="fg">
+<label for="su-name">이름 *</label>
+<input type="text" id="su-name" name="name"
+required minlength="2" maxlength="30"
+pattern="[가-힣A-Za-z]{2,30}"
+title="한글 또는 영문 2~30자"
+autocomplete="name" aria-required="true"
+aria-describedby="su-name-err">
+<span id="su-name-err" class="err-msg" role="alert"></span>
+</div>
+
+<div class="fg">
+<label for="su-email">이메일 *</label>
+<input type="email" id="su-email" name="email"
+required autocomplete="email" aria-required="true"
+aria-describedby="su-email-hint su-email-err">
+<span id="su-email-hint" class="hint">가입 확인 이메일이 발송됩니다.</span>
+<span id="su-email-err"  class="err-msg" role="alert"></span>
+</div>
+
+<div class="fg">
+<label for="su-pw">비밀번호 *</label>
+<div class="inp-wrap">
+<input type="password" id="su-pw" name="password"
+required minlength="8"
+pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,}"
+title="영문+숫자 조합 8자 이상"
+autocomplete="new-password" aria-required="true"
+aria-describedby="su-pw-hint su-pw-err">
+<button type="button" class="toggle-btn" id="su-toggle"
+aria-label="비밀번호 표시">👁</button>
+</div>
+<div class="strength-track">
+<div class="strength-fill" id="su-str-fill"></div>
+</div>
+<span id="su-pw-hint" class="hint"></span>
+<span id="su-pw-err"  class="err-msg" role="alert"></span>
+</div>
+
+<div class="fg">
+<label for="su-pw2">비밀번호 확인 *</label>
+<input type="password" id="su-pw2" name="password2"
+required autocomplete="new-password" aria-required="true"
+aria-describedby="su-pw2-err">
+<span id="su-pw2-err" class="err-msg" role="alert"></span>
+</div>
+
+<!-- 프로필 이미지 업로드 -->
+<div class="fg">
+<label for="su-avatar">프로필 이미지</label>
+<input type="file" id="su-avatar" name="avatar"
+accept="image/png,image/jpeg,image/gif,image/webp"
+aria-describedby="avatar-hint">
+<span id="avatar-hint" class="hint">PNG·JPG·GIF·WebP, 5MB 이하</span>
+<div id="avatarPreview"></div>
+</div>
+</fieldset>
+
+<!-- ── 추가 정보 fieldset ── -->
+<fieldset>
+<legend>추가 정보</legend>
+
+<div class="fg">
+<label for="su-tel">전화번호</label>
+<input type="tel" id="su-tel" name="phone"
+pattern="0[0-9]{1,2}-[0-9]{3,4}-[0-9]{4}"
+placeholder="010-1234-5678"
+autocomplete="tel" inputmode="tel"
+aria-describedby="su-tel-err">
+<span id="su-tel-err" class="err-msg" role="alert"></span>
+</div>
+
+<div class="fg">
+<label for="su-birth">생년월일</label>
+<input type="date" id="su-birth" name="birthday"
+min="1900-01-01" max="2010-12-31"
+autocomplete="bday">
+</div>
+
+<!-- 성별 라디오 -->
+<fieldset>
+<legend>성별</legend>
+<label><input type="radio" name="gender" value="M"> 남성</label>
+<label><input type="radio" name="gender" value="F"> 여성</label>
+<label><input type="radio" name="gender" value="N"> 선택 안함</label>
+</fieldset>
+
+<!-- 관심 분야 체크박스 -->
+<fieldset>
+<legend>관심 분야 (복수 선택)</legend>
+<label><input type="checkbox" name="interest" value="html"> HTML5</label>
+<label><input type="checkbox" name="interest" value="css"> CSS3</label>
+<label><input type="checkbox" name="interest" value="js"> JavaScript</label>
+<label><input type="checkbox" name="interest" value="react"> React</label>
+<label><input type="checkbox" name="interest" value="node"> Node.js</label>
+</fieldset>
+
+<!-- 국가 선택 -->
+<div class="fg">
+<label for="su-country">국가</label>
+<select id="su-country" name="country"
+autocomplete="country">
+<option value="">-- 선택 --</option>
+<option value="KR" selected>대한민국</option>
+<option value="US">미국</option>
+<option value="JP">일본</option>
+<option value="CN">중국</option>
+</select>
+</div>
+
+<!-- 소개글 -->
+<div class="fg">
+<label for="su-bio">자기소개 (선택)</label>
+<textarea id="su-bio" name="bio" rows="3" maxlength="300"
+placeholder="자신을 소개해 주세요. (최대 300자)"
+aria-describedby="su-bio-cnt"
+style="width:100%;padding:10px;border:2px solid #ddd;border-radius:6px;">
+</textarea>
+<div style="text-align:right;font-size:11px;color:#888;">
+<span id="su-bio-cnt">0</span>/300자
+</div>
+</div>
+</fieldset>
+
+<!-- ── 약관 동의 fieldset ── -->
+<fieldset>
+<legend>약관 동의</legend>
+
+<!-- 전체 동의 -->
+<label style="font-weight:bold; display:flex; align-items:center; gap:8px;">
+<input type="checkbox" id="agreeAll">
+전체 동의 (필수·선택 포함)
+</label>
+<hr style="border:none; border-top:1px solid #eee; margin:10px 0;">
+
+<!-- 이용약관 (필수) -->
+<details>
+<summary style="cursor:pointer;">
+<label style="cursor:pointer;">
+<input type="checkbox" id="agreeTerms" name="agreeTerms"
+required aria-required="true">
+<strong>이용약관 동의</strong> (필수)
+</label>
+</summary>
+<div style="background:#f9f9f9; padding:10px; font-size:12px;
+max-height:80px; overflow-y:auto; margin-top:4px;">
+제1조 (목적) 본 약관은 서비스 이용에 관한 조건을 규정합니다...
+</div>
+</details>
+
+<!-- 개인정보 처리방침 (필수) -->
+<details style="margin-top:8px;">
+<summary style="cursor:pointer;">
+<label style="cursor:pointer;">
+<input type="checkbox" id="agreePrivacy" name="agreePrivacy"
+required aria-required="true">
+<strong>개인정보 수집·이용 동의</strong> (필수)
+</label>
+</summary>
+<div style="background:#f9f9f9; padding:10px; font-size:12px;">
+수집 항목: 이름, 이메일, 전화번호...
+</div>
+</details>
+
+<!-- 마케팅 수신 동의 (선택) -->
+<label style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+<input type="checkbox" id="agreeMarketing" name="agreeMarketing">
+마케팅 정보 수신 동의 (선택)
+</label>
+</fieldset>
+
+<!-- CSRF 토큰 -->
+<input type="hidden" name="csrf_token" value="CSRF_TOKEN_HERE">
+
+<!-- 제출 버튼 -->
+<button type="submit" id="su-submit" class="btn-primary">회원가입</button>
+</form>
+
+<script>
+// ── 비밀번호 강도
+const suPw   = document.getElementById('su-pw');
+const suFill = document.getElementById('su-str-fill');
+const suHint = document.getElementById('su-pw-hint');
+suPw.addEventListener('input', () => {
+const s = [suPw.value.length>=8, /[A-Z]/.test(suPw.value),
+/[0-9]/.test(suPw.value), /[!@#$%]/.test(suPw.value)]
+.filter(Boolean).length;
+const c = ['','#e74c3c','#f39c12','#3498db','#27ae60'];
+const l = ['','매우 약함','약함','보통','강함'];
+suFill.style.width      = s*25+'%';
+suFill.style.background = c[s];
+suHint.textContent      = l[s]; suHint.style.color = c[s];
+});
+
+// ── 비밀번호 확인
+const suPw2    = document.getElementById('su-pw2');
+const suPw2Err = document.getElementById('su-pw2-err');
+function checkPw() {
+if (suPw2.value && suPw.value !== suPw2.value) {
+suPw2.setCustomValidity('비밀번호가 일치하지 않습니다.');
+suPw2Err.textContent = '비밀번호가 일치하지 않습니다.';
+suPw2Err.classList.add('show');
+} else {
+suPw2.setCustomValidity('');
+suPw2Err.classList.remove('show');
+}
+}
+[suPw, suPw2].forEach(el => el.addEventListener('input', checkPw));
+
+// ── 전체 동의 토글
+const agreeAll = document.getElementById('agreeAll');
+const agreeEls = document.querySelectorAll(
+'#agreeTerms, #agreePrivacy, #agreeMarketing'
+);
+agreeAll.addEventListener('change', () => {
+agreeEls.forEach(cb => { cb.checked = agreeAll.checked; });
+});
+agreeEls.forEach(cb => cb.addEventListener('change', () => {
+agreeAll.checked = [...agreeEls].every(c => c.checked);
+}));
+
+// ── 프로필 이미지 미리보기
+document.getElementById('su-avatar').addEventListener('change', function() {
+const file = this.files[0];
+if (!file) return;
+if (file.size > 5 * 1024 * 1024) {
+alert('파일 크기는 5MB 이하여야 합니다.');
+this.value = ''; return;
+}
+const reader = new FileReader();
+reader.onload = e => {
+const prev = document.getElementById('avatarPreview');
+prev.innerHTML = `<img src="${e.target.result}"
+style="width:80px;height:80px;object-fit:cover;
+border-radius:50%;margin-top:8px;" alt="프로필 미리보기">`;
+};
+reader.readAsDataURL(file);
+});
+
+// ── bio 카운터
+const suBio    = document.getElementById('su-bio');
+const suBioCnt = document.getElementById('su-bio-cnt');
+suBio.addEventListener('input', () => {
+suBioCnt.textContent = suBio.value.length;
+});
+
+// ── 비밀번호 보기/숨기기
+document.getElementById('su-toggle').addEventListener('click', function() {
+const show   = suPw.type === 'password';
+suPw.type    = show ? 'text' : 'password';
+this.textContent = show ? '🙈' : '👁';
+});
+
+// ── 폼 제출
+document.getElementById('signupForm').addEventListener('submit', async e => {
+e.preventDefault();
+checkPw();
+if (!e.target.checkValidity()) {
+e.target.querySelector(':invalid')?.focus();
+return;
+}
+const btn = document.getElementById('su-submit');
+btn.disabled = true; btn.textContent = '처리 중...';
+try {
+const fd  = new FormData(e.target);
+const res = await fetch('/api/signup', { method:'POST', body: fd });
+if (res.ok) location.href = '/signup-complete';
+else {
+const err = await res.json();
+alert(err.message || '가입 중 오류가 발생했습니다.');
+}
+} finally {
+btn.disabled = false; btn.textContent = '회원가입';
+}
+});
+</script>

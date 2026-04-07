@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.3 연산자와 조건문</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'나눔고딕',sans-serif;background:#0f0f1a;color:#e0e0e0;padding:32px 20px}
+        .wrap{max-width:960px;margin:0 auto}
+        h1{font-size:1.5rem;color:#89b4fa;margin-bottom:6px}
+        .sub{color:#6c7086;font-size:.9rem;margin-bottom:28px}
+        .card{background:#1e1e2e;border:1px solid #313244;border-radius:10px;padding:20px;margin-bottom:16px}
+        h2{font-size:1rem;color:#cba6f7;margin-bottom:12px}
+        pre{background:#11111b;border-radius:6px;padding:14px;overflow-x:auto;font-family:'D2Coding',Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cdd6f4;white-space:pre-wrap}
+        .run-btn{margin-top:10px;background:#313244;border:1px solid #45475a;color:#cdd6f4;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit}
+        .run-btn:hover{border-color:#89b4fa;color:#89b4fa}
+        .output{background:#11111b;border:1px solid #313244;border-radius:6px;padding:12px;margin-top:8px;font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#a6e3a1;min-height:48px;white-space:pre-wrap}
+        .output:empty::before{content:'▶ 실행 버튼을 누르세요';color:#45475a;font-size:11px}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .file-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+        .file-list li a{display:flex;align-items:center;gap:8px;background:#1e1e2e;border:1px solid #313244;border-radius:6px;padding:9px 14px;color:#cdd6f4;text-decoration:none;font-size:13px;transition:border-color .2s}
+        .file-list li a:hover{border-color:#89b4fa;color:#89b4fa}
+        .badge{font-size:10px;background:#313244;padding:2px 7px;border-radius:10px;color:#6c7086;margin-left:auto}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>📖 6.3 연산자와 조건문</h1>
+    <p class="sub">산술 · 비교(===vs==) · 논리 · 단락평가 · if · switch · 삼항</p>
+
+    <div class="card">
+        <h2>📂 예제 파일 목록 <small style="color:#6c7086">(sec63/)</small></h2>
+        <ul class="file-list">
+            <li><a href="ex10_operators.js">ex10_operators.js <span class="badge">산술·비교·논리·단락평가</span></a></li>
+            <li><a href="ex11_conditionals.js">ex11_conditionals.js <span class="badge">if·switch·삼항·옵셔널체이닝</span></a></li>
+            <li><a href="ex12_bmi_grade.js">ex12_bmi_grade.js <span class="badge">종합 실전: BMI·등급·권한</span></a></li>
+        </ul>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>== vs === 비교</h2>
+            <pre id="c1">// == 타입 변환 후 비교 (비권장)
+console.log('== 결과:');
+console.log(1   == '1');   // true  ⚠
+console.log(0   == false); // true  ⚠
+console.log(''  == false); // true  ⚠
+console.log(null== undefined); // true ⚠
+
+// === 타입+값 동시 비교 (권장)
+console.log('\n=== 결과:');
+console.log(1   === '1');  // false ✅
+console.log(0   === false);// false ✅
+console.log(null=== undefined); // false ✅</pre>
+            <button class="run-btn" onclick="run('c1','o1')">▶ 실행</button>
+            <div class="output" id="o1"></div>
+        </div>
+
+        <div class="card">
+            <h2>논리 연산자 단락 평가</h2>
+            <pre id="c2">// && : 앞이 falsy면 앞 반환, truthy면 뒤 반환
+const user = { name:'홍길동', isAdmin:true };
+const menu = user.isAdmin && '관리자 메뉴';
+console.log('&&:', menu); // '관리자 메뉴'
+
+// || : falsy면 기본값
+const port = undefined || 3000;
+console.log('||:', port); // 3000
+
+// ?? : null/undefined일 때만 기본값
+const count = 0;
+console.log('||:', count || 10);  // 10  (0도 falsy!)
+console.log('??:', count ?? 10);  // 0   (0은 그대로)
+
+// 옵셔널 체이닝
+const city = user?.address?.city ?? '서울';
+console.log('??:', city); // '서울'</pre>
+            <button class="run-btn" onclick="run('c2','o2')">▶ 실행</button>
+            <div class="output" id="o2"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>🏥 BMI 계산기 + 성적 등급 실전</h2>
+        <pre id="c3">// BMI 계산기
+function calcBMI(kg, cm) {
+    const m = cm / 100;
+    const bmi = kg / (m ** 2);
+    let cat;
+    if      (bmi < 18.5) cat = '저체중';
+    else if (bmi < 23)   cat = '정상';
+    else if (bmi < 25)   cat = '과체중';
+    else if (bmi < 30)   cat = '1단계 비만';
+    else                  cat = '2단계 비만';
+    return { bmi: Math.round(bmi*10)/10, cat };
+}
+
+// 성적 등급 (switch)
+function getGrade(score) {
+    switch (Math.floor(score / 10)) {
+        case 10: case 9: return 'A';
+        case 8:          return 'B';
+        case 7:          return 'C';
+        case 6:          return 'D';
+        default:         return 'F';
+    }
+}
+
+console.log(calcBMI(70, 175)); // { bmi:22.9, cat:'정상' }
+console.log(calcBMI(90, 170)); // { bmi:31.1, cat:'2단계 비만' }
+[100, 95, 85, 75, 65, 55].forEach(s =>
+    console.log(`${s}점 → ${getGrade(s)}`)
+);</pre>
+        <button class="run-btn" onclick="run('c3','o3')">▶ 실행</button>
+        <div class="output" id="o3"></div>
+    </div>
+</div>
+
+<script>
+function run(codeId, outId) {
+    const code = document.getElementById(codeId).textContent;
+    const out  = document.getElementById(outId);
+    const logs = [];
+    const orig = console.log;
+    console.log = (...a) => { logs.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')); orig(...a); };
+    try { eval(code); out.style.color='#a6e3a1'; out.textContent=logs.join('\n')||'(출력없음)'; }
+    catch(e) { out.style.color='#f38ba8'; out.textContent='오류: '+e.message; }
+    console.log = orig;
+}
+</script>
+</body>
+</html>

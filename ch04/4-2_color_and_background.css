@@ -1,0 +1,483 @@
+/* ============================================================
+   4.2 색상과 배경 - 색상 표현 방식, 배경 이미지, 그라디언트, 필터
+   ============================================================ */
+
+/* ── 색상 표현 방식 종합 예제 ── */
+
+/* 키워드 */
+.transparent-bg { background: transparent; }
+.inherit-color { border-color: currentColor; }
+
+/* HEX */
+.hex-full { color: #2c3e50; }
+.hex-short { color: #fff; }               /* #ffffff 단축 */
+.hex-alpha { background: #2c3e5080; }     /* 50% 투명도 */
+
+/* RGB / RGBA */
+.rgb { color: rgb(44, 62, 80); }
+.rgba { background: rgba(0, 0, 0, 0.5); } /* 반투명 검정 오버레이 */
+
+/* 새 RGB 문법 (CSS4) */
+.rgb-new { color: rgb(44 62 80 / 80%); }
+
+/* HSL --- 색상 팔레트 설계 */
+:root {
+  --hue: 210; /* 파란색 계열 */
+  --sat: 55%;
+  --bg-light: hsl(var(--hue) var(--sat) 95%); /* 매우 밝음 */
+  --bg-mid:   hsl(var(--hue) var(--sat) 60%); /* 중간 */
+  --bg-dark:  hsl(var(--hue) var(--sat) 25%); /* 어두움 */
+  /* 동일 색조의 밝기만 바꿔 일관된 팔레트 생성 가능 */
+}
+
+/* Oklch --- P3 색상 영역 지원 */
+@supports (color: oklch(50% 0.2 250)) {
+  .vivid-btn { background: oklch(60% 0.25 250); }
+}
+
+/* 반투명 색상 활용 패턴 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* currentColor 활용 --- 글자색과 아이콘 색상 자동 동기화 */
+.icon-btn {
+  color: #e74c3c; /* 글자색 설정 */
+}
+
+.icon-btn svg {
+  fill: currentColor;   /* SVG 아이콘도 자동으로 #e74c3c */
+  stroke: currentColor;
+}
+
+.icon-btn:hover { color: #c0392b; } /* 이 한 줄로 텍스트+아이콘 동시 변경 */
+
+
+/* ── 다중 배경 이미지 예제 ── */
+
+/* 2중 배경 이미지 */
+.dual-bg {
+  background-image:
+    url('images/overlay-pattern.png'), /* 레이어 1 (앞) */
+    url('images/hero-bg.jpg');          /* 레이어 2 (뒤) */
+  background-repeat:
+    repeat,    /* 패턴은 반복 */
+    no-repeat; /* 배경은 반복 안함 */
+  background-position:
+    top left,       /* 패턴 위치 */
+    center center;  /* 배경 중앙 */
+  background-size:
+    auto,  /* 패턴 원본 크기 */
+    cover; /* 배경 꽉 채우기 */
+}
+
+/* 3중 배경 이미지 단축 문법 */
+.triple-bg {
+  background:
+    /* 이미지1: 우상단 별 패턴 */
+    url('stars.png') no-repeat top right / 200px auto,
+    /* 이미지2: 좌하단 물결 패턴 */
+    url('waves.svg') no-repeat bottom left / cover,
+    /* 색상: 최하단에 기본 색상 */
+    linear-gradient(135deg, #1a1a2e, #16213e);
+}
+
+/* background-clip: text --- 텍스트 모양으로 배경 잘라내기 */
+.gradient-text {
+  background: linear-gradient(135deg, #3498db, #e74c3c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* 폴백 */
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+/* 다중 배경 이미지를 이용한 장식 테두리 효과 */
+.decorative-border {
+  background:
+    /* 상단 장식선 */
+    linear-gradient(var(--c-accent), var(--c-accent)) top / 100% 4px no-repeat,
+    /* 하단 장식선 */
+    linear-gradient(var(--c-primary), var(--c-primary)) bottom / 100% 4px no-repeat,
+    /* 본문 배경 */
+    #fff;
+  border: none;
+  padding: 24px;
+}
+
+
+/* ── background-repeat·position·size·attachment·origin·clip 상세 ── */
+
+.repeat-default { background-repeat: repeat; }   /* 가로·세로 반복 */
+.repeat-x { background-repeat: repeat-x; }        /* 가로만 반복 */
+.repeat-y { background-repeat: repeat-y; }        /* 세로만 반복 */
+.no-repeat { background-repeat: no-repeat; }      /* 반복 없음 */
+.repeat-space { background-repeat: space; }        /* 이미지를 자르지 않고 동일 간격으로 배치 */
+.repeat-round { background-repeat: round; }        /* 이미지를 늘리거나 줄여 딱 맞게 배치 */
+
+.pos-keyword { background-position: center; }
+.pos-two-key { background-position: top right; }
+.pos-percent { background-position: 75% 25%; }
+.pos-pixel   { background-position: 20px 40px; }
+.pos-mixed   { background-position: right 20px bottom 30px; } /* 키워드 + 오프셋 */
+
+.size-auto    { background-size: auto; }         /* 이미지 원본 크기 유지 */
+.size-cover   { background-size: cover; }        /* 요소를 완전히 덮음 */
+.size-contain { background-size: contain; }      /* 이미지 전체가 보이도록 맞춤 */
+.size-px      { background-size: 200px 150px; } /* 절대 크기 */
+.size-percent { background-size: 50% auto; }    /* 상대 크기 */
+.size-multi   { background-size: 100px, cover; }/* 다중 배경 각각 지정 */
+
+/* 패럴랙스 효과 */
+.parallax {
+  background-image: url('images/parallax-bg.jpg');
+  background-attachment: fixed;   /* 스크롤 시 배경 고정 */
+  background-size: cover;
+  background-position: center;
+  min-height: 400px;
+}
+
+.origin-padding { background-origin: padding-box; } /* 기본 */
+.origin-border  { background-origin: border-box; }
+.origin-content { background-origin: content-box; }
+
+.clip-border  { background-clip: border-box; }  /* 기본 */
+.clip-padding { background-clip: padding-box; }
+.clip-content { background-clip: content-box; }
+.clip-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 실전 예제: 히어로 섹션 */
+.hero {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.2) 0%,
+      rgba(0,0,0,0.7) 100%
+    ),
+    url('images/hero.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+
+/* ── 선형·방사형·원뿔형 그라디언트 종합 예제 ── */
+
+/* linear-gradient: 선형 그라디언트 */
+.lg-basic   { background: linear-gradient(#3498db, #2c3e50); }
+.lg-right   { background: linear-gradient(to right, #3498db, #9b59b6); }
+.lg-45deg   { background: linear-gradient(45deg, #e74c3c, #f39c12); }
+.lg-135deg  { background: linear-gradient(135deg, #2c3e50, #3498db); }
+
+/* 여러 색상 정지점(color stop) */
+.lg-multi {
+  background: linear-gradient(
+    to right,
+    #e74c3c 0%,
+    #f39c12 25%,
+    #27ae60 50%,
+    #3498db 75%,
+    #9b59b6 100%
+  );
+}
+
+/* 날카로운 경계선 (색상 정지점 같은 위치에 두 번) */
+.lg-stripes {
+  background: linear-gradient(
+    to right,
+    #3498db 0%, #3498db 33%,  /* 파랑 */
+    #fff    33%, #fff    66%,  /* 흰색 */
+    #e74c3c 66%, #e74c3c 100% /* 빨강 */
+  );
+}
+
+/* repeating-linear-gradient: 줄무늬 패턴 */
+.lg-repeat {
+  background: repeating-linear-gradient(
+    45deg,
+    #f0f0f0 0px,  #f0f0f0 10px,
+    #fff    10px, #fff    20px
+  );
+}
+
+/* radial-gradient: 방사형 그라디언트 */
+.rg-basic   { background: radial-gradient(#f39c12, #e74c3c); }
+.rg-circle  { background: radial-gradient(circle, #3498db, #2c3e50); }
+.rg-ellipse { background: radial-gradient(ellipse, #27ae60, #1a5c2e); }
+
+.rg-closest-side   { background: radial-gradient(circle closest-side, #3498db, transparent); }
+.rg-farthest-corner{ background: radial-gradient(circle farthest-corner, #e74c3c, transparent); }
+
+/* 위치 지정 */
+.rg-pos {
+  background: radial-gradient(
+    circle at 30% 70%, /* 좌하단 방향 */
+    #f39c12 0%, #e74c3c 50%, transparent 80%
+  );
+}
+
+/* 다중 방사형 그라디언트 --- 반점(polka dot) 패턴 */
+.rg-dots {
+  background-color: #2c3e50;
+  background-image: radial-gradient(
+    circle, rgba(255,255,255,.15) 1px, transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* conic-gradient: 원뿔형 그라디언트 */
+/* 파이 차트 */
+.pie-chart {
+  background: conic-gradient(
+    #e74c3c 0% 35%,  /* 35% */
+    #3498db 35% 65%, /* 30% */
+    #27ae60 65% 85%, /* 20% */
+    #f39c12 85% 100% /* 15% */
+  );
+  border-radius: 50%;
+  width: 200px; height: 200px;
+}
+
+/* 색상환(Color Wheel) */
+.color-wheel {
+  background: conic-gradient(
+    hsl(0   100% 50%),
+    hsl(60  100% 50%),
+    hsl(120 100% 50%),
+    hsl(180 100% 50%),
+    hsl(240 100% 50%),
+    hsl(300 100% 50%),
+    hsl(360 100% 50%)
+  );
+  border-radius: 50%;
+}
+
+/* 격자 무늬 --- conic + background-size */
+.checkerboard {
+  background:
+    conic-gradient(#ccc 90deg, #fff 90deg 180deg,
+                   #ccc 180deg 270deg, #fff 270deg)
+    0 0 / 30px 30px;
+}
+
+/* 실전: 버튼 그라디언트 */
+.btn-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  transition: filter .2s, transform .1s;
+}
+
+.btn-gradient:hover  { filter: brightness(1.1); }
+.btn-gradient:active { transform: scale(.97); }
+
+
+/* ── filter·backdrop-filter 종합 예제 ── */
+
+/* 단일 필터 */
+.blur-img      { filter: blur(5px); }
+.bright-img    { filter: brightness(130%); }
+.contrast-img  { filter: contrast(150%); }
+.grayscale-img { filter: grayscale(100%); }
+.sepia-img     { filter: sepia(80%); }
+.saturate-img  { filter: saturate(200%); }
+.hue-shift-img { filter: hue-rotate(90deg); }
+.invert-img    { filter: invert(100%); }
+
+/* 복합 필터 (여러 함수 공백으로 나열) */
+.vintage  { filter: sepia(60%) contrast(110%) brightness(90%) saturate(80%); }
+.dramatic { filter: contrast(150%) saturate(120%) brightness(85%); }
+.cold-tone{ filter: hue-rotate(180deg) saturate(70%) brightness(110%); }
+
+/* drop-shadow: PNG 투명도 반영한 그림자 */
+.logo-shadow {
+  filter: drop-shadow(4px 4px 8px rgba(0,0,0,.4));
+  /* box-shadow는 박스 경계에만 그림자 */
+  /* drop-shadow는 실제 이미지 모양을 따라 그림자 생성 */
+}
+
+/* 호버 효과: 컬러 → 흑백 반전 */
+.photo-card img {
+  filter: grayscale(100%);
+  transition: filter .3s ease;
+}
+
+.photo-card:hover img {
+  filter: grayscale(0%); /* 흑백 해제 */
+}
+
+/* backdrop-filter: 뒤 콘텐츠에 필터 적용 */
+/* 유리(Glassmorphism) 효과 */
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* 모달 배경 오버레이 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* 점착형 헤더 유리 효과 */
+.sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* @supports: backdrop-filter 미지원 대비 */
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-card { background: rgba(255, 255, 255, 0.9); }
+}
+
+
+/* ============================================================
+   4.2 종합 실습 --- Glassmorphism 갤러리·그라디언트 텍스트·파이 차트
+   ============================================================ */
+
+:root {
+  --hue: 210;
+  --c1: hsl(var(--hue), 55%, 30%);
+  --c2: hsl(var(--hue), 55%, 55%);
+  --c3: hsl(calc(var(--hue) + 30), 70%, 60%);
+  --glass: rgba(255,255,255,0.12);
+  --radius: 14px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 20% 50%, hsla(var(--hue),70%,60%,.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, hsla(calc(var(--hue)+60),70%,60%,.15) 0%, transparent 60%),
+    linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  min-height: 100vh;
+  color: #fff;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 40px;
+}
+
+.gallery-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.2);
+  box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  transition: transform .3s ease, box-shadow .3s ease;
+  cursor: pointer;
+}
+
+.gallery-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 48px rgba(0,0,0,.4);
+}
+
+/* 카드 이미지 영역 */
+.gallery-card__img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  filter: brightness(85%) saturate(110%);
+  transition: filter .3s, transform .3s;
+}
+
+.gallery-card:hover .gallery-card__img {
+  filter: brightness(100%) saturate(130%);
+  transform: scale(1.05);
+}
+
+/* 카드 오버레이 그라디언트 */
+.gallery-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    rgba(0,0,0,.7) 100%
+  );
+  pointer-events: none;
+}
+
+/* 카드 텍스트 */
+.gallery-card__info {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 16px;
+  z-index: 1;
+}
+
+.gallery-card__title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  background: linear-gradient(135deg, var(--c2), var(--c3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 4px;
+}
+
+.gallery-card__tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: rgba(255,255,255,.15);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* 흑백→컬러 호버 카드 */
+.card-bw img {
+  filter: grayscale(100%) contrast(110%);
+  transition: filter .4s ease;
+}
+
+.card-bw:hover img { filter: grayscale(0%) contrast(100%); }
+
+/* 파이 차트 (conic-gradient) */
+.stats-pie {
+  background: conic-gradient(
+    var(--c2) 0% 42%,
+    var(--c3) 42% 67%,
+    rgba(255,255,255,.3) 67% 100%
+  );
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  margin: 16px auto;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.4));
+}

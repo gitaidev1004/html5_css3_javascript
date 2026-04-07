@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.4 반복문</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'나눔고딕',sans-serif;background:#0f0f1a;color:#e0e0e0;padding:32px 20px}
+        .wrap{max-width:960px;margin:0 auto}
+        h1{font-size:1.5rem;color:#89b4fa;margin-bottom:6px}
+        .sub{color:#6c7086;font-size:.9rem;margin-bottom:28px}
+        .card{background:#1e1e2e;border:1px solid #313244;border-radius:10px;padding:20px;margin-bottom:16px}
+        h2{font-size:1rem;color:#cba6f7;margin-bottom:12px}
+        pre{background:#11111b;border-radius:6px;padding:14px;overflow-x:auto;font-family:'D2Coding',Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cdd6f4;white-space:pre-wrap}
+        .run-btn{margin-top:10px;background:#313244;border:1px solid #45475a;color:#cdd6f4;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit}
+        .run-btn:hover{border-color:#89b4fa;color:#89b4fa}
+        .output{background:#11111b;border:1px solid #313244;border-radius:6px;padding:12px;margin-top:8px;font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#a6e3a1;min-height:48px;white-space:pre-wrap}
+        .output:empty::before{content:'▶ 실행 버튼을 누르세요';color:#45475a;font-size:11px}
+        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .file-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+        .file-list li a{display:flex;align-items:center;gap:8px;background:#1e1e2e;border:1px solid #313244;border-radius:6px;padding:9px 14px;color:#cdd6f4;text-decoration:none;font-size:13px;transition:border-color .2s}
+        .file-list li a:hover{border-color:#89b4fa;color:#89b4fa}
+        .badge{font-size:10px;background:#313244;padding:2px 7px;border-radius:10px;color:#6c7086;margin-left:auto}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>📖 6.4 반복문</h1>
+    <p class="sub">for · while · do-while · for-of · for-in · 고차 함수(map·filter·reduce)</p>
+
+    <div class="card">
+        <h2>📂 예제 파일 목록 <small style="color:#6c7086">(sec64/)</small></h2>
+        <ul class="file-list">
+            <li><a href="ex13_loops.js">ex13_loops.js <span class="badge">for·while·do-while·break·continue·for-of·for-in</span></a></li>
+            <li><a href="ex14_array_hof.js">ex14_array_hof.js <span class="badge">forEach·map·filter·reduce·find·some·every</span></a></li>
+            <li><a href="ex15_shopping_cart.js">ex15_shopping_cart.js <span class="badge">종합 실전: 장바구니</span></a></li>
+        </ul>
+    </div>
+
+    <div class="grid2">
+        <div class="card">
+            <h2>for 반복문 패턴</h2>
+            <pre id="c1">// 1~10 합계
+let sum = 0;
+for (let i = 1; i <= 10; i++) sum += i;
+console.log('1~10 합계:', sum); // 55
+
+// 짝수만 출력
+const evens = [];
+for (let i = 1; i <= 10; i++) {
+    if (i % 2 === 0) evens.push(i);
+}
+console.log('짝수:', evens);
+
+// for...of (배열 순회)
+const fruits = ['사과','바나나','딸기'];
+for (const [i, v] of fruits.entries()) {
+    console.log(`${i}: ${v}`);
+}</pre>
+            <button class="run-btn" onclick="run('c1','o1')">▶ 실행</button>
+            <div class="output" id="o1"></div>
+        </div>
+
+        <div class="card">
+            <h2>while · do-while</h2>
+            <pre id="c2">// while: 조건이 참인 동안 반복
+let n = 1, total = 0;
+while (n <= 100) { total += n; n++; }
+console.log('1~100 합계:', total); // 5050
+
+// do-while: 최소 1번 실행
+let attempts = 0;
+do {
+    attempts++;
+} while (attempts < 3);
+console.log('시도 횟수:', attempts); // 3
+
+// break + continue
+for (let i = 0; i < 10; i++) {
+    if (i === 7) break;      // 7에서 탈출
+    if (i % 2 === 0) continue; // 짝수 건너뜀
+    process?.stdout?.write(i + ' ') || console.log('홀수 i='+i);
+}</pre>
+            <button class="run-btn" onclick="run('c2','o2')">▶ 실행</button>
+            <div class="output" id="o2"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>고차 함수 체이닝 — 성적 처리</h2>
+        <pre id="c3">const students = [
+    { name:'홍길동', score:85 },
+    { name:'김철수', score:92 },
+    { name:'이영희', score:78 },
+    { name:'박민준', score:96 },
+    { name:'정수연', score:65 },
+];
+
+// 메서드 체이닝: 80점 이상 → 내림차순 → 순위 문자열
+const ranking = students
+    .filter(s => s.score >= 80)
+    .sort((a,b) => b.score - a.score)
+    .map((s,i) => `${i+1}위 ${s.name} (${s.score}점)`);
+
+console.log('상위 랭킹:', ranking);
+
+// reduce: 통계
+const { total, max, min } = students.reduce((acc, s) => ({
+    total: acc.total + s.score,
+    max:   s.score > acc.max ? s.score : acc.max,
+    min:   s.score < acc.min ? s.score : acc.min,
+}), { total:0, max:-Infinity, min:Infinity });
+
+console.log(`평균: ${(total/students.length).toFixed(1)}, 최고: ${max}, 최저: ${min}`);
+
+// some / every
+console.log('90점 이상 있나?', students.some(s => s.score >= 90));
+console.log('모두 60점 이상?', students.every(s => s.score >= 60));</pre>
+        <button class="run-btn" onclick="run('c3','o3')">▶ 실행</button>
+        <div class="output" id="o3"></div>
+    </div>
+</div>
+
+<script>
+function run(codeId, outId) {
+    const code = document.getElementById(codeId).textContent;
+    const out  = document.getElementById(outId);
+    const logs = [];
+    const orig = console.log;
+    console.log = (...a) => { logs.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')); orig(...a); };
+    try { eval(code); out.style.color='#a6e3a1'; out.textContent=logs.join('\n')||'(출력없음)'; }
+    catch(e) { out.style.color='#f38ba8'; out.textContent='오류: '+e.message; }
+    console.log = orig;
+}
+</script>
+</body>
+</html>

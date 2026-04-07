@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<!-- 뷰포트 및 기타 <meta> 태그 실무 전체 예제 -->
+<head>
+<!-- 1. 문자 인코딩 (반드시 최상단) -->
+<meta charset="UTF-8">
+
+<!-- 2. 뷰포트 설정 -->
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+
+<!-- iPhone X 노치 영역 확장 -->
+<!-- <meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+
+<!-- 3. IE 호환성 -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- 4. 캐시 제어 (개발 환경) -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma"         content="no-cache">
+<meta http-equiv="Expires"        content="0">
+
+<!-- 5. 콘텐츠 보안 정책 (CSP) — XSS 방지 -->
+<meta http-equiv="Content-Security-Policy"
+content="default-src 'self'; script-src 'self' 'unsafe-inline'
+https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'
+https://fonts.googleapis.com; img-src 'self' data: https:;">
+
+<!-- 6. 모바일 iOS 전용 -->
+<meta name="format-detection"
+content="telephone=no, email=no, address=no">
+<meta name="apple-mobile-web-app-capable"          content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title"            content="HTML5 학습">
+
+<!-- 7. 브라우저 테마 색상 (라이트/다크 모드 분기) -->
+<meta name="theme-color" content="#2c3e50"
+media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1a2e"
+media="(prefers-color-scheme: dark)">
+
+<!-- 8. 검색 로봇 -->
+<meta name="robots"
+content="index, follow, max-image-preview:large, max-snippet:-1">
+
+<!-- 9. Referrer 정책 -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<!-- 10. 저작자·저작권 -->
+<meta name="author"    content="홍길동">
+<meta name="copyright" content="2024 HTML5 학습">
+
+<!-- 11. 지리 정보 -->
+<meta name="geo.region"    content="KR-11">
+<meta name="geo.placename" content="Seoul">
+<meta name="geo.position"  content="37.5665;126.9780">
+
+<!-- 12. HTTP 리프레시 (5초 후 이동, 유지보수 페이지) -->
+<!-- <meta http-equiv="refresh" content="5;url=https://example.com"> -->
+</head>
+<body>
+<h1>뷰포트 &amp; 기타 &lt;meta&gt; 태그 예제</h1>
+<p>viewport·theme-color·color-scheme 등 실무 메타 태그 모음입니다.</p>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제6장 JavaScript 기초 — 소스코드</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'나눔고딕',sans-serif;background:#0f0f1a;color:#e0e0e0;padding:40px 20px;min-height:100vh}
+        .wrap{max-width:800px;margin:0 auto}
+        .hero{text-align:center;padding:40px 0 48px;border-bottom:1px solid #313244;margin-bottom:40px}
+        .hero h1{font-size:2rem;font-weight:800;color:#89b4fa;margin-bottom:10px}
+        .hero p{color:#6c7086;font-size:.95rem;line-height:1.7}
+        .section{margin-bottom:32px}
+        .section-title{font-size:1rem;font-weight:700;color:#cba6f7;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+        .section-title::after{content:'';flex:1;height:1px;background:#313244}
+        .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+        .card{background:#1e1e2e;border:1px solid #313244;border-radius:10px;padding:16px 18px;text-decoration:none;color:#cdd6f4;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
+        .card:hover{border-color:#89b4fa;transform:translateY(-3px);text-decoration:none}
+        .card-num{font-size:11px;color:#6c7086;font-family:'D2Coding',monospace}
+        .card-title{font-size:.92rem;font-weight:700;color:#cdd6f4}
+        .card-desc{font-size:12px;color:#6c7086;line-height:1.5}
+        .card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+        .tag{font-size:10px;background:#313244;padding:2px 7px;border-radius:4px;color:#a6adc8}
+        .tip{background:#1e2a1e;border:1px solid #2d4a2d;border-radius:10px;padding:16px 20px;margin-bottom:32px}
+        .tip h3{color:#a6e3a1;font-size:.9rem;margin-bottom:8px}
+        .tip p,.tip li{font-size:13px;color:#94a094;line-height:1.7}
+        .tip ul{padding-left:18px}
+        code{font-family:'D2Coding',Consolas,monospace;background:#313244;padding:1px 5px;border-radius:3px;font-size:12px;color:#cba6f7}
+        .footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid #313244;color:#45475a;font-size:13px}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hero">
+        <h1>제6장 JavaScript 기초</h1>
+        <p>HTML5 + CSS3 + JavaScript 입문 &amp; 실무 교재 소스코드<br>
+        총 <strong style="color:#cba6f7">18개</strong> 예제 파일 · 섹션별 인터랙티브 뷰어 제공</p>
+    </div>
+
+    <div class="tip">
+        <h3>📌 사용 방법</h3>
+        <ul>
+            <li>각 섹션 폴더의 <code>index.html</code>을 브라우저로 열면 코드를 직접 실행해볼 수 있습니다.</li>
+            <li><code>.js</code> 파일은 <kbd>node 파일명.js</kbd> 명령으로 Node.js에서 실행하거나, VS Code에서 열람합니다.</li>
+            <li>브라우저 실행 시 <kbd>F12</kbd> → Console 탭에서 <code>console.log</code> 출력을 확인하세요.</li>
+        </ul>
+    </div>
+
+    <!-- 6.1 -->
+    <div class="section">
+        <div class="section-title">6.1 JavaScript 소개</div>
+        <div class="cards">
+            <a class="card" href="sec61/index.html">
+                <span class="card-num">📂 sec61/ index.html</span>
+                <span class="card-title">섹션 인터랙티브 뷰어</span>
+                <span class="card-desc">이벤트 루프 실행 순서 시각화 · console 메서드</span>
+                <div class="card-tags"><span class="tag">브라우저</span><span class="tag">HTML</span></div>
+            </a>
+            <a class="card" href="sec61/ex01_script_loading.html">
+                <span class="card-num">ex01 · HTML</span>
+                <span class="card-title">script 태그 로딩 방식</span>
+                <span class="card-desc">기본 · async · defer · type="module" 비교</span>
+                <div class="card-tags"><span class="tag">HTML</span><span class="tag">렌더 블로킹</span></div>
+            </a>
+            <a class="card" href="sec61/ex02_event_loop.js">
+                <span class="card-num">ex02 · JS</span>
+                <span class="card-title">이벤트 루프 동작 원리</span>
+                <span class="card-desc">Call Stack · Microtask Queue · Callback Queue</span>
+                <div class="card-tags"><span class="tag">JS</span><span class="tag">비동기</span></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 6.2 -->
+    <div class="section">
+        <div class="section-title">6.2 변수와 데이터 타입</div>
+        <div class="cards">
+            <a class="card" href="sec62/index.html">
+                <span class="card-num">📂 sec62/ index.html</span>
+                <span class="card-title">섹션 인터랙티브 뷰어</span>
+                <span class="card-desc">탭 UI · 코드 즉시 실행 · 결과 확인</span>
+                <div class="card-tags"><span class="tag">브라우저</span></div>
+            </a>
+            <a class="card" href="sec62/ex03_var_let_const.js">
+                <span class="card-num">ex03 · JS</span>
+                <span class="card-title">var · let · const</span>
+                <span class="card-desc">스코프 · 호이스팅 · TDZ · 명명 규칙</span>
+                <div class="card-tags"><span class="tag">변수</span><span class="tag">스코프</span></div>
+            </a>
+            <a class="card" href="sec62/ex04_string.js">
+                <span class="card-num">ex04 · JS</span>
+                <span class="card-title">문자열(String)</span>
+                <span class="card-desc">생성 · 메서드 26개 · 템플릿 리터럴 · 정규표현식</span>
+                <div class="card-tags"><span class="tag">String</span></div>
+            </a>
+            <a class="card" href="sec62/ex05_number.js">
+                <span class="card-num">ex05 · JS</span>
+                <span class="card-title">숫자(Number)</span>
+                <span class="card-desc">부동소수점 · BigInt · parseInt · Math 객체</span>
+                <div class="card-tags"><span class="tag">Number</span><span class="tag">Math</span></div>
+            </a>
+            <a class="card" href="sec62/ex06_array.js">
+                <span class="card-num">ex06 · JS</span>
+                <span class="card-title">배열(Array)</span>
+                <span class="card-desc">생성 · 추가·제거 · 정렬 · 구조분해 · 스프레드</span>
+                <div class="card-tags"><span class="tag">Array</span></div>
+            </a>
+            <a class="card" href="sec62/ex07_object.js">
+                <span class="card-num">ex07 · JS</span>
+                <span class="card-title">객체(Object)</span>
+                <span class="card-desc">생성 · 접근 · 메서드 · Map · Set · 구조분해</span>
+                <div class="card-tags"><span class="tag">Object</span><span class="tag">Map</span><span class="tag">Set</span></div>
+            </a>
+            <a class="card" href="sec62/ex08_type_check.js">
+                <span class="card-num">ex08 · JS</span>
+                <span class="card-title">타입 확인과 변환</span>
+                <span class="card-desc">typeof · 암묵적 변환 · Falsy/Truthy</span>
+                <div class="card-tags"><span class="tag">타입</span></div>
+            </a>
+            <a class="card" href="sec62/ex09_grade_system.js">
+                <span class="card-num">ex09 · JS</span>
+                <span class="card-title">종합 실전 — 성적 관리</span>
+                <span class="card-desc">학생 데이터 · 평균 · 필터 · 집계 · Map</span>
+                <div class="card-tags"><span class="tag">실전</span></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 6.3 -->
+    <div class="section">
+        <div class="section-title">6.3 연산자와 조건문</div>
+        <div class="cards">
+            <a class="card" href="sec63/index.html">
+                <span class="card-num">📂 sec63/ index.html</span>
+                <span class="card-title">섹션 인터랙티브 뷰어</span>
+                <span class="card-desc">===vs== · 단락평가 · BMI 실전 실행</span>
+                <div class="card-tags"><span class="tag">브라우저</span></div>
+            </a>
+            <a class="card" href="sec63/ex10_operators.js">
+                <span class="card-num">ex10 · JS</span>
+                <span class="card-title">연산자 전체</span>
+                <span class="card-desc">산술 · 비교 · 논리 · 단락평가 · ??</span>
+                <div class="card-tags"><span class="tag">연산자</span></div>
+            </a>
+            <a class="card" href="sec63/ex11_conditionals.js">
+                <span class="card-num">ex11 · JS</span>
+                <span class="card-title">조건문</span>
+                <span class="card-desc">if·else if·else · switch · 삼항 · 옵셔널 체이닝</span>
+                <div class="card-tags"><span class="tag">조건문</span></div>
+            </a>
+            <a class="card" href="sec63/ex12_bmi_grade.js">
+                <span class="card-num">ex12 · JS</span>
+                <span class="card-title">종합 실전 — BMI · 등급</span>
+                <span class="card-desc">BMI 계산기 · 성적 등급 · 월별 일수 · 권한 체크</span>
+                <div class="card-tags"><span class="tag">실전</span></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 6.4 -->
+    <div class="section">
+        <div class="section-title">6.4 반복문</div>
+        <div class="cards">
+            <a class="card" href="sec64/index.html">
+                <span class="card-num">📂 sec64/ index.html</span>
+                <span class="card-title">섹션 인터랙티브 뷰어</span>
+                <span class="card-desc">for 패턴 · while · 고차함수 체이닝 실행</span>
+                <div class="card-tags"><span class="tag">브라우저</span></div>
+            </a>
+            <a class="card" href="sec64/ex13_loops.js">
+                <span class="card-num">ex13 · JS</span>
+                <span class="card-title">반복문 전체</span>
+                <span class="card-desc">for · while · do-while · break · continue · for-of · for-in</span>
+                <div class="card-tags"><span class="tag">반복문</span></div>
+            </a>
+            <a class="card" href="sec64/ex14_array_hof.js">
+                <span class="card-num">ex14 · JS</span>
+                <span class="card-title">배열 고차 함수</span>
+                <span class="card-desc">forEach · map · filter · reduce · find · some · every</span>
+                <div class="card-tags"><span class="tag">고차함수</span></div>
+            </a>
+            <a class="card" href="sec64/ex15_shopping_cart.js">
+                <span class="card-num">ex15 · JS</span>
+                <span class="card-title">종합 실전 — 장바구니</span>
+                <span class="card-desc">상품 필터 · 가격 계산 · 재고 업데이트</span>
+                <div class="card-tags"><span class="tag">실전</span></div>
+            </a>
+        </div>
+    </div>
+
+    <!-- 6.5 -->
+    <div class="section">
+        <div class="section-title">6.5 함수</div>
+        <div class="cards">
+            <a class="card" href="sec65/index.html">
+                <span class="card-num">📂 sec65/ index.html</span>
+                <span class="card-title">섹션 인터랙티브 뷰어</span>
+                <span class="card-desc">화살표 · 클로저 · debounce · memoize 실행</span>
+                <div class="card-tags"><span class="tag">브라우저</span></div>
+            </a>
+            <a class="card" href="sec65/ex16_function_types.js">
+                <span class="card-num">ex16 · JS</span>
+                <span class="card-title">함수 종류</span>
+                <span class="card-desc">선언식 · 표현식 · 화살표 · IIFE · 제너레이터 · async</span>
+                <div class="card-tags"><span class="tag">함수</span></div>
+            </a>
+            <a class="card" href="sec65/ex17_params_closure.js">
+                <span class="card-num">ex17 · JS</span>
+                <span class="card-title">매개변수 · 클로저 · 커링</span>
+                <span class="card-desc">기본값 · 나머지 · 구조분해 · 클로저 · 커링</span>
+                <div class="card-tags"><span class="tag">클로저</span><span class="tag">커링</span></div>
+            </a>
+            <a class="card" href="sec65/ex18_utils_library.js">
+                <span class="card-num">ex18 · JS</span>
+                <span class="card-title">종합 실전 — 유틸 라이브러리</span>
+                <span class="card-desc">StringUtils · ArrayUtils · debounce · throttle · memoize</span>
+                <div class="card-tags"><span class="tag">실전</span></div>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        HTML5 + CSS3 + JavaScript 입문 &amp; 실무 — 제6장 소스코드 패키지
+    </div>
+</div>
+</body>
+</html>

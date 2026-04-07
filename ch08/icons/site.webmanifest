@@ -1,0 +1,21 @@
+{
+  "name": "홍길동 포트폴리오",
+  "short_name": "HGD Portfolio",
+  "description": "프론트엔드 개발자 홍길동의 포트폴리오",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1a2e",
+  "theme_color": "#2c3e50",
+  "icons": [
+    {
+      "src": "icons/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

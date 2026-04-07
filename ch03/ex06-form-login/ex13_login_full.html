@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>멀티미디어 대시보드</title>
+<style>
+body { font-family: '나눔고딕', sans-serif;
+background: #1a1a2e; color: #eee; margin: 0; padding: 20px; }
+.dashboard { display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px; max-width: 900px; margin: 0 auto; }
+.panel { background: #16213e; border-radius: 12px; padding: 16px; }
+video, canvas { width: 100%; border-radius: 8px; display: block; }
+.svg-controls { display: flex; gap: 10px; margin-top: 8px; }
+.svg-btn { cursor: pointer; }
+.svg-btn:hover circle { fill: #3498db; }
+.progress-bar { width: 100%; height: 6px;
+background: #2c3e50; border-radius: 3px;
+cursor: pointer; margin: 8px 0; }
+.progress-fill { height: 100%; background: #3498db;
+border-radius: 3px; width: 0%; transition: width 0.1s; }
+@keyframes spin360 {
+to { transform: rotate(360deg); transform-origin: center; }
+}
+.loading { animation: spin360 1s linear infinite; }
+</style>
+</head>
+<body>
+<div class="dashboard">
+<!-- 비디오 패널 -->
+<div class="panel">
+<h2 style="margin:0 0 8px;">🎬 비디오 플레이어</h2>
+<video id="myVid" src="videos/sample.mp4"
+poster="images/thumb.jpg"></video>
+<!-- 진행 바 -->
+<div class="progress-bar" id="progressBar">
+<div class="progress-fill" id="progressFill"></div>
+</div>
+<!-- SVG 커스텀 컨트롤 -->
+<div class="svg-controls">
+<!-- 재생/정지 버튼 (SVG) -->
+<svg class="svg-btn" id="playBtn" width="36" height="36"
+viewBox="0 0 36 36" role="button" aria-label="재생">
+<circle cx="18" cy="18" r="17" fill="#2c3e50"/>
+<polygon id="playIcon" points="14,11 27,18 14,25"
+fill="#3498db"/>
+</svg>
+<!-- 음소거 버튼 (SVG) -->
+<svg class="svg-btn" id="muteBtn" width="36" height="36"
+viewBox="0 0 36 36" role="button" aria-label="음소거">
+<circle cx="18" cy="18" r="17" fill="#2c3e50"/>
+<path id="volIcon"
+d="M10,14 L10,22 L16,22 L24,27 L24,9 L16,14 Z"
+fill="#3498db"/>
+</svg>
+<span id="timeText" style="margin-left:8px; font-size:13px;">
+0:00 / 0:00
+</span>
+</div>
+</div>
+
+<!-- Canvas 오디오 시각화 패널 -->
+<div class="panel">
+<h2 style="margin:0 0 8px;">🎵 오디오 시각화</h2>
+<canvas id="vizCanvas" height="200"></canvas>
+<!-- SVG 로딩 스피너 (재생 전 표시) -->
+<div id="loadingArea" style="text-align:center; padding:10px;">
+<svg width="40" height="40" viewBox="0 0 40 40">
+<circle class="loading" cx="20" cy="20" r="16"
+fill="none" stroke="#3498db" stroke-width="4"
+stroke-dasharray="60 40"/>
+</svg>
+<p style="font-size:12px; color:#aaa;">재생 시작 후 시각화</p>
+</div>
+</div>
+</div>
+
+<script>
+const vid          = document.getElementById('myVid');
+const canvas       = document.getElementById('vizCanvas');
+const ctx          = canvas.getContext('2d');
+const playBtn      = document.getElementById('playBtn');
+const progressFill = document.getElementById('progressFill');
+const progressBar  = document.getElementById('progressBar');
+const timeText     = document.getElementById('timeText');
+
+let audioCtx, analyser, source, dataArray;
+let isConnected = false;
+
+// Web Audio API: 비디오 오디오를 분석
+function setupAudioAnalyser() {
+if (isConnected) return;
+audioCtx  = new (window.AudioContext || window.webkitAudioContext)();
+analyser  = audioCtx.createAnalyser();
+analyser.fftSize = 128;
+source    = audioCtx.createMediaElementSource(vid);
+source.connect(analyser);
+analyser.connect(audioCtx.destination);
+dataArray = new Uint8Array(analyser.frequencyBinCount);
+isConnected = true;
+document.getElementById('loadingArea').style.display = 'none';
+drawVisualizer();
+}
+
+// Canvas 주파수 시각화
+function drawVisualizer() {
+canvas.width  = canvas.offsetWidth;
+canvas.height = 200;
+requestAnimationFrame(drawVisualizer);
+analyser.getByteFrequencyData(dataArray);
+ctx.fillStyle = '#0f0f1a';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+const barW = (canvas.width / dataArray.length) * 2;
+let x = 0;
+for (let i = 0; i < dataArray.length; i++) {
+const barH = (dataArray[i] / 255) * canvas.height;
+const hue  = (i / dataArray.length) * 240;
+ctx.fillStyle = `hsl(${hue}, 80%, 60%)`;
+ctx.fillRect(x, canvas.height - barH, barW - 2, barH);
+x += barW;
+}
+}
+
+// 재생 토글
+playBtn.addEventListener('click', () => {
+setupAudioAnalyser();
+if (vid.paused) vid.play();
+else vid.pause();
+});
+vid.addEventListener('play',  () => {
+document.getElementById('playIcon')
+.setAttribute('points', '12,10 12,26 26,26 26,10');
+});
+vid.addEventListener('pause', () => {
+document.getElementById('playIcon')
+.setAttribute('points', '14,11 27,18 14,25');
+});
+
+// 진행 바 업데이트
+vid.addEventListener('timeupdate', () => {
+const pct = (vid.currentTime / vid.duration) * 100 || 0;
+progressFill.style.width = pct + '%';
+const fmt = s => `${Math.floor(s/60)}:${(~~(s%60)).toString().padStart(2,'0')}`;
+timeText.textContent = `${fmt(vid.currentTime)} / ${fmt(vid.duration||0)}`;
+});
+
+// 진행 바 클릭으로 탐색
+progressBar.addEventListener('click', e => {
+const rect = progressBar.getBoundingClientRect();
+vid.currentTime = ((e.clientX - rect.left) / rect.width) * vid.duration;
+});
+</script>
+</body>
+</html>

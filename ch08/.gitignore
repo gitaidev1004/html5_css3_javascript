@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# IDE
+.idea/
+
+# 의존성
+node_modules/
+npm-debug.log*
+
+# 환경 변수 (API 키 등 — 절대 커밋 금지!)
+.env
+.env.local
+.env.*.local
+
+# 빌드 결과물
+dist/
+build/
+.cache/
+
+# 로그
+*.log
+logs/
+
+# 임시 파일
+*.tmp
+*.bak

@@ -1,0 +1,76 @@
+/**
+ * css/animations.css — 애니메이션 & 전환
+ * 8.3 CSS 스타일링 / 8.4 JavaScript 기능 구현
+ */
+
+/* ── 스크롤 등장: .reveal → .visible ── */
+.reveal {
+    opacity:   0;
+    transform: translateY(32px);
+    transition: opacity .6s cubic-bezier(.4,0,.2,1),
+                transform .6s cubic-bezier(.4,0,.2,1);
+}
+.reveal.visible {
+    opacity:   1;
+    transform: translateY(0);
+}
+
+/* ── 순차 등장 딜레이 ── */
+.reveal:nth-child(2) { transition-delay: .1s; }
+.reveal:nth-child(3) { transition-delay: .2s; }
+.reveal:nth-child(4) { transition-delay: .3s; }
+.reveal:nth-child(5) { transition-delay: .4s; }
+
+/* ── 타이핑 커서 깜빡임 ── */
+.typing-cursor {
+    animation: blink .8s step-end infinite;
+    color: var(--c-accent);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── 히어로 스크롤 다운 화살표 ── */
+.hero__scroll-down {
+    animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(-10px); }
+}
+
+/* ── 스킬 바 트랜지션 ── */
+.skill-bar__fill {
+    transition: width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── FAB 진입 ── */
+.fab {
+    transition: opacity .3s, transform .2s, background .2s;
+}
+.fab[hidden] { display: none; }
+
+/* ── 프로젝트 카드 호버 ── */
+.project-card {
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1),
+                box-shadow .25s ease;
+}
+.project-card:hover {
+    transform:  translateY(-8px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ── 버튼 active ── */
+.btn:active { transform: scale(.97); }
+
+/* ── 헤더 스크롤 전환 ── */
+.site-header {
+    transition: border-color var(--transition), box-shadow var(--transition),
+                background var(--transition);
+}
+
+/* ── 다크/라이트 모드 전환 ── */
+[data-theme] body,
+[data-theme] .site-header,
+[data-theme] .project-card {
+    transition: background var(--transition), color var(--transition),
+                border-color var(--transition);
+}

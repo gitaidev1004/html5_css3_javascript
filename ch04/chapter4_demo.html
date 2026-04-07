@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4 - CSS3 기초 종합 데모</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c-primary: #2c3e50;
+      --c-secondary: #3498db;
+      --c-accent: #e74c3c;
+      --c-success: #27ae60;
+      --radius: 10px;
+      --shadow: 0 4px 16px rgba(0,0,0,.1);
+    }
+
+    body {
+      font-family: '나눔고딕', 'Noto Sans KR', system-ui, sans-serif;
+      background: #f4f6f8;
+      color: #1a1a2e;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--c-primary);
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--c-secondary);
+    }
+
+    .section { margin-bottom: 48px; }
+
+    /* ── 선택자 데모 ── */
+    .demo-list li:nth-child(2n) { background: #f0f8ff; }
+    .demo-list li { padding: 8px 12px; border-bottom: 1px solid #eee; }
+    .demo-list li:last-child { border-bottom: none; font-weight: bold; }
+    .demo-list li::marker { color: var(--c-secondary); }
+
+    /* ── 색상 팔레트 ── */
+    .color-swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+    .swatch {
+      width: 80px; height: 80px;
+      border-radius: 8px;
+      display: flex; align-items: flex-end;
+      padding: 6px; font-size: 10px; color: #fff;
+      font-weight: bold;
+    }
+
+    /* ── 배경 데모 ── */
+    .gradient-hero {
+      background: linear-gradient(135deg, #2c3e50, #3498db);
+      color: #fff; padding: 40px; border-radius: var(--radius);
+      text-align: center; margin-bottom: 12px;
+    }
+    .gradient-text-demo {
+      font-size: 2rem; font-weight: 800;
+      background: linear-gradient(135deg, #e74c3c, #f39c12, #3498db);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+
+    /* ── 필터 데모 ── */
+    .filter-grid { display: flex; gap: 12px; flex-wrap: wrap; }
+    .filter-box {
+      width: 120px; height: 80px;
+      background: linear-gradient(135deg, #3498db, #e74c3c);
+      border-radius: 8px; display: flex;
+      align-items: center; justify-content: center;
+      color: #fff; font-size: 12px; font-weight: bold; text-align: center;
+    }
+
+    /* ── 박스 모델 데모 ── */
+    .box-demo {
+      display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start;
+    }
+    .box-content-box {
+      box-sizing: content-box;
+      width: 150px; padding: 20px; border: 4px solid var(--c-accent);
+      background: #fef0ee; font-size: 12px; text-align: center;
+    }
+    .box-border-box {
+      box-sizing: border-box;
+      width: 150px; padding: 20px; border: 4px solid var(--c-success);
+      background: #efffef; font-size: 12px; text-align: center;
+    }
+
+    /* ── border-radius 도형 ── */
+    .shapes { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .shape-base {
+      width: 80px; height: 80px;
+      background: var(--c-secondary);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 11px; font-weight: bold; text-align: center;
+    }
+    .shape-circle   { border-radius: 50%; }
+    .shape-pill     { width: 140px; height: 50px; border-radius: 9999px; }
+    .shape-leaf     { border-radius: 50% 0 50% 0; }
+    .shape-blob     { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    .shape-triangle-up {
+      width: 0; height: 0; background: transparent;
+      border-left: 40px solid transparent;
+      border-right: 40px solid transparent;
+      border-bottom: 60px solid var(--c-accent);
+    }
+
+    /* ── 레이아웃 데모 ── */
+    .position-demo { position: relative; border: 2px dashed #ccc; padding: 20px; min-height: 120px; }
+    .position-abs {
+      position: absolute; top: 12px; right: 12px;
+      background: var(--c-accent); color: #fff;
+      padding: 4px 10px; border-radius: 4px; font-size: 12px;
+    }
+
+    /* ── 말풍선 ── */
+    .speech-bubble {
+      position: relative; background: var(--c-primary); color: #fff;
+      border-radius: 12px; padding: 12px 16px; display: inline-block; margin-bottom: 20px;
+    }
+    .speech-bubble::after {
+      content: ''; position: absolute;
+      bottom: -14px; left: 20px;
+      border-width: 14px 10px 0; border-style: solid;
+      border-color: var(--c-primary) transparent transparent;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Chapter 4 - CSS3 기초 종합 데모</h1>
+<p style="color:#666; margin-bottom:32px;">4.1~4.5 핵심 개념 시각적 확인</p>
+
+<!-- 4.1 선택자 데모 -->
+<div class="section">
+  <h2>4.1 선택자 - :nth-child, ::marker, :last-child</h2>
+  <ul class="demo-list">
+    <li>항목 1 (홀수 - 흰 배경)</li>
+    <li>항목 2 (짝수 - 파란 배경)</li>
+    <li>항목 3 (홀수 - 흰 배경)</li>
+    <li>항목 4 (짝수 - 파란 배경)</li>
+    <li>항목 5 (마지막 - 굵게, 테두리 없음)</li>
+  </ul>
+</div>
+
+<!-- 4.2 색상·배경 데모 -->
+<div class="section">
+  <h2>4.2 색상 - HSL 팔레트</h2>
+  <div class="color-swatches">
+    <div class="swatch" style="background:hsl(210,55%,20%)">Dark</div>
+    <div class="swatch" style="background:hsl(210,55%,35%)">Mid</div>
+    <div class="swatch" style="background:hsl(210,55%,50%)">Base</div>
+    <div class="swatch" style="background:hsl(210,55%,65%)">Light</div>
+    <div class="swatch" style="background:hsl(210,55%,80%); color:#333">Lighter</div>
+    <div class="swatch" style="background:hsl(210,55%,93%); color:#333">Lightest</div>
+  </div>
+
+  <h2>4.2 배경 - 그라디언트·그라디언트 텍스트</h2>
+  <div class="gradient-hero">
+    <p class="gradient-text-demo">CSS3 그라디언트 텍스트</p>
+    <p style="margin-top:8px; opacity:.8; font-size:.9rem">linear-gradient + background-clip: text</p>
+  </div>
+
+  <h2>4.2 필터 효과</h2>
+  <div class="filter-grid">
+    <div class="filter-box" style="filter:none">원본</div>
+    <div class="filter-box" style="filter:grayscale(100%)">흑백</div>
+    <div class="filter-box" style="filter:sepia(80%)">세피아</div>
+    <div class="filter-box" style="filter:blur(3px)">블러</div>
+    <div class="filter-box" style="filter:brightness(150%)">밝게</div>
+    <div class="filter-box" style="filter:contrast(200%)">대비</div>
+    <div class="filter-box" style="filter:hue-rotate(90deg)">색조회전</div>
+    <div class="filter-box" style="filter:drop-shadow(4px 4px 8px rgba(0,0,0,.5))">드롭섀도</div>
+  </div>
+</div>
+
+<!-- 4.4 박스 모델 데모 -->
+<div class="section">
+  <h2>4.4 박스 모델 - content-box vs border-box</h2>
+  <div class="box-demo">
+    <div class="box-content-box">
+      content-box<br>width: 150px<br>실제: 150+40+8=198px
+    </div>
+    <div class="box-border-box">
+      border-box<br>width: 150px<br>실제: 정확히 150px
+    </div>
+  </div>
+
+  <h2>4.4 border-radius 도형</h2>
+  <div class="shapes">
+    <div class="shape-base shape-circle">원형<br>50%</div>
+    <div class="shape-base shape-pill">필 모양 9999px</div>
+    <div class="shape-base shape-leaf">나뭇잎</div>
+    <div class="shape-base shape-blob" style="background:var(--c-accent)">유기체</div>
+    <div class="shape-triangle-up"></div>
+  </div>
+</div>
+
+<!-- 4.5 레이아웃 데모 -->
+<div class="section">
+  <h2>4.5 position: absolute (배지 패턴)</h2>
+  <div class="position-demo">
+    <p>이 요소는 <code>position: relative</code></p>
+    <p>오른쪽 위의 뱃지는 <code>position: absolute</code></p>
+    <span class="position-abs">NEW</span>
+  </div>
+
+  <h2>4.5 말풍선 (border-radius + ::after 삼각형)</h2>
+  <div class="speech-bubble">안녕하세요! border-radius와 ::after로 만든 말풍선입니다.</div>
+</div>
+
+</body>
+</html>

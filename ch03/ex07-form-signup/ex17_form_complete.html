@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>로그인</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { font-family:'나눔고딕',sans-serif;
+display:flex; justify-content:center;
+align-items:center; min-height:100vh;
+background:#f0f4f8; margin:0; }
+.card { background:#fff; border-radius:12px;
+padding:36px; width:100%; max-width:400px;
+box-shadow:0 4px 20px rgba(0,0,0,.1); }
+h1   { margin:0 0 8px; font-size:22px; color:#1a1a2e; }
+.sub { color:#666; font-size:14px; margin-bottom:24px; }
+.fg  { margin-bottom:16px; }
+label { display:block; font-size:13px; font-weight:bold;
+color:#333; margin-bottom:5px; }
+.row-label { display:flex; justify-content:space-between;
+align-items:baseline; }
+.row-label a { font-size:12px; color:#3498db; text-decoration:none; }
+.inp-wrap { position:relative; }
+input[type=email], input[type=password], input[type=text] {
+width:100%; padding:10px 40px 10px 12px;
+border:2px solid #ddd; border-radius:6px;
+font-size:14px; transition:border-color .2s; }
+input:focus { border-color:#3498db; outline:none; }
+input.ok  { border-color:#27ae60; }
+input.err { border-color:#e74c3c; }
+.err-msg  { color:#e74c3c; font-size:11px; margin-top:4px; display:none; }
+.err-msg.show { display:block; }
+.toggle-btn { position:absolute; right:10px; top:9px;
+background:none; border:none; cursor:pointer; font-size:16px; }
+.remember { display:flex; align-items:center; gap:8px;
+font-size:13px; color:#555; cursor:pointer; }
+.server-err { background:#fde8e8; color:#e74c3c;
+border:1px solid #f5c6c6; border-radius:6px;
+padding:10px 12px; font-size:13px;
+margin-bottom:14px; display:none; }
+.btn-primary { width:100%; padding:12px;
+background:#2c3e50; color:#fff; border:none;
+border-radius:6px; font-size:15px; font-weight:bold;
+cursor:pointer; transition:background .2s; }
+.btn-primary:hover    { background:#3d5166; }
+.btn-primary:disabled { background:#aaa; cursor:default; }
+.divider { text-align:center; color:#aaa;
+font-size:12px; margin:16px 0;
+position:relative; }
+.divider::before, .divider::after {
+content:''; position:absolute; top:50%; width:40%;
+height:1px; background:#ddd; }
+.divider::before { left:0; }
+.divider::after  { right:0; }
+.social-btns { display:flex; gap:10px; }
+.btn-social { flex:1; padding:10px; border:2px solid #ddd;
+border-radius:6px; background:#fff; font-size:13px;
+cursor:pointer; font-weight:bold; transition:border-color .2s; }
+.btn-social:hover { border-color:#3498db; }
+.signup-link { text-align:center; font-size:13px;
+margin-top:20px; color:#666; }
+.signup-link a { color:#3498db; font-weight:bold; text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+<div class="card" role="main">
+<h1>로그인</h1>
+<p class="sub">계정에 오신 것을 환영합니다.</p>
+
+<!-- 서버 오류 표시 영역 -->
+<div id="serverErr" class="server-err" role="alert" aria-live="assertive"></div>
+
+<form id="loginForm" novalidate autocomplete="on"
+action="/api/login" method="POST">
+
+<!-- 이메일 -->
+<div class="fg">
+<label for="l-email">이메일</label>
+<input type="email" id="l-email" name="email"
+required autocomplete="email"
+aria-required="true"
+aria-describedby="l-email-err">
+<span id="l-email-err" class="err-msg" role="alert"></span>
+</div>
+
+<!-- 비밀번호 -->
+<div class="fg">
+<div class="row-label">
+<label for="l-pw">비밀번호</label>
+<a href="/forgot-password">비밀번호 찾기</a>
+</div>
+<div class="inp-wrap">
+<input type="password" id="l-pw" name="password"
+required minlength="8"
+autocomplete="current-password"
+aria-required="true"
+aria-describedby="l-pw-err">
+<button type="button" id="l-toggle"
+class="toggle-btn" aria-label="비밀번호 표시">👁</button>
+</div>
+<span id="l-pw-err" class="err-msg" role="alert"></span>
+</div>
+
+<!-- 로그인 상태 유지 -->
+<div class="fg">
+<label class="remember">
+<input type="checkbox" name="remember" value="1">
+로그인 상태 유지
+</label>
+</div>
+
+<!-- CSRF 토큰 -->
+<input type="hidden" name="csrf_token" value="CSRF_TOKEN_HERE">
+
+<!-- 제출 버튼 -->
+<button type="submit" id="l-submit" class="btn-primary">
+로그인
+</button>
+</form>
+
+<!-- 소셜 로그인 -->
+<div class="divider">또는</div>
+<div class="social-btns">
+<button class="btn-social"
+onclick="location.href='/auth/google'"
+aria-label="Google 계정으로 로그인">
+🔵 Google
+</button>
+<button class="btn-social"
+onclick="location.href='/auth/kakao'"
+aria-label="카카오 계정으로 로그인">
+🟡 카카오
+</button>
+<button class="btn-social"
+onclick="location.href='/auth/naver'"
+aria-label="네이버 계정으로 로그인">
+🟢 네이버
+</button>
+</div>
+
+<p class="signup-link">
+계정이 없으신가요? <a href="/signup">회원가입</a>
+</p>
+</div>
+</main>
+
+<script>
+const form      = document.getElementById('loginForm');
+const submitBtn = document.getElementById('l-submit');
+const serverErr = document.getElementById('serverErr');
+const emailInp  = document.getElementById('l-email');
+const pwInp     = document.getElementById('l-pw');
+
+// 비밀번호 보기/숨기기
+document.getElementById('l-toggle').addEventListener('click', function() {
+const show       = pwInp.type === 'password';
+pwInp.type       = show ? 'text' : 'password';
+this.textContent = show ? '🙈' : '👁';
+this.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 표시');
+});
+
+// 필드별 오류 메시지 표시
+function showErr(inp, errId, msg) {
+const el = document.getElementById(errId);
+el.textContent = msg;
+el.classList.toggle('show', !!msg);
+inp.classList.toggle('err', !!msg);
+inp.classList.toggle('ok', !msg);
+}
+
+// blur 시 유효성 검사
+emailInp.addEventListener('blur', () => {
+if (!emailInp.value)
+showErr(emailInp, 'l-email-err', '이메일을 입력하세요.');
+else if (!emailInp.validity.valid)
+showErr(emailInp, 'l-email-err', '올바른 이메일 형식이 아닙니다.');
+else
+showErr(emailInp, 'l-email-err', '');
+});
+pwInp.addEventListener('blur', () => {
+if (!pwInp.value)
+showErr(pwInp, 'l-pw-err', '비밀번호를 입력하세요.');
+else if (pwInp.value.length < 8)
+showErr(pwInp, 'l-pw-err', '8자 이상 입력하세요.');
+else
+showErr(pwInp, 'l-pw-err', '');
+});
+
+// 폼 제출
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+serverErr.style.display = 'none';
+
+// 클라이언트 검증
+let valid = true;
+if (!emailInp.validity.valid) {
+showErr(emailInp,'l-email-err','올바른 이메일을 입력하세요.');
+valid = false;
+}
+if (pwInp.value.length < 8) {
+showErr(pwInp,'l-pw-err','비밀번호를 8자 이상 입력하세요.');
+valid = false;
+}
+if (!valid) { form.querySelector('.err')?.focus(); return; }
+
+// 제출 중 UI
+submitBtn.disabled    = true;
+submitBtn.textContent = '로그인 중...';
+
+try {
+const res = await fetch('/api/login', {
+method:  'POST',
+headers: { 'Content-Type': 'application/json' },
+body:    JSON.stringify({
+email:    emailInp.value,
+password: pwInp.value,
+remember: form.elements.remember.checked
+})
+});
+if (res.ok) {
+location.href = '/dashboard';
+} else {
+const err = await res.json();
+serverErr.textContent   =
+err.message || '이메일 또는 비밀번호를 확인하세요.';
+serverErr.style.display = 'block';
+}
+} catch {
+serverErr.textContent   = '서버 오류가 발생했습니다. 잠시 후 다시 시도하세요.';
+serverErr.style.display = 'block';
+} finally {
+submitBtn.disabled    = false;
+submitBtn.textContent = '로그인';
+}
+});
+</script>
+</body>
+</html>

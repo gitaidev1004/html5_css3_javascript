@@ -1,0 +1,54 @@
+<!-- HTML5 입력 타입 심화 종합 예제 -->
+<form>
+<!-- email: multiple 허용 -->
+<input type="email" name="email" required autocomplete="email"
+placeholder="user@domain.com">
+<input type="email" name="cc" multiple placeholder="이메일1, 이메일2">
+
+<!-- tel: pattern 검증 + inputmode -->
+<input type="tel" name="phone"
+pattern="0[0-9]{1,2}-[0-9]{3,4}-[0-9]{4}"
+placeholder="010-1234-5678" inputmode="tel">
+
+<!-- number: 소수점 + 범위 -->
+<input type="number" name="qty"   min="1"   max="99"    step="1">
+<input type="number" name="price" min="0"   max="99999" step="0.01">
+<input type="number" name="ratio" min="0.0" max="1.0"   step="any">
+
+<!-- range + output 실시간 표시 -->
+<label>
+볼륨:&nbsp;<output id="volOut">50</output>%
+</label>
+<input type="range" name="volume" min="0" max="100" step="5" value="50"
+oninput="document.getElementById('volOut').value = this.value">
+
+<!-- date / time / datetime-local / month / week -->
+<input type="date"           name="birthday" min="1900-01-01" max="2024-12-31">
+<input type="time"           name="appt"     min="09:00" max="18:00" step="1800">
+<input type="datetime-local" name="meeting"  min="2024-01-01T08:00">
+<input type="month"          name="expiry"   min="2024-01" max="2030-12">
+<input type="week"           name="sprint">
+
+<!-- color + 실시간 미리보기 -->
+<input type="color" id="colorPicker" name="themeColor" value="#2c3e50"
+oninput="document.getElementById('hexOut').textContent = this.value">
+<output id="hexOut">#2c3e50</output>
+
+<!-- search -->
+<input type="search" name="q" placeholder="검색어" role="searchbox">
+
+<!-- file: 이미지 + 문서, 복수 선택 -->
+<input type="file" name="docs" multiple
+accept="image/*,.pdf,.docx,.xlsx">
+
+<!-- hidden: CSRF 토큰 -->
+<input type="hidden" name="csrf_token" value="TOKEN_HERE">
+
+<!-- date 값을 JS로 조작 -->
+<script>
+const dateInput = document.querySelector('[name="birthday"]');
+// valueAsDate: Date 객체 직접 접근
+dateInput.valueAsDate = new Date('2000-03-15');
+console.log(dateInput.valueAsNumber); // 밀리초 타임스탬프
+</script>
+</form>

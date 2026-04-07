@@ -1,0 +1,621 @@
+/* ============================================================
+   Chapter 5 - Section 5.4
+   ============================================================ */
+
+/* ============================================================
+   transition 속성·타이밍 함수·성능 최적화
+   ============================================================ */
+
+/* ── transition 기본 예제 ── */
+
+/* 모든 속성 0.3초 ease 전환 */
+
+.btn { transition: all .3s ease; }
+
+/* 개별 속성 지정 (성능 최적화 --- transform·opacity만 지정) */
+
+.card {
+
+  transition:
+  transform .2s ease-out,
+  box-shadow .2s ease-out,
+  opacity .15s ease;
+
+}
+
+.card:hover {
+
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.15);
+
+}
+
+/* 지연: 순차 트랜지션 */
+
+.nav a:nth-child(1) { transition: opacity .3s .0s; }
+
+.nav a:nth-child(2) { transition: opacity .3s .1s; }
+
+.nav a:nth-child(3) { transition: opacity .3s .2s; }
+
+.nav a:nth-child(4) { transition: opacity .3s .3s; }
+
+/* cubic-bezier 커스텀 곡선 */
+
+.bounce { transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* 오버슈트(Overshoot) 스프링 효과 */
+
+/* steps(): 타이핑 커서 효과 */
+
+.typing {
+
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #2c3e50;
+  transition:
+  width 2s steps(20, end), /* 20단계로 너비 확장 */
+  border-color .7s step-end; /* 커서 깜빡임 */
+
+}
+
+.typing:hover { width: 100%; }
+
+/* ── 성능 최적화 --- GPU 가속 속성 ── */
+
+/* GPU 가속이 되는 속성 (CPU 부담 적음) */
+
+/* transform, opacity, filter */
+
+/* GPU 가속 안됨 (레이아웃 리플로우 발생 --- 최대한 피하기) */
+
+/* width, height, top, left, margin, padding */
+
+/* ✅ 위치 이동: top/left 대신 transform:translate 사용 */
+
+.move-good { transition: transform .3s; }
+
+.move-good:hover { transform: translateX(20px); } /* GPU 가속 */
+
+.move-bad { transition: left .3s; }
+
+.move-bad:hover { left: 20px; } /* 레이아웃 리플로우 */
+
+/* will-change: GPU 레이어 사전 생성 (과도한 사용 금지) */
+
+.will-animate { will-change: transform, opacity; }
+
+/* ============================================================
+   transform 2D·3D·카드 뒤집기·복합 변환 예제
+   ============================================================ */
+
+/* ── transform 기본 예제 ── */
+
+/* 이동 */
+
+.move-right { transform: translateX(50px); }
+
+.move-up { transform: translateY(-30px); }
+
+.move-center { transform: translate(-50%, -50%); } /* 자신 크기의
+50% */
+
+/* 크기 */
+
+.scale-up { transform: scale(1.2); }
+
+.scale-x { transform: scaleX(2); }
+
+.scale-flip { transform: scaleX(-1); } /* 수평 뒤집기 */
+
+/* 회전 */
+
+.rotate-45 { transform: rotate(45deg); }
+
+.rotate-full { transform: rotate(1turn); } /* 360도 */
+
+.rotate-3d { transform: rotateY(180deg); } /* Y축 카드 뒤집기 */
+
+/* 기울이기 */
+
+.skew-x { transform: skewX(15deg); }
+
+.skew-both { transform: skew(10deg, 5deg); }
+
+/* 복합 변환 (순서 중요: 오른쪽에서 왼쪽 순으로 적용) */
+
+.complex {
+
+  transform: translateX(100px) rotate(45deg) scale(1.5);
+  /* 1. scale(1.5) → 2. rotate(45deg) → 3. translateX(100px) */
+
+}
+
+/* transform-origin: 변환 기준점 */
+
+.spin-corner {
+
+  transform-origin: top left;
+  transform: rotate(30deg);
+
+}
+
+.scale-top {
+
+  transform-origin: top center;
+  transform: scaleY(1.5);
+
+}
+
+/* ── 3D 카드 뒤집기 효과 ── */
+
+.card-3d-container {
+
+  perspective: 1000px; /* 원근감 거리 */
+  width: 300px;
+  height: 200px;
+
+}
+
+.card-3d {
+
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d; /* 자식 3D 유지 */
+  transition: transform .6s ease;
+
+}
+
+.card-3d-container:hover .card-3d {
+
+  transform: rotateY(180deg);
+
+}
+
+.card-3d__front,
+
+.card-3d__back {
+
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  backface-visibility: hidden; /* 뒷면 숨기기 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.card-3d__front { background: #2c3e50; color: #fff; }
+
+.card-3d__back { background: #3498db; color: #fff;
+
+  transform: rotateY(180deg); }
+
+/* ── transform으로 가운데 정렬 ── */
+
+.absolute-center {
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+}
+
+/* ============================================================
+   \@keyframes 정의·animation 속성·순차 등장·스켈레톤·접근성
+   ============================================================ */
+
+/* ── @keyframes 기본 ── */
+
+/* from/to: 시작·끝 두 단계 */
+
+@keyframes fadeIn {
+
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+/* 퍼센트: 여러 단계 */
+
+@keyframes bounce {
+
+  0% { transform: translateY(0); }
+  30% { transform: translateY(-30px); }
+  50% { transform: translateY(-15px); }
+  70% { transform: translateY(-25px); }
+  100% { transform: translateY(0); }
+
+}
+
+@keyframes spin {
+
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+
+}
+
+@keyframes pulse {
+
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: .85; }
+
+}
+
+@keyframes shake {
+
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+  20%, 40%, 60%, 80% { transform: translateX(8px); }
+
+}
+
+@keyframes shimmer {
+
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+
+}
+
+@keyframes float {
+
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+
+}
+
+@keyframes slideInLeft {
+
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+
+}
+
+@keyframes colorCycle {
+
+  0% { background: hsl(0, 70%, 55%); }
+  33% { background: hsl(120, 70%, 45%); }
+  66% { background: hsl(240, 70%, 60%); }
+  100% { background: hsl(360, 70%, 55%); }
+
+}
+
+/* ── animation 적용 ── */
+
+.fade-in { animation: fadeIn .6s ease-out forwards; }
+
+.spinner { animation: spin 1s linear infinite; }
+
+.pulse { animation: pulse 2s ease-in-out infinite; }
+
+.shaker { animation: shake .5s ease both; }
+
+.floater { animation: float 3s ease-in-out infinite; }
+
+/* animation-fill-mode: forwards --- 끝 상태 유지 */
+
+.appear {
+
+  opacity: 0;
+  animation: fadeIn .8s ease-out forwards;
+
+}
+
+/* 음수 delay: 이미 진행 중인 상태로 시작 */
+
+.dot-1 { animation: pulse 1.4s ease-in-out -.4s infinite; }
+
+.dot-2 { animation: pulse 1.4s ease-in-out -.2s infinite; }
+
+.dot-3 { animation: pulse 1.4s ease-in-out 0s infinite; }
+
+/* 순차 등장 효과 */
+
+.card:nth-child(1) { animation: fadeIn .5s ease both .0s; }
+
+.card:nth-child(2) { animation: fadeIn .5s ease both .1s; }
+
+.card:nth-child(3) { animation: fadeIn .5s ease both .2s; }
+
+.card:nth-child(4) { animation: fadeIn .5s ease both .3s; }
+
+/* 로딩 스켈레톤 효과 */
+
+.skeleton {
+
+  background: linear-gradient(90deg,
+  #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease infinite;
+  border-radius: 4px;
+
+}
+
+/* JS로 재생 제어 */
+
+.paused { animation-play-state: paused; }
+
+/* el.style.animationPlayState = 'paused'; */
+
+/* prefers-reduced-motion 접근성 */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: .01ms !important;
+  }
+
+}
+
+/* ------------------------------------------------------------ */
+
+**5.4 종합 실전 --- 로딩·버튼 ripple·카드 그라디언트·타이핑·스크롤
+등장·스켈레톤**
+/* 5.4 종합 실전: 인터랙티브 UI 애니메이션 모음 */
+
+/* ── 1. 로딩 스피너 3종 ── */
+
+/* 원형 스피너 */
+
+@keyframes spinCW { to { transform: rotate(360deg); } }
+
+.spinner-ring {
+
+  width: 48px; height: 48px;
+  border: 4px solid #f0f0f0;
+  border-top-color: #3498db;
+  border-radius: 50%;
+  animation: spinCW 0.8s linear infinite;
+
+}
+
+/* 점 3개 로딩 */
+
+@keyframes dotBounce {
+
+  0%, 80%, 100% { transform: scale(0); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+
+}
+
+.dot-loader { display: flex; gap: 6px; align-items: center; }
+
+.dot-loader span {
+
+  width: 10px; height: 10px;
+  background: #3498db; border-radius: 50%;
+  animation: dotBounce 1.4s ease-in-out infinite;
+
+}
+
+.dot-loader span:nth-child(2) { animation-delay: .2s; }
+
+.dot-loader span:nth-child(3) { animation-delay: .4s; }
+
+/* 프로그레스 바 */
+
+@keyframes progressFill {
+
+  from { width: 0; }
+  to { width: var(--pct, 70%); }
+
+}
+
+.progress-bar { height: 8px; background: #eee; border-radius: 4px;
+overflow: hidden; }
+
+.progress-bar__fill {
+
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #9b59b6);
+  border-radius: 4px;
+  animation: progressFill 1.2s cubic-bezier(.4,0,.2,1) forwards;
+
+}
+
+/* ── 2. 버튼 인터랙션 ── */
+
+/* 물결 ripple 효과 */
+
+.btn-ripple {
+
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+}
+
+@keyframes ripple {
+
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(4); opacity: 0; }
+
+}
+
+.btn-ripple::after {
+
+  content: '';
+  position: absolute;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) scale(0);
+  pointer-events:none;
+
+}
+
+.btn-ripple:active::after {
+
+  animation: ripple .5s ease-out forwards;
+
+}
+
+/* 좋아요 하트 팝 효과 */
+
+@keyframes heartPop {
+
+  0% { transform: scale(1); }
+  30% { transform: scale(1.5); }
+  50% { transform: scale(.9); }
+  70% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+
+}
+
+.like-btn { border: none; background: none; cursor: pointer;
+font-size: 1.5rem; }
+
+.like-btn.liked { animation: heartPop .4s ease; color: #e74c3c; }
+
+/* ── 3. 카드 호버 효과 ── */
+
+@keyframes gradientShift {
+
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+
+}
+
+.animated-card {
+
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow
+  .3s;
+
+}
+
+.animated-card:hover {
+
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 48px rgba(0,0,0,.15);
+
+}
+
+.animated-card__header {
+
+  height: 140px;
+  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5,
+  #23d5ab);
+  background-size: 400% 400%;
+  animation: gradientShift 6s ease infinite;
+
+}
+
+/* ── 4. 텍스트 효과 ── */
+
+/* 타이핑 커서 */
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.typing-cursor::after {
+
+  content: '|';
+  color: #3498db;
+  animation: blink .8s step-end infinite;
+
+}
+
+/* 글자 순차 등장 */
+
+@keyframes letterIn {
+
+  from { opacity: 0; transform: translateY(20px) rotateX(-90deg); }
+  to { opacity: 1; transform: translateY(0) rotateX(0deg); }
+
+}
+
+.animated-title span {
+
+  display: inline-block;
+  opacity: 0;
+  animation: letterIn .5s ease forwards;
+
+}
+
+/* JS로 각 span의 animation-delay 설정: */
+
+/* [\...el.querySelectorAll('span')].forEach((s,i) => s.style.animationDelay = i*0.05+'s'); */
+
+/* ── 5. 페이지 진입 애니메이션 ── */
+
+@keyframes slideUp {
+
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+
+}
+
+/* Intersection Observer와 함께 사용 */
+
+.reveal { opacity: 0; }
+
+.reveal.visible {
+
+  animation: slideUp .6s cubic-bezier(.4,0,.2,1) forwards;
+
+}
+
+.reveal:nth-child(2).visible { animation-delay: .1s; }
+
+.reveal:nth-child(3).visible { animation-delay: .2s; }
+
+/* JavaScript Intersection Observer */
+
+/*
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(e => {
+  if (e.isIntersecting) {
+  e.target.classList.add('visible');
+  observer.unobserve(e.target);
+  }
+  });
+
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el =>
+observer.observe(el));
+
+*/
+
+/* ── 6. 스켈레톤 UI ── */
+
+@keyframes skeletonShine {
+
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+
+}
+
+.skeleton-box {
+
+  background: linear-gradient(90deg,
+  #ececec 25%, #f8f8f8 50%, #ececec 75%);
+  background-size: 200% 100%;
+  animation: skeletonShine 1.4s ease-in-out infinite;
+  border-radius: 6px;
+
+}
+
+.skeleton-text { height: 14px; margin-bottom: 8px; }
+
+.skeleton-text.wide { width: 100%; }
+
+.skeleton-text.mid { width: 70%; }
+
+.skeleton-text.short { width: 40%; }
+
+.skeleton-avatar { width: 48px; height: 48px; border-radius: 50%; }
+
+.skeleton-thumb { width: 100%; height: 180px; }

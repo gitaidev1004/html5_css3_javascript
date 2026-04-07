@@ -1,0 +1,119 @@
+<!-- ===================================================
+SVG 애니메이션 종합 예제
+=================================================== -->
+
+<!-- 1. CSS 애니메이션으로 SVG 제어 -->
+<style>
+/* 회전 로딩 스피너 */
+@keyframes spin360 {
+to { transform: rotate(360deg); }
+}
+/* stroke-dashoffset 애니메이션으로 선 그리기 효과 */
+@keyframes drawLine {
+from { stroke-dashoffset: 440; }
+to   { stroke-dashoffset: 0; }
+}
+/* 물결 효과 */
+@keyframes wave {
+0%, 100% { transform: translateY(0); }
+50%       { transform: translateY(-20px); }
+}
+/* 색상 변환 */
+@keyframes colorShift {
+0%   { fill: #3498db; }
+33%  { fill: #e74c3c; }
+66%  { fill: #27ae60; }
+100% { fill: #3498db; }
+}
+/* prefers-reduced-motion: 애니메이션 줄이기 접근성 대응 */
+@media (prefers-reduced-motion: reduce) {
+* { animation-duration: 0.01ms !important;
+animation-iteration-count: 1 !important; }
+}
+
+.spinner { animation: spin360 1.5s linear infinite;
+transform-origin: center; }
+.draw-circle { stroke-dasharray: 440;
+stroke-dashoffset: 440;
+animation: drawLine 2s ease forwards; }
+.dot-1 { animation: wave 1.2s ease-in-out infinite; }
+.dot-2 { animation: wave 1.2s ease-in-out 0.2s infinite; }
+.dot-3 { animation: wave 1.2s ease-in-out 0.4s infinite; }
+.morph  { animation: colorShift 3s linear infinite; }
+</style>
+
+<!-- 로딩 스피너 -->
+<svg width="60" height="60" viewBox="0 0 60 60" aria-label="로딩 중">
+<circle class="spinner"
+cx="30" cy="30" r="24"
+fill="none" stroke="#3498db" stroke-width="5"
+stroke-dasharray="120 40" stroke-linecap="round"/>
+</svg>
+
+<!-- 원 그리기 애니메이션 -->
+<svg width="160" height="160" viewBox="0 0 160 160">
+<circle class="draw-circle"
+cx="80" cy="80" r="70"
+fill="none" stroke="#e74c3c" stroke-width="6"/>
+<text x="80" y="85" text-anchor="middle"
+font-size="28" fill="#2c3e50" font-weight="bold">SVG</text>
+</svg>
+
+<!-- 물결 로딩 점 -->
+<svg width="80" height="40" viewBox="0 0 80 40">
+<circle class="dot-1 morph" cx="15" cy="20" r="8"/>
+<circle class="dot-2 morph" cx="40" cy="20" r="8"/>
+<circle class="dot-3 morph" cx="65" cy="20" r="8"/>
+</svg>
+
+<!-- 2. SVG 경로 모핑 애니메이션 (CSS) -->
+<style>
+@keyframes morph-path {
+0%   { d: path('M 50,10 L 90,90 L 10,90 Z'); }
+50%  { d: path('M 50,5  L 95,95 L 5,95 Z');  }
+100% { d: path('M 50,10 L 90,90 L 10,90 Z'); }
+}
+.morph-shape { animation: morph-path 2s ease-in-out infinite;
+fill: #9b59b6; }
+</style>
+
+<svg width="100" height="100" viewBox="0 0 100 100">
+<path class="morph-shape" d="M 50,10 L 90,90 L 10,90 Z"/>
+</svg>
+
+<!-- 3. JavaScript Web Animations API로 SVG 제어 -->
+<svg id="animSvg" width="200" height="100" viewBox="0 0 200 100">
+<rect id="animRect" x="0" y="25" width="50" height="50"
+fill="#3498db" rx="8"/>
+</svg>
+
+<script>
+const rect = document.getElementById('animRect');
+
+// Web Animations API (WAAPI)
+const anim = rect.animate([
+{ transform: 'translateX(0px)',   fill: '#3498db' },
+{ transform: 'translateX(150px)', fill: '#e74c3c' },
+{ transform: 'translateX(0px)',   fill: '#27ae60' }
+], {
+duration: 2000,
+iterations: Infinity,
+easing: 'ease-in-out'
+});
+
+// 재생 제어
+document.addEventListener('click', () => {
+if (anim.playState === 'running') anim.pause();
+else anim.play();
+});
+</script>
+
+<!-- 4. Inkscape/Figma에서 내보낸 SVG에 CSS 애니메이션 추가 -->
+<!--
+1. Inkscape에서 SVG 편집 후 '일반 SVG'로 내보내기
+2. 내보낸 SVG 파일을 텍스트 편집기로 열기
+3. <style> 블록을 <defs> 안에 추가
+4. 애니메이션할 요소에 class 또는 id 부여
+5. CSS @keyframes와 animation 속성 작성
+SVG 애니메이션 편집 도구: SVGator.com (무료 플랜 있음)
+-->

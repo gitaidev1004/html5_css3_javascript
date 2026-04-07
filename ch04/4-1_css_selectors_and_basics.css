@@ -1,0 +1,318 @@
+/* ============================================================
+   4.1 CSS 기본 문법 - 선택자, 우선순위, 스타일 적용 방식, CSS 변수
+   ============================================================ */
+
+/* CSS 기본 문법 구조 */
+/* 선택자(Selector) { 속성(Property): 값(Value); } */
+
+h1 {
+  color: #1a1a2e;        /* 글자색 */
+  font-size: 2rem;       /* 글자 크기 */
+  font-weight: bold;     /* 글자 굵기 */
+  margin: 0 0 16px;      /* 바깥 여백 (상 우 하 좌) */
+}
+
+/* 다중 선택자: 쉼표로 구분하여 같은 스타일 적용 */
+h1, h2, h3 {
+  font-family: '나눔고딕', sans-serif;
+  color: #2c3e50;
+}
+
+/* ── 기본 선택자 ── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+p { font-size: 1rem; line-height: 1.6; }
+
+.card { border-radius: 8px; padding: 20px; }
+
+#logo { width: 120px; height: 40px; }
+
+/* ── 속성 선택자 ── */
+input[type="text"] { border: 2px solid #ccc; }
+
+a[href^="https"] { color: #27ae60; }          /* HTTPS 링크 초록 */
+
+a[href$=".pdf"]::after { content: ' 📄'; }    /* PDF 링크에 아이콘 추가 */
+
+img[alt=""] { outline: 2px solid red; }       /* alt 빈 이미지 경고 */
+
+/* ── 결합자 ── */
+nav ul { list-style: none; }
+
+nav > ul { display: flex; gap: 16px; }        /* 직접 자식 ul만 */
+
+h2 + p { margin-top: 8px; }                  /* h2 바로 다음 p */
+
+h2 ~ p { color: #555; }                       /* h2 이후 모든 p */
+
+/* ── 의사 클래스 ── */
+a:hover { text-decoration: underline; }
+
+button:active { transform: translateY(1px); }
+
+input:focus-visible { outline: 3px solid #3498db; }
+
+li:nth-child(2n) { background: #f9f9f9; }     /* 짝수 행 */
+
+li:nth-child(3n+1) { font-weight: bold; }     /* 1,4,7번째 */
+
+.list li:not(:last-child) { border-bottom: 1px solid #eee; }
+
+/* :has() 부모 선택자 --- CSS 4 */
+/* 체크박스가 체크된 카드에 배경 적용 */
+.card:has(input:checked) { background: #eaf4fb; border-color: #3498db; }
+
+/* 이미지를 포함한 기사만 스타일 변경 */
+article:has(img) { display: grid; grid-template-columns: 1fr 2fr; }
+
+/* ── 의사 요소 ── */
+/* ::before로 필수 항목 별표(★) 추가 */
+.required::before {
+  content: '* ';
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* ::after로 Clearfix (float 해제) */
+.clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* ::first-letter 드롭 캡 */
+article > p:first-child::first-letter {
+  font-size: 3em;
+  font-weight: bold;
+  float: left;
+  line-height: 0.8;
+  margin: 0 8px 0 0;
+  color: #2c3e50;
+}
+
+/* ::selection 텍스트 선택 색상 */
+::selection { background: #2c3e50; color: #fff; }
+
+/* ::placeholder 스타일 */
+input::placeholder { color: #aaa; font-style: italic; }
+
+/* ::marker 글머리 기호 */
+ul li::marker { color: #3498db; font-size: 1.2em; }
+ol li::marker { color: #e74c3c; font-weight: bold; }
+
+
+/* ============================================================
+   우선순위(Specificity) 계산 예제
+   ============================================================ */
+
+/* 특이성: (0, 0, 1) --- 태그 1개 */
+p { color: black; }
+
+/* 특이성: (0, 1, 0) --- 클래스 1개 → 우선 적용 */
+.text { color: blue; }
+
+/* 특이성: (0, 1, 1) --- 클래스 + 태그 */
+p.text { color: green; }
+
+/* 특이성: (1, 0, 0) --- ID → 가장 높음 */
+#special { color: red; }
+
+/* !important --- ID보다도 우선 */
+/* p { color: purple !important; } */
+
+/* ── 특이성 충돌 해결 전략 ── */
+/* ❌ 나쁜 방법: !important 남용 */
+/* .btn { color: white !important; background: red !important; } */
+
+/* ✅ 좋은 방법: 특이성 높이기 */
+.page-header .btn { color: white; background: red; }
+
+/* ✅ :is()로 특이성 관리 */
+:is(.card, .panel) .title { font-size: 1.2rem; }
+
+/* ✅ :where()로 특이성 0 */
+:where(.card, .panel) .title { font-size: 1.2rem; }
+
+/* CSS 레이어 (@layer) --- 특이성보다 레이어 순서 우선 */
+@layer base, components, utilities;
+
+@layer base {
+  p { color: #333; font-size: 1rem; }
+}
+
+@layer components {
+  .btn { padding: 8px 16px; border-radius: 4px; }
+}
+
+@layer utilities {
+  .text-red { color: red; }
+}
+
+
+/* ============================================================
+   CSS 스타일 적용 방식 및 CSS 변수(Custom Properties)
+   ============================================================ */
+
+/*
+  1. 외부 스타일시트 (권장) - HTML에서 연결:
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+  <link rel="stylesheet" href="css/mobile.css" media="(max-width:768px)">
+
+  2. 내부 스타일시트 - <head> 안의 <style> 태그
+
+  3. 인라인 스타일 - 요소의 style 속성 (JavaScript 동적 스타일 시 권장)
+
+  @import (렌더 블로킹 발생 → <link>를 각각 사용하는 것이 성능상 유리):
+  @import url('reset.css');
+  @import url('typography.css');
+  @import url('components.css');
+*/
+
+/* ── CSS 변수 (Custom Properties) ── */
+/* :root에 변수 선언 */
+:root {
+  --color-primary: #2c3e50;
+  --color-secondary: #3498db;
+  --color-accent: #e74c3c;
+  --font-body: '나눔명조', serif;
+  --font-head: '나눔고딕', sans-serif;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+
+/* 변수 사용 */
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: var(--spacing-sm) var(--spacing-md);
+  box-shadow: var(--shadow);
+}
+
+/* 변수 fallback 값 */
+.card { padding: var(--spacing-card, 20px); }
+/* --spacing-card가 정의되지 않으면 20px 사용 */
+
+/* JavaScript로 CSS 변수 변경: */
+/* document.documentElement.style.setProperty('--color-primary', '#e74c3c'); */
+
+
+/* ============================================================
+   4.1 종합 실습 --- CSS 변수·BEM·선택자·의사 클래스·의사 요소 통합
+   ============================================================ */
+
+:root {
+  --c-primary: #2c3e50; --c-secondary: #3498db;
+  --c-accent: #e74c3c; --c-bg: #f8f9fa;
+  --radius: 10px; --shadow: 0 4px 16px rgba(0,0,0,.1);
+}
+
+/* 전체 초기화 */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 카드 리스트 */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px; padding: 20px;
+}
+
+/* 카드 기본 --- 태그+클래스 선택자 (0,1,1) */
+article.card {
+  background: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform .2s, box-shadow .2s;
+}
+
+/* 카드 호버 --- (0,2,1) */
+article.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+
+/* 주요 카드 --- .featured 추가로 특이성 상승 (0,2,1) */
+.card.featured {
+  border-top: 4px solid var(--c-accent);
+  background: linear-gradient(135deg, #fff 80%, #fef9e7);
+}
+
+/* 카드 헤더 */
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 8px;
+}
+
+/* 제목 --- 자손 결합자 */
+.card .card__title {
+  font-family: var(--c-primary);
+  font-size: 1.1rem;
+  color: var(--c-primary);
+  margin: 0;
+}
+
+/* 배지 */
+.badge {
+  font-size: 11px; font-weight: bold;
+  padding: 3px 8px; border-radius: 12px;
+  text-transform: uppercase; letter-spacing: .5px;
+}
+
+.badge--new { background: var(--c-accent); color: #fff; }
+
+/* 카드 설명 */
+.card__desc {
+  padding: 0 20px 12px;
+  color: #555; font-size: .9rem; line-height: 1.5;
+}
+
+/* 카드 푸터 */
+.card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 버튼 공통 --- (0,1,0) */
+.btn {
+  display: inline-flex; align-items: center;
+  padding: 8px 16px; border: none;
+  border-radius: 6px; font-size: .875rem;
+  font-weight: bold; cursor: pointer;
+  text-decoration: none; transition: background .2s, transform .1s;
+}
+
+.btn:active { transform: scale(.97); }
+
+/* 버튼 변형 --- BEM modifier (0,2,0) */
+.btn--primary { background: var(--c-primary); color: #fff; }
+.btn--secondary { background: var(--c-secondary); color: #fff; }
+
+/* ::before로 버튼 앞에 아이콘 */
+.btn--primary::before { content: '▶ '; }
+.btn--secondary::before { content: '▶ '; }
+
+/* 첫 번째 카드가 아닌 것에 상단 여백 (일반 형제 결합자) */
+.card ~ .card { margin-top: 0; } /* grid에서는 gap으로 처리 */
+
+/* 시간 텍스트 */
+.card__time time { font-size: .8rem; color: #999; }
+
+/* :not()으로 마지막 항목 제외 스타일 */
+.card-list article:not(:last-child) { }
+
+/* 빈 카드 설명 숨기기 */
+.card__desc:empty { display: none; }
+
+/* ::selection */
+.card__title::selection { background: var(--c-primary); color: #fff; }

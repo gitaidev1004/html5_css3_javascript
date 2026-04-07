@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko" dir="ltr">
+<head>
+<!-- ─── 기본 설정 ─── -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+
+<!-- ─── SEO 메타 태그 ─── -->
+<title>홍길동 | 프론트엔드 개발자 포트폴리오</title>
+<meta name="description"
+content="HTML5·CSS3·JavaScript를 다루는 프론트엔드 개발자 홍길동의 포트폴리오입니다.
+React·Node.js 프로젝트 경험 보유.">
+<meta name="keywords" content="프론트엔드 개발자, 포트폴리오, HTML5, CSS3, JavaScript, React">
+<meta name="author"  content="홍길동">
+<meta name="robots"  content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://honggildong.github.io/portfolio/">
+
+<!-- ─── 오픈그래프 ─── -->
+<meta property="og:type"        content="website">
+<meta property="og:url"         content="https://honggildong.github.io/portfolio/">
+<meta property="og:title"       content="홍길동 | 프론트엔드 개발자 포트폴리오">
+<meta property="og:description" content="HTML5·CSS3·JS 프론트엔드 개발자 포트폴리오">
+<meta property="og:image"       content="https://honggildong.github.io/portfolio/images/og-cover.jpg">
+<meta property="og:image:width"  content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name"   content="홍길동 포트폴리오">
+<meta property="og:locale"      content="ko_KR">
+
+<!-- ─── 트위터 카드 ─── -->
+<meta name="twitter:card"        content="summary_large_image">
+<meta name="twitter:title"       content="홍길동 | 프론트엔드 개발자">
+<meta name="twitter:description" content="HTML5·CSS3·JS 포트폴리오">
+<meta name="twitter:image"       content="https://honggildong.github.io/portfolio/images/og-cover.jpg">
+
+<!-- ─── 파비콘 & 앱 아이콘 ─── -->
+<link rel="icon" type="image/x-icon"  href="icons/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180"    href="icons/apple-touch-icon.png">
+<link rel="manifest"  href="icons/site.webmanifest">
+<meta name="theme-color" content="#2c3e50">
+
+<!-- ─── JSON-LD 구조화 데이터 ─── -->
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type":    "Person",
+"name":     "홍길동",
+"jobTitle": "프론트엔드 개발자",
+"url":      "https://honggildong.github.io/portfolio/",
+"sameAs": [
+"https://github.com/honggildong",
+"https://linkedin.com/in/honggildong"
+]
+}
+</script>
+
+<!-- ─── 스타일시트 ─── -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome 아이콘 -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-theme="light">
+
+<!-- 본문 바로가기 (접근성) -->
+<a href="#main" class="skip-link">본문 바로가기</a>
+
+<!-- ══ 헤더 / 내비게이션 ══ -->
+<header class="site-header" role="banner" id="site-header">
+<div class="container header__inner">
+<a href="#hero" class="header__logo" aria-label="홍길동 포트폴리오 홈">
+<span class="logo-bracket">&lt;</span>
+HGD
+<span class="logo-bracket">/&gt;</span>
+</a>
+<nav class="header__nav" aria-label="주요 메뉴" role="navigation">
+<ul role="list">
+<li><a href="#about"    aria-label="소개 섹션으로 이동">About</a></li>
+<li><a href="#skills"   aria-label="기술 섹션으로 이동">Skills</a></li>
+<li><a href="#projects" aria-label="프로젝트 섹션으로 이동">Projects</a></li>
+<li><a href="#contact"  aria-label="연락처 섹션으로 이동">Contact</a></li>
+</ul>
+</nav>
+<div class="header__actions">
+<button class="btn-theme" id="themeToggle"
+aria-label="다크 모드 전환" aria-pressed="false">
+<i class="fa-solid fa-moon" aria-hidden="true"></i>
+</button>
+<button class="btn-hamburger" id="hamburger"
+aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav">
+<span></span><span></span><span></span>
+</button>
+</div>
+</div>
+</header>
+
+<main id="main" role="main">
+
+<!-- ══ HERO 섹션 ══ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+<div class="hero__bg" aria-hidden="true"></div>
+<div class="container hero__content">
+<p class="hero__greeting">안녕하세요 👋</p>
+<h1 class="hero__name" id="hero-title">홍길동입니다</h1>
+<p class="hero__role">
+<span class="typing-text" aria-live="polite"></span>
+<span class="typing-cursor" aria-hidden="true">|</span>
+</p>
+<p class="hero__desc">
+사용자 경험을 최우선으로 생각하는 프론트엔드 개발자입니다.<br>
+깔끔한 코드와 아름다운 UI를 추구합니다.
+</p>
+<div class="hero__btns">
+<a href="#projects" class="btn btn-primary">
+<i class="fa-solid fa-code" aria-hidden="true"></i> 내 작업 보기
+</a>
+<a href="files/resume.pdf" class="btn btn-outline"
+download aria-label="이력서 PDF 다운로드">
+<i class="fa-solid fa-download" aria-hidden="true"></i> 이력서 다운로드
+</a>
+</div>
+</div>
+<a href="#about" class="hero__scroll-down" aria-label="아래로 스크롤">
+<i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+</a>
+</section>
+
+<!-- ══ ABOUT 섹션 ══ -->
+<section class="about" id="about" aria-labelledby="about-title">
+<div class="container">
+<h2 class="section-title" id="about-title">About Me</h2>
+<div class="about__grid">
+<figure class="about__image reveal">
+<img src="images/profile.webp" alt="홍길동 프로필 사진"
+width="400" height="400" loading="lazy">
+</figure>
+<div class="about__content reveal">
+<h3>프론트엔드를 사랑하는 개발자</h3>
+<p>HTML5·CSS3·JavaScript를 기반으로 사용자가 즐거운 웹을 만듭니다.</p>
+<ul class="about__info-list">
+<li><i class="fa-solid fa-graduation-cap"></i>
+<strong>학력</strong> 한국대학교 컴퓨터공학과 (2021)</li>
+<li><i class="fa-solid fa-briefcase"></i>
+<strong>경력</strong> (주)웹스타트업 프론트엔드 (2022~)</li>
+<li><i class="fa-solid fa-location-dot"></i>
+<strong>위치</strong> 서울특별시 강남구</li>
+</ul>
+<a href="#contact" class="btn btn-primary btn-sm">연락하기</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ══ SKILLS 섹션 ══ -->
+<section class="skills" id="skills" aria-labelledby="skills-title">
+<div class="container">
+<h2 class="section-title" id="skills-title">Skills</h2>
+<div class="skills__grid">
+<!-- 기술 카드: JS로 동적 생성 (skills.js) -->
+</div>
+</div>
+</section>
+
+<!-- ══ PROJECTS 섹션 ══ -->
+<section class="projects" id="projects" aria-labelledby="projects-title">
+<div class="container">
+<h2 class="section-title" id="projects-title">Projects</h2>
+<!-- 필터 탭 -->
+<div class="projects__filter" role="tablist" aria-label="프로젝트 필터">
+<button role="tab" aria-selected="true"  data-filter="all"     class="filter-btn active">전체</button>
+<button role="tab" aria-selected="false" data-filter="personal" class="filter-btn">개인</button>
+<button role="tab" aria-selected="false" data-filter="team"     class="filter-btn">팀</button>
+</div>
+<!-- 프로젝트 카드 그리드 -->
+<div class="projects__grid" id="projects-grid">
+<!-- JS로 동적 렌더링 -->
+</div>
+</div>
+</section>
+
+<!-- ══ CONTACT 섹션 ══ -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+<div class="container">
+<h2 class="section-title" id="contact-title">Contact</h2>
+<div class="contact__grid">
+<!-- 연락처 정보 -->
+<address class="contact__info reveal">
+<h3>함께 만들어가요</h3>
+<p>새로운 프로젝트·협업·채용 등 편하게 연락 주세요.</p>
+<ul class="contact__links">
+<li>
+<a href="mailto:hong@example.com" aria-label="이메일 보내기">
+<i class="fa-solid fa-envelope" aria-hidden="true"></i>
+hong@example.com
+</a>
+</li>
+<li>
+<a href="https://github.com/honggildong" target="_blank"
+rel="noopener noreferrer" aria-label="GitHub 프로필 (새 탭)">
+<i class="fa-brands fa-github" aria-hidden="true"></i>
+github.com/honggildong
+</a>
+</li>
+<li>
+<a href="https://linkedin.com/in/honggildong" target="_blank"
+rel="noopener noreferrer" aria-label="LinkedIn 프로필 (새 탭)">
+<i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+linkedin.com/in/honggildong
+</a>
+</li>
+</ul>
+</address>
+<!-- 문의 폼 -->
+<form class="contact__form reveal" id="contactForm" novalidate
+aria-label="문의 폼">
+<div class="form-group">
+<label for="cf-name">이름 <span aria-hidden>*</span></label>
+<input type="text" id="cf-name" name="name"
+required minlength="2" maxlength="30"
+placeholder="홍길동"
+aria-required="true" aria-describedby="cf-name-err">
+<span id="cf-name-err" class="form-error" role="alert"></span>
+</div>
+<div class="form-group">
+<label for="cf-email">이메일 <span aria-hidden>*</span></label>
+<input type="email" id="cf-email" name="email"
+required placeholder="hong@example.com"
+aria-required="true" aria-describedby="cf-email-err">
+<span id="cf-email-err" class="form-error" role="alert"></span>
+</div>
+<div class="form-group">
+<label for="cf-message">메시지 <span aria-hidden>*</span></label>
+<textarea id="cf-message" name="message"
+required minlength="10" rows="5"
+placeholder="안녕하세요, 프로젝트 관련 문의드립니다..."
+aria-required="true" aria-describedby="cf-msg-err"></textarea>
+<span id="cf-msg-err" class="form-error" role="alert"></span>
+</div>
+<button type="submit" class="btn btn-primary btn-full" id="cf-submit">
+<i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+메시지 전송
+</button>
+<div id="cf-success" class="form-success" role="status" hidden></div>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- ══ 푸터 ══ -->
+<footer class="site-footer" role="contentinfo">
+<div class="container footer__inner">
+<p>© 2024 홍길동. Made with
+<i class="fa-solid fa-heart" aria-label="사랑"></i> &amp;
+<i class="fa-brands fa-html5" aria-label="HTML5"></i>
+<i class="fa-brands fa-css3-alt" aria-label="CSS3"></i>
+<i class="fa-brands fa-js" aria-label="JavaScript"></i>
+</p>
+<nav aria-label="하단 메뉴">
+<a href="#hero">Top</a>
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+</nav>
+</div>
+</footer>
+
+<!-- FAB: 맨 위로 버튼 -->
+<button class="fab" id="backToTop" aria-label="맨 위로 이동" hidden>
+<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+</button>
+
+<!-- 스크립트 -->
+<script src="js/utils.js"   defer></script>
+<script src="js/nav.js"     defer></script>
+<script src="js/slider.js"  defer></script>
+<script src="js/animation.js" defer></script>
+<script src="js/form.js"    defer></script>
+<script src="js/main.js"    defer></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* ── css/components.css ── */
+
+/* ── 공통 버튼 ── */
+.btn {
+display:inline-flex; align-items:center; gap:6px;
+padding:11px 26px; border:2px solid transparent;
+border-radius:50px; font:600 var(--fs-sm)/1 var(--ff-body);
+cursor:pointer; text-decoration:none; transition:var(--transition);
+min-height:44px;
+}
+.btn-primary { background:var(--c-accent); color:#fff; }
+.btn-primary:hover { background:#2980b9; transform:translateY(-2px); box-shadow:var(--shadow); }
+.btn-outline { background:transparent; color:var(--c-accent); border-color:var(--c-accent); }
+.btn-outline:hover { background:var(--c-accent); color:#fff; }
+.btn-full { width:100%; justify-content:center; }
+
+/* ── 섹션 공통 ── */
+.section-title {
+font-size:var(--fs-2xl); font-weight:700; color:var(--c-primary);
+text-align:center; margin-bottom:var(--sp-lg);
+position:relative; padding-bottom:16px;
+}
+.section-title::after {
+content:''; position:absolute; bottom:0; left:50%;
+transform:translateX(-50%);
+width:60px; height:4px; background:var(--c-accent); border-radius:2px;
+}
+
+/* ── 헤더 ── */
+.site-header {
+position:sticky; top:0; z-index:100;
+height:var(--nav-h); background:rgba(255,255,255,.95);
+backdrop-filter:blur(10px);
+border-bottom:1px solid transparent;
+transition:border-color var(--transition), box-shadow var(--transition);
+}
+.site-header.scrolled {
+border-bottom-color:var(--c-border);
+box-shadow:var(--shadow);
+}
+[data-theme=dark] .site-header { background:rgba(15,15,26,.95); }
+
+.header__inner { display:flex; align-items:center; gap:var(--sp-lg); height:100%; }
+.header__logo  {
+font:700 1.3rem/1 var(--ff-code); color:var(--c-primary);
+text-decoration:none; flex-shrink:0;
+}
+.logo-bracket { color:var(--c-accent); }
+.header__nav ul { display:flex; gap:4px; list-style:none; margin-left:auto; }
+.header__nav a {
+display:block; padding:8px 14px; border-radius:6px;
+color:var(--c-text-muted); text-decoration:none; font-size:var(--fs-sm);
+font-weight:600; transition:color var(--transition), background var(--transition);
+}
+.header__nav a:hover,
+.header__nav a.active { color:var(--c-accent); background:rgba(52,152,219,.08); }
+
+/* ── 프로젝트 카드 ── */
+.project-card {
+background:var(--c-white); border-radius:var(--radius-lg);
+overflow:hidden; box-shadow:var(--shadow);
+transition:transform var(--transition), box-shadow var(--transition);
+display:flex; flex-direction:column;
+}
+.project-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); }
+.project-card__img { width:100%; height:200px; object-fit:cover; display:block; }
+.project-card__body { padding:20px; flex:1; display:flex; flex-direction:column; }
+.project-card__tags {
+display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:12px;
+}
+.tag {
+padding:3px 10px; border-radius:20px; font-size:var(--fs-xs);
+font-weight:600; background:rgba(52,152,219,.1); color:var(--c-accent);
+}
+.project-card__links { display:flex; gap:8px; margin-top:12px; }
+
+/* ── 스킬 카드 ── */
+.skill-card {
+background:var(--c-white); border-radius:var(--radius);
+padding:20px; text-align:center; box-shadow:var(--shadow);
+transition:transform var(--transition);
+}
+.skill-card:hover { transform:translateY(-4px); }
+.skill-card__icon { font-size:2.5rem; margin-bottom:8px; }
+.skill-card__name { font-weight:700; margin-bottom:10px; }
+.skill-bar { height:6px; background:var(--c-border); border-radius:3px; overflow:hidden; }
+.skill-bar__fill {
+height:100%; background:linear-gradient(90deg, var(--c-accent), var(--c-accent2));
+border-radius:3px; width:0; transition:width 1.2s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── 필터 탭 ── */
+.projects__filter { display:flex; justify-content:center; gap:8px; margin-bottom:var(--sp-lg); }
+.filter-btn {
+padding:8px 20px; border:2px solid var(--c-border);
+border-radius:50px; background:transparent; cursor:pointer;
+font:600 var(--fs-sm)/1 var(--ff-body); color:var(--c-text-muted);
+transition:all var(--transition);
+}
+.filter-btn.active,
+.filter-btn:hover {
+background:var(--c-accent); color:#fff; border-color:var(--c-accent);
+}
+
+/* ── 히어로 ── */
+.hero {
+min-height:100vh; display:flex; align-items:center; justify-content:center;
+position:relative; overflow:hidden; text-align:center;
+background:linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+color:#fff;
+}
+.hero__bg {
+position:absolute; inset:0;
+background:radial-gradient(ellipse at 30% 50%,
+rgba(52,152,219,.2) 0%, transparent 60%),
+radial-gradient(ellipse at 70% 20%,
+rgba(155,89,182,.2) 0%, transparent 60%);
+}
+.hero__content { position:relative; z-index:1; max-width:700px; }
+.hero__name { font-size:var(--fs-3xl); font-weight:800; margin-bottom:12px; }
+.hero__role { font-size:var(--fs-xl); margin-bottom:20px; min-height:2em; }
+.typing-cursor { animation:blink .8s step-end infinite; }
+@keyframes blink { 50%{opacity:0;} }
+.hero__btns { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.hero__scroll-down {
+position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+color:rgba(255,255,255,.6); font-size:1.5rem;
+animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-10px)} }

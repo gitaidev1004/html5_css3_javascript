@@ -1,0 +1,558 @@
+/* ============================================================
+   Chapter 5 - Section 5.3
+   ============================================================ */
+
+/* ============================================================
+   미디어 쿼리 전체 문법·브레이크포인트·다크모드·Retina
+   ============================================================ */
+
+/* ── 기본 미디어 쿼리 문법 ── */
+
+/* 단순 너비 조건 */
+
+@media (max-width: 768px) { /* 768px 이하 */ }
+
+@media (min-width: 769px) { /* 769px 이상 */ }
+
+/* 범위 조건 (CSS Media Queries Level 4 새 문법) */
+
+@media (768px < width <= 1024px) { /* 769~1024px */ }
+
+@media (width >= 768px) { /* 768px 이상 */ }
+
+/* and 조건: 모두 만족 */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+  /* 태블릿 구간 */
+
+}
+
+/* or 조건 (쉼표): 하나라도 만족 */
+
+@media (max-width: 480px), (orientation: portrait) {
+
+  /* 소형 또는 세로 방향 */
+
+}
+
+/* not 조건 */
+
+@media not (min-width: 768px) { /* 768px 미만 */ }
+
+/* 방향 */
+
+@media (orientation: portrait) { /* 세로 */ }
+
+@media (orientation: landscape) { /* 가로 */ }
+
+/* 다크 모드 */
+
+@media (prefers-color-scheme: dark) {
+
+  body { background: #1a1a2e; color: #e0e0e0; }
+
+}
+
+/* 터치 기기: 호버 효과 비활성화 */
+
+@media (hover: none) {
+
+  .dropdown { display: none; } /* 터치에선 드롭다운 다른 방식으로 */
+
+}
+
+/* 마우스 기기에서만 호버 효과 */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .btn:hover { transform: translateY(-2px); }
+
+}
+
+/* Retina 디스플레이 */
+
+@media (min-resolution: 2dppx),
+
+  (-webkit-min-device-pixel-ratio: 2) {
+  .logo { background-image: url('logo@2x.png'); }
+
+}
+
+/* 인쇄 */
+
+@media print {
+
+  header, footer, nav, .sidebar { display: none; }
+  body { font-size: 11pt; color: #000; }
+
+}
+
+/* ── 표준 브레이크포인트 ── */
+
+/* (Bootstrap 5 기준, 가장 널리 사용됨) */
+
+/* xs: < 576px --- 작은 폰 */
+
+/* sm: 576px~ --- 폰 */
+
+/* md: 768px~ --- 태블릿 */
+
+/* lg: 992px~ --- 소형 데스크톱 */
+
+/* xl: 1200px~ --- 데스크톱 */
+
+/* xxl: 1400px~ --- 대형 모니터 */
+
+/* Tailwind CSS 브레이크포인트 */
+
+/* sm: 640px, md: 768px, lg: 1024px, xl: 1280px, 2xl: 1536px */
+
+/* ── <link>에서 미디어 쿼리 ── */
+
+/* <link rel="stylesheet" href="mobile.css" media="(max-width:767px)"> */
+
+/* <link rel="stylesheet" href="print.css" media="print"> */
+
+/* ============================================================
+   모바일 퍼스트 CSS·유틸리티 패턴·반응형 이미지·표
+   ============================================================ */
+
+/* ── 모바일 퍼스트 예제 ── */
+
+/* 기본값: 모바일 (320px~) */
+
+.container {
+
+  width: 100%;
+  padding: 0 16px;
+
+}
+
+.grid {
+
+  display: grid;
+  grid-template-columns: 1fr; /* 1열 */
+  gap: 16px;
+
+}
+
+.nav-menu { display: none; } /* 모바일: 메뉴 숨김 */
+
+.hamburger { display: block; } /* 모바일: 햄버거 표시 */
+
+h1 { font-size: clamp(1.5rem, 5vw, 2.5rem); }
+
+/* 태블릿 (768px~) */
+
+@media (min-width: 48em) {
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .nav-menu { display: flex; }
+  .hamburger { display: none; }
+
+}
+
+/* 데스크톱 (1024px~) */
+
+@media (min-width: 64em) {
+
+  .container { max-width: 1200px; padding: 0 32px; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+}
+
+/* 와이드 (1440px~) */
+
+@media (min-width: 90em) {
+
+  .container { max-width: 1400px; }
+  .grid { grid-template-columns: repeat(4, 1fr); }
+
+}
+
+/* ── 반응형 유틸리티 패턴 ── */
+
+/* 반응형 폰트: 미디어 쿼리 없이 */
+
+.fluid-type { font-size: clamp(1rem, 2.5vw + 0.5rem, 2rem); }
+
+/* 반응형 간격 */
+
+.fluid-space { gap: clamp(12px, 3vw, 32px); }
+
+/* 반응형 컨테이너 */
+
+.fluid-container {
+
+  width: min(100% - 32px, 1200px);
+  margin: 0 auto;
+  /* min(): 100%-32px와 1200px 중 작은 값 선택 */
+
+}
+
+/* 반응형 이미지 */
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* 반응형 영상 (패딩 트릭 + aspect-ratio) */
+
+.video-wrap { aspect-ratio: 16 / 9; width: 100%; }
+
+.video-wrap iframe { width: 100%; height: 100%; }
+
+/* 반응형 표: 가로 스크롤 */
+
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.table-wrap table { min-width: 600px; }
+
+/* ============================================================
+   5.3 실전 --- 모바일 퍼스트 반응형 블로그 완성
+   ============================================================ */
+
+/* 5.3 실전: 모바일 퍼스트 완전 반응형 블로그 레이아웃 */
+
+:root {
+
+  --c-primary: #2c3e50; --c-accent: #3498db;
+  --c-bg: #f8f9fa; --c-white: #fff;
+  --radius: 10px; --shadow: 0 2px 12px rgba(0,0,0,.08);
+  --nav-h: 56px;
+
+}
+
+/* ── 전역 초기화 ── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0;
+padding: 0; }
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body { font-family:'나눔명조',serif; background: var(--c-bg);
+
+  color: #1a1a2e; line-height: 1.7; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ── 1. 헤더 --- 모바일 ── */
+
+.site-header {
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  background: var(--c-primary);
+  display: flex;
+  align-items:center;
+  padding: 0 16px;
+  gap: 12px;
+
+}
+
+.site-header__logo {
+
+  color: #fff; font-family:'나눔고딕',sans-serif;
+  font-size: 1.1rem; font-weight: bold;
+  text-decoration: none; flex-shrink: 0;
+
+}
+
+.site-header__nav {
+
+  /* 모바일: 숨김 */
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  background: var(--c-primary);
+  padding: 16px;
+  gap: 4px;
+  z-index: 99;
+
+}
+
+.site-header__nav.open { display: flex; }
+
+.site-header__nav a {
+
+  color: rgba(255,255,255,.85);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-family: '나눔고딕',sans-serif;
+  font-size: 14px;
+
+}
+
+.site-header__nav a:hover,
+
+.site-header__nav a[aria-current] { background:
+rgba(255,255,255,.15); color:#fff; }
+
+.site-header__hamburger {
+
+  margin-left: auto;
+  background: none;
+  border: 2px solid rgba(255,255,255,.5);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+
+}
+
+/* ── 2. 컨테이너 --- 모바일 ── */
+
+.container {
+
+  width: 100%;
+  padding: 0 16px;
+
+}
+
+/* ── 3. 히어로 --- 모바일 ── */
+
+.hero {
+
+  padding: 48px 0;
+  text-align: center;
+  background: linear-gradient(135deg, var(--c-primary),
+  var(--c-accent));
+  color: #fff;
+
+}
+
+.hero h1 { font-size: clamp(1.6rem, 5vw, 3rem); margin-bottom: 12px;
+}
+
+.hero p { font-size: clamp(0.9rem, 2vw, 1.1rem); opacity: .85;
+max-width: 60ch; margin: 0 auto 24px; }
+
+.hero__btns { display: flex; flex-direction: column; gap: 10px;
+align-items: center; }
+
+.btn {
+
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 11px 24px; border-radius: 8px; font-size: 14px;
+  font-weight: bold; text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; transition: all .2s; min-height:
+  44px;
+
+}
+
+.btn--primary { background: #fff; color: var(--c-primary); }
+
+.btn--outline { border-color: rgba(255,255,255,.6); color: #fff; }
+
+/* ── 4. 메인 레이아웃 --- 모바일: 단일 열 ── */
+
+.blog-layout {
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 0;
+
+}
+
+.blog-posts { order: 1; }
+
+.blog-sidebar { order: 2; }
+
+/* ── 5. 글 목록 카드 ── */
+
+.post-list {
+
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+
+}
+
+.post-card {
+
+  background: var(--c-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction:column;
+  transition: transform .2s, box-shadow .2s;
+
+}
+
+.post-card:hover { transform: translateY(-4px); box-shadow: 0 8px
+24px rgba(0,0,0,.12); }
+
+.post-card__img { width:100%; height:180px; object-fit:cover; }
+
+.post-card__body { flex:1; padding:18px; }
+
+.post-card__tag {
+
+  display:inline-block; padding:3px 10px; border-radius:12px;
+  background:var(--c-accent); color:#fff; font-size:11px;
+  font-weight:bold; margin-bottom:8px;
+
+}
+
+.post-card__title { font-size:1rem; font-weight:bold;
+color:var(--c-primary);
+
+  margin-bottom:8px; line-height:1.4; }
+
+.post-card__desc {
+
+  font-size:13px; color:#666; line-height:1.5;
+  display:-webkit-box; -webkit-box-orient:vertical;
+  -webkit-line-clamp:3; overflow:hidden;
+
+}
+
+.post-card__footer{ padding:12px 18px; border-top:1px solid
+#f0f0f0;
+
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:12px; color:#999; margin-top:auto; }
+
+/* ── 6. 사이드바 ── */
+
+.sidebar-widget {
+
+  background: var(--c-white); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow); margin-bottom: 16px;
+
+}
+
+.sidebar-widget h3 {
+
+  font-family:'나눔고딕',sans-serif; font-size:14px;
+  font-weight:bold;
+  color:var(--c-primary); margin-bottom:12px; padding-bottom:8px;
+  border-bottom:2px solid var(--c-accent);
+
+}
+
+/* ── 7. 푸터 ── */
+
+.site-footer {
+
+  background: var(--c-primary);
+  color: rgba(255,255,255,.7);
+  padding: 40px 0 20px;
+  margin-top: 40px;
+
+}
+
+.footer-grid {
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+
+}
+
+.footer-bottom {
+
+  border-top: 1px solid rgba(255,255,255,.15);
+  padding-top: 16px;
+  text-align: center;
+  font-size: 13px;
+
+}
+
+/* ══════════════════════════════════════
+
+  📱 태블릿 (768px~)
+
+══════════════════════════════════════ */
+
+@media (min-width: 48em) {
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  /* 헤더: 가로 메뉴 */
+  .site-header__hamburger { display: none; }
+  .site-header__nav {
+  display: flex;
+  flex-direction: row;
+  position: static;
+  background: none;
+  padding: 0;
+  margin-left: auto;
+  }
+  .site-header__nav a { padding: 8px 12px; }
+  /* 히어로: 가로 버튼 */
+  .hero__btns { flex-direction: row; justify-content: center; }
+  /* 포스트: 2열 */
+  .post-list { grid-template-columns: repeat(2, 1fr); }
+  /* 블로그 레이아웃: 사이드바 오른쪽 */
+  .blog-layout { flex-direction: row; align-items: flex-start; }
+  .blog-posts { flex: 2; order: 1; }
+  .blog-sidebar { flex: 0 0 240px; order: 2; position: sticky; top:
+  calc(var(--nav-h) + 16px); }
+  /* 푸터 3열 */
+  .footer-grid { grid-template-columns: repeat(3, 1fr); }
+
+}
+
+/* ══════════════════════════════════════
+
+  🖥️ 데스크톱 (1024px~)
+
+══════════════════════════════════════ */
+
+@media (min-width: 64em) {
+
+  .container { max-width: 1200px; padding: 0 32px; }
+  /* 포스트: 첫 번째 카드 강조 (가로형) */
+  .post-list { grid-template-columns: repeat(3, 1fr); }
+  .post-card:first-child {
+  grid-column: span 2;
+  flex-direction: row;
+  }
+  .post-card:first-child .post-card__img {
+  width: 280px; height: 100%; flex-shrink: 0;
+  }
+  /* 사이드바 넓게 */
+  .blog-sidebar { flex: 0 0 280px; }
+
+}
+
+/* ══════════════════════════════════════
+
+  🌙 다크 모드
+
+══════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+
+  :root { --c-bg: #1a1a2e; --c-white: #16213e; }
+  body { color: #e0e0e0; }
+  .post-card__title { color: #e0e0e0; }
+  .post-card { border: 1px solid #2c3e50; }
+
+}
+
+/* ══════════════════════════════════════
+
+  🖨️ 인쇄
+
+══════════════════════════════════════ */
+
+@media print {
+
+  .site-header, .blog-sidebar, .site-footer { display: none; }
+  .blog-layout { flex-direction: column; }
+  .post-card { box-shadow: none; border: 1px solid #ccc;
+  break-inside: avoid; }
+
+}

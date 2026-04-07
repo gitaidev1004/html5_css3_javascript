@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>접근 가능한 반응형 웹 페이지</title>
+<style>
+/* ── CSS 변수 (라이트/다크 모드) ── */
+:root {
+--bg:     #fff;   --text:  #1a1a2e;
+--card:   #f8f9fa;--border:#dee2e6;
+--accent: #2c3e50;--link:  #3498db;
+--err:    #e74c3c;--ok:    #27ae60;
+}
+@media (prefers-color-scheme: dark) {
+:root { --bg:#1a1a2e; --text:#e0e0e0; --card:#16213e;
+--border:#2c3e50; --link:#5dade2; }
+}
+/* ── 기본 초기화 ── */
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+html  { font-size:16px; scroll-behavior:smooth; }
+body  { font-family:'나눔명조',serif;
+background:var(--bg); color:var(--text);
+line-height:1.6; }
+img   { max-width:100%; height:auto; display:block; }
+/* ── 포커스 ── */
+:focus { outline:none; }
+:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+/* ── 본문 바로가기 ── */
+.skip-link { position:absolute; left:-9999px; }
+.skip-link:focus { left:0; top:0; z-index:9999;
+padding:8px 16px; background:var(--accent); color:#fff;
+font-size:14px; font-weight:bold; text-decoration:none; }
+/* ── 스크린 리더 전용 텍스트 ── */
+.sr-only {
+position:absolute; width:1px; height:1px; overflow:hidden;
+clip:rect(0,0,0,0); white-space:nowrap; border:0;
+}
+/* ── 레이아웃 ── */
+.container { width:100%; max-width:1200px;
+margin:0 auto; padding:0 16px; }
+header { background:var(--accent); color:#fff; padding:12px 0; }
+.header-inner { display:flex; align-items:center;
+justify-content:space-between; flex-wrap:wrap; gap:12px; }
+/* ── 내비게이션 ── */
+nav ul { list-style:none; display:flex; gap:4px; flex-wrap:wrap; }
+nav a  { color:#fff; text-decoration:none; padding:8px 12px;
+border-radius:4px; display:block;
+transition:background .2s; }
+@media (hover:hover) { nav a:hover { background:rgba(255,255,255,.15); } }
+nav a[aria-current=page] { background:rgba(255,255,255,.25);
+font-weight:bold; }
+/* ── 모바일 햄버거 ── */
+.menu-toggle { display:none; background:none; border:2px solid #fff;
+color:#fff; padding:6px 10px; border-radius:4px; cursor:pointer; }
+@media (max-width:47.9em) {
+.menu-toggle { display:block; }
+nav { width:100%; }
+nav ul { flex-direction:column; display:none; }
+nav ul.open { display:flex; }
+}
+/* ── 메인 컨텐츠 ── */
+.page-layout { display:flex; gap:24px; padding:32px 0; }
+main   { flex:1 1 0; min-width:0; }
+aside  { flex:0 0 260px; }
+@media (max-width:63.9em) {
+.page-layout { flex-direction:column; }
+aside { flex:none; }
+}
+/* ── 카드 ── */
+.card { background:var(--card); border:1px solid var(--border);
+border-radius:10px; padding:20px; margin-bottom:16px; }
+/* ── 탭 UI ── */
+[role=tablist] { display:flex; gap:4px; border-bottom:
+2px solid var(--border); margin-bottom:16px; }
+[role=tab] { background:none; border:none;
+padding:10px 20px; cursor:pointer;
+color:var(--text); border-radius:6px 6px 0 0;
+font-size:14px; font-family:inherit;
+transition:background .2s; }
+[role=tab][aria-selected=true] {
+background:var(--accent); color:#fff; }
+[role=tabpanel] { padding:16px 0; }
+/* ── 폼 ── */
+.fg { margin-bottom:14px; }
+label { display:block; font-size:13px; margin-bottom:4px;
+font-weight:bold; }
+input, textarea, select {
+width:100%; padding:10px 12px;
+border:2px solid var(--border);
+background:var(--bg); color:var(--text);
+border-radius:6px; font:inherit; font-size:14px;
+transition:border-color .2s; }
+input:focus, textarea:focus, select:focus {
+border-color:var(--link); outline:none; }
+.err-msg { color:var(--err); font-size:12px;
+margin-top:4px; display:none; }
+.err-msg.show { display:block; }
+.btn { padding:10px 20px; border:none; border-radius:6px;
+font:inherit; font-size:14px; cursor:pointer;
+min-height:44px; transition:background .2s; }
+.btn-primary { background:var(--accent); color:#fff; }
+/* ── 애니메이션 접근성 ── */
+@media (prefers-reduced-motion:reduce) {
+*, *::before, *::after {
+animation-duration:.01ms !important;
+transition-duration:.01ms !important;
+}
+}
+/* ── 인쇄 ── */
+@media print {
+header, aside, .tab-buttons, .btn { display:none !important; }
+body { font-size:11pt; color:#000; background:#fff; }
+a[href]::after { content:' ('attr(href)')'; font-size:9pt; }
+a[href^='#']::after { content:''; }
+}
+</style>
+</head>
+<body>
+
+<!-- 본문 바로가기 -->
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- 실시간 알림 영역 (시각적 숨김) -->
+<div id="live-status" role="status" aria-live="polite"
+aria-atomic="true" class="sr-only"></div>
+<div id="live-alert"  role="alert"  aria-live="assertive" class="sr-only"></div>
+
+<!-- ══ 헤더 ══ -->
+<header role="banner">
+<div class="container">
+<div class="header-inner">
+<a href="/" rel="home" style="color:#fff;font-size:20px;font-weight:bold;">
+HTML5 학습
+</a>
+<!-- 모바일 햄버거 버튼 -->
+<button class="menu-toggle" type="button"
+aria-expanded="false" aria-controls="mainNav"
+aria-label="메뉴 열기" id="menuToggle">
+☰
+</button>
+<nav aria-label="주요 메뉴" role="navigation">
+<ul id="mainNav" role="list">
+<li><a href="/html5" aria-current="page">HTML5</a></li>
+<li><a href="/css3">CSS3</a></li>
+<li><a href="/js">JavaScript</a></li>
+<li><a href="/project">프로젝트</a></li>
+</ul>
+</nav>
+</div>
+</div>
+</header>
+
+<!-- ══ 메인 콘텐츠 ══ -->
+<div class="container">
+<div class="page-layout">
+<main id="main" role="main" tabindex="-1">
+
+<!-- 탭 UI (ARIA) -->
+<section aria-labelledby="tabs-title">
+<h1 id="tabs-title">학습 자료</h1>
+
+<div role="tablist" aria-label="학습 분류" class="tab-buttons">
+<button role="tab" aria-selected="true"
+aria-controls="tab-panel-1"
+id="tab-btn-1">HTML5 기초</button>
+<button role="tab" aria-selected="false"
+aria-controls="tab-panel-2"
+id="tab-btn-2" tabindex="-1">CSS3 기초</button>
+<button role="tab" aria-selected="false"
+aria-controls="tab-panel-3"
+id="tab-btn-3" tabindex="-1">JS 기초</button>
+</div>
+
+<div id="tab-panel-1" role="tabpanel"
+aria-labelledby="tab-btn-1">
+<div class="card">
+<h2>HTML5란 무엇인가?</h2>
+<p>HTML5는 웹 페이지 구조를 정의하는 마크업 언어입니다.</p>
+<!-- 접근성 있는 이미지 -->
+<figure>
+<picture>
+<source srcset="img/html5-diagram.webp"
+type="image/webp">
+<img src="img/html5-diagram.png"
+alt="HTML5 구조도: head와 body로 구성"
+width="600" height="400"
+loading="lazy">
+</picture>
+<figcaption>그림 1. HTML5 문서의 기본 구조</figcaption>
+</figure>
+</div>
+</div>
+
+<div id="tab-panel-2" role="tabpanel"
+aria-labelledby="tab-btn-2" hidden>
+<div class="card">
+<h2>CSS3란 무엇인가?</h2>
+<p>CSS3는 웹 페이지의 시각적 스타일을 정의합니다.</p>
+</div>
+</div>
+
+<div id="tab-panel-3" role="tabpanel"
+aria-labelledby="tab-btn-3" hidden>
+<div class="card">
+<h2>JavaScript란?</h2>
+<p>웹 페이지에 동적인 기능을 추가합니다.</p>
+</div>
+</div>
+</section>
+
+<!-- 접근성 있는 폼 -->
+<section aria-labelledby="form-title">
+<h2 id="form-title">문의하기</h2>
+<form id="contactForm" novalidate>
+<div class="fg">
+<label for="c-name">이름 *</label>
+<input type="text" id="c-name" name="name"
+required aria-required="true"
+aria-describedby="c-name-err">
+<span id="c-name-err" class="err-msg" role="alert"></span>
+</div>
+<div class="fg">
+<label for="c-email">이메일 *</label>
+<input type="email" id="c-email" name="email"
+required aria-required="true"
+aria-describedby="c-email-err">
+<span id="c-email-err" class="err-msg" role="alert"></span>
+</div>
+<div class="fg">
+<label for="c-msg">메시지 *</label>
+<textarea id="c-msg" name="message"
+required minlength="10" rows="5"
+aria-required="true"
+aria-describedby="c-msg-err"></textarea>
+<span id="c-msg-err" class="err-msg" role="alert"></span>
+</div>
+<button type="submit" class="btn btn-primary"
+id="c-submit">문의 전송</button>
+</form>
+</section>
+</main>
+
+<!-- 사이드바 -->
+<aside aria-label="관련 정보">
+<div class="card">
+<h2>학습 진행률</h2>
+<p>HTML5: 75%</p>
+<div role="progressbar"
+aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"
+aria-label="HTML5 학습 진행률 75%"
+style="height:8px;background:#ddd;border-radius:4px;">
+<div style="width:75%;height:100%;
+background:var(--accent);border-radius:4px;">
+</div>
+</div>
+</div>
+<div class="card">
+<h2>FAQ</h2>
+<div class="accordion">
+<button type="button" aria-expanded="false"
+aria-controls="faq1" style="width:100%;text-align:left;
+padding:8px;background:none;border:none;
+cursor:pointer;font:inherit;color:var(--text);">
+수강 기간은 얼마나 되나요?
+</button>
+<div id="faq1" hidden style="padding:8px;">
+기초 4주, 심화 8주 과정으로 운영됩니다.
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+
+<!-- ══ 푸터 ══ -->
+<footer role="contentinfo" style="background:var(--accent);color:#fff;
+padding:20px 0; margin-top:40px;">
+<div class="container">
+<nav aria-label="하단 메뉴">
+<ul style="list-style:none;display:flex;gap:16px;flex-wrap:wrap;">
+<li><a href="/privacy"
+style="color:#fff;">개인정보처리방침</a></li>
+<li><a href="/terms"  
+style="color:#fff;">이용약관</a></li>
+</ul>
+</nav>
+<p style="margin-top:12px;font-size:13px;">
+<small>© 2024 HTML5 학습. All rights reserved.</small>
+</p>
+</div>
+</footer>
+
+<script>
+/* ── 햄버거 메뉴 ── */
+const toggle = document.getElementById('menuToggle');
+const nav    = document.getElementById('mainNav');
+toggle.addEventListener('click', () => {
+const open = nav.classList.toggle('open');
+toggle.setAttribute('aria-expanded', open);
+toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+toggle.textContent = open ? '✕' : '☰';
+});
+
+/* ── 탭 UI (키보드 지원 포함) ── */
+const tabBtns = document.querySelectorAll('[role=tab]');
+tabBtns.forEach(btn => {
+btn.addEventListener('click', () => activateTab(btn));
+btn.addEventListener('keydown', e => {
+const all  = [...tabBtns];
+const idx  = all.indexOf(btn);
+let   next = -1;
+if (e.key === 'ArrowRight') next = (idx + 1) % all.length;
+if (e.key === 'ArrowLeft')  next = (idx - 1 + all.length) % all.length;
+if (e.key === 'Home')       next = 0;
+if (e.key === 'End')        next = all.length - 1;
+if (next >= 0) { e.preventDefault(); activateTab(all[next]); }
+});
+});
+function activateTab(btn) {
+tabBtns.forEach(b => {
+const selected = b === btn;
+b.setAttribute('aria-selected', selected);
+b.tabIndex = selected ? 0 : -1;
+document.getElementById(b.getAttribute('aria-controls'))
+.hidden = !selected;
+});
+btn.focus();
+}
+
+/* ── 아코디언 ── */
+document.querySelectorAll('.accordion button').forEach(btn => {
+btn.addEventListener('click', () => {
+const exp   = btn.getAttribute('aria-expanded') === 'true';
+const panel = document.getElementById(btn.getAttribute('aria-controls'));
+btn.setAttribute('aria-expanded', !exp);
+if (panel) panel.hidden = exp;
+});
+});
+
+/* ── 문의 폼 유효성 검사 ── */
+const cForm   = document.getElementById('contactForm');
+const cSubmit = document.getElementById('c-submit');
+const live    = document.getElementById('live-status');
+
+function showErr(id, msg) {
+const el = document.getElementById(id + '-err');
+const inp= document.getElementById(id);
+if (el) { el.textContent = msg; el.classList.toggle('show', !!msg); }
+if (inp) { inp.setAttribute('aria-invalid', !!msg); }
+}
+
+cForm.addEventListener('submit', async e => {
+e.preventDefault();
+let ok = true;
+const name  = document.getElementById('c-name');
+const email = document.getElementById('c-email');
+const msg   = document.getElementById('c-msg');
+
+showErr('c-name',  !name.value  ? '이름을 입력하세요.' : '');
+showErr('c-email', !email.validity.valid ? '올바른 이메일을 입력하세요.' : '');
+showErr('c-msg',   msg.value.length < 10 ? '10자 이상 입력하세요.' : '');
+
+if (!name.value || !email.validity.valid || msg.value.length < 10) {
+cForm.querySelector('[aria-invalid=true]')?.focus();
+document.getElementById('live-alert').textContent =
+'입력값을 확인해 주세요.';
+return;
+}
+
+cSubmit.disabled    = true;
+cSubmit.textContent = '전송 중...';
+try {
+// await fetch('/api/contact', { ... });
+live.textContent = '문의가 성공적으로 전송되었습니다.';
+cForm.reset();
+} finally {
+cSubmit.disabled    = false;
+cSubmit.textContent = '문의 전송';
+}
+});
+</script>
+</body>
+</html>

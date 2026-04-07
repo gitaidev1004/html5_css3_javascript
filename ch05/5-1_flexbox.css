@@ -1,0 +1,635 @@
+/* ============================================================
+   Chapter 5 - Section 5.1
+   ============================================================ */
+
+/* ============================================================
+   Flex Container 속성 전체 예제
+   ============================================================ */
+
+/* ── flex-direction ── */
+
+.row { flex-direction: row; } /* 기본: 왼→오 */
+
+.row-rev { flex-direction: row-reverse; } /* 오→왼 */
+
+.col { flex-direction: column; } /* 위→아래 */
+
+.col-rev { flex-direction: column-reverse; }/* 아래→위 */
+
+/* ── flex-wrap ── */
+
+.nowrap { flex-wrap: nowrap; } /* 한 줄 (기본) */
+
+.wrap { flex-wrap: wrap; } /* 넘치면 아래 줄로 */
+
+.wrap-rev { flex-wrap: wrap-reverse; } /* 역방향 줄바꿈 */
+
+/* ── justify-content (주축 정렬) ── */
+
+.j-start { justify-content: flex-start; } /* 시작점 정렬 */
+
+.j-end { justify-content: flex-end; } /* 끝점 정렬 */
+
+.j-center { justify-content: center; } /* 가운데 정렬 */
+
+.j-between { justify-content: space-between; } /* 양 끝 붙이고 균등 */
+
+.j-around { justify-content: space-around; } /* 각 아이템 양쪽 동일
+간격 */
+
+.j-evenly { justify-content: space-evenly; } /* 모든 간격 동일 */
+
+/* ── align-items (교차축 정렬) ── */
+
+.a-stretch { align-items: stretch; } /* 교차축 방향으로 늘림 (기본) */
+
+.a-start { align-items: flex-start; } /* 교차축 시작점 */
+
+.a-end { align-items: flex-end; } /* 교차축 끝점 */
+
+.a-center { align-items: center; } /* 교차축 가운데 */
+
+.a-baseline { align-items: baseline; } /* 텍스트 기준선 정렬 */
+
+/* ── gap ── */
+
+.gap-16 { gap: 16px; } /* 행·열 모두 16px */
+
+.gap-row-col{ gap: 20px 12px; } /* row-gap 20, column-gap 12 */
+
+/* ── 수직 가운데 정렬 (가장 많이 쓰는 패턴) ── */
+
+.center-all {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/* ── 반응형 자동 줄바꿈 카드 목록 ── */
+
+.card-list {
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+}
+
+.card-list > * {
+
+  flex: 1 1 280px; /* 최소 280px, 가능하면 늘어남 */
+  max-width: 400px;
+
+}
+
+/* ============================================================
+   Flex Item 속성 --- flex·align-self·order·margin:auto
+   ============================================================ */
+
+/* ── flex-grow: 남은 공간 배분 ── */
+
+.container { display: flex; width: 600px; }
+
+.item-a { flex-grow: 1; } /* 남은 공간의 1/(1+2) = 1/3 */
+
+.item-b { flex-grow: 2; } /* 남은 공간의 2/(1+2) = 2/3 */
+
+/* ── flex-shrink: 공간 부족 시 축소 ── */
+
+.no-shrink { flex-shrink: 0; } /* 절대 줄지 않음 (사이드바 고정 등) */
+
+/* ── flex 단축 속성 핵심 패턴 ── */
+
+.flex-1 { flex: 1; } /* 1 1 0% : 균등 분배, 초기크기 무시 */
+
+.flex-auto { flex: auto; } /* 1 1 auto: 균등 분배, 원래 크기 기준 */
+
+.flex-none { flex: none; } /* 0 0 auto: 크기 고정 */
+
+.flex-init { flex: 0 1 auto; } /* 기본값 */
+
+/* 2열 레이아웃: 사이드바(고정) + 콘텐츠(유동) */
+
+.layout { display: flex; gap: 24px; }
+
+.sidebar { flex: 0 0 260px; } /* 고정 260px */
+
+.content { flex: 1; } /* 나머지 공간 전부 */
+
+/* ── align-self: 개별 아이템 교차축 정렬 ── */
+
+.container {
+
+  display: flex;
+  align-items: center; /* 기본: 모두 가운데 */
+  height: 200px;
+
+}
+
+.item-top { align-self: flex-start; } /* 이 아이템만 위로 */
+
+.item-bottom { align-self: flex-end; } /* 이 아이템만 아래로 */
+
+.item-stretch{ align-self: stretch; } /* 이 아이템만 늘림 */
+
+/* ── order: 시각적 순서 변경 ── */
+
+.main-content { order: 1; } /* 기본 */
+
+.sidebar-left { order: 0; } /* 시각적으로 앞에 */
+
+.sidebar-right { order: 2; } /* 시각적으로 뒤에 */
+
+/* ── margin: auto --- flex에서 강력한 정렬 도구 ── */
+
+.nav { display: flex; align-items: center; }
+
+.nav__logo { /* 왼쪽 고정 */ }
+
+.nav__links { margin-left: auto; } /* 오른쪽으로 밀기 */
+
+/* 한 아이템을 오른쪽 끝으로 밀기 */
+
+.list { display: flex; }
+
+.list__item:last-child { margin-left: auto; }
+
+/* 수평·수직 가운데: margin:auto 활용 */
+
+.centered-item {
+
+  margin: auto; /* flex 컨테이너 안에서 완벽한 중앙 */
+
+}
+
+/* ============================================================
+   Flexbox 정렬 핵심 10가지 패턴
+   ============================================================ */
+
+/* ══ Flexbox 정렬 핵심 패턴 ══ */
+
+/* 1. 완벽한 수직·수평 가운데 정렬 */
+
+.perfect-center {
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+/* 2. 항목 사이 균등 간격 (카드 목록) */
+
+.even-space {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+/* 3. 오른쪽 끝 정렬 (헤더 액션 버튼) */
+
+.end-align {
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+
+}
+
+/* 4. 세로 스택 + 아래쪽 고정 버튼 */
+
+.card-with-footer {
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+}
+
+.card-with-footer__body { flex: 1; } /* 남은 공간 차지 */
+
+.card-with-footer__footer { margin-top: auto; } /* 항상 아래 */
+
+/* 5. 자동 줄바꿈 균등 분배 */
+
+.auto-wrap {
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+}
+
+.auto-wrap > * { flex: 1 1 200px; }
+
+/* 6. sticky 푸터 (뷰포트 꽉 채움) */
+
+body {
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+}
+
+main { flex: 1; } /* 남은 공간 차지 → 푸터 자연히 하단 */
+
+footer { /* 자동으로 맨 아래 */ }
+
+/* 7. 폼 레이블 + 인풋 수평 정렬 */
+
+.form-row {
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+
+}
+
+.form-row label { flex: 0 0 120px; text-align: right; }
+
+.form-row input { flex: 1; }
+
+/* 8. 아이콘 + 텍스트 인라인 수직 정렬 */
+
+.icon-text {
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+}
+
+/* 9. 반응형 세로→가로 전환 */
+
+.responsive-row {
+
+  display: flex;
+  flex-direction: column; /* 모바일: 세로 */
+  gap: 16px;
+
+}
+
+@media (min-width: 768px) {
+
+  .responsive-row { flex-direction: row; } /* 태블릿+: 가로 */
+
+}
+
+/* 10. 같은 높이 카드 (align-items:stretch 기본값 활용) */
+
+.equal-height-row {
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+}
+
+.equal-height-row .card {
+
+  flex: 1 1 250px;
+  display: flex;
+  flex-direction: column;
+
+}
+
+.equal-height-row .card__body { flex: 1; }
+
+/* ============================================================
+   5.1 실전 --- Flexbox 대시보드 레이아웃 완성
+   ============================================================ */
+
+/* 5.1 실전: Flexbox 기반 완전 반응형 페이지 레이아웃 */
+
+/* ── CSS 변수 ── */
+
+:root {
+
+  --nav-h: 64px;
+  --sidebar-w: 260px;
+  --gap: 20px;
+  --radius: 10px;
+  --shadow: 0 4px 16px rgba(0,0,0,.08);
+  --c-primary: #2c3e50;
+  --c-accent: #3498db;
+  --c-bg: #f8f9fa;
+  --c-white: #ffffff;
+
+}
+
+/* ── 전역 초기화 ── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0;
+padding: 0; }
+
+html { font-size: 16px; }
+
+body { font-family: '나눔고딕', sans-serif; background:
+var(--c-bg); }
+
+/* ── 상단 내비게이션 ── */
+
+.top-nav {
+
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--c-primary);
+  display: flex;
+  align-items:center;
+  padding: 0 20px;
+  gap: 16px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+
+}
+
+.top-nav__brand {
+
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-decoration: none;
+  flex-shrink: 0;
+
+}
+
+.top-nav__search {
+
+  flex: 1;
+  max-width: 400px;
+  display: flex;
+  gap: 8px;
+
+}
+
+.top-nav__search input {
+
+  flex: 1;
+  padding: 8px 14px;
+  border: none;
+  border-radius:6px;
+  font-size: 14px;
+
+}
+
+.top-nav__actions {
+
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+}
+
+.top-nav__btn {
+
+  padding: 8px 16px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-radius: 6px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background .2s;
+
+}
+
+.top-nav__btn:hover { background: rgba(255,255,255,.15); }
+
+.top-nav__btn--primary {
+
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+
+}
+
+/* ── 전체 레이아웃 ── */
+
+.app-layout {
+
+  display: flex;
+  margin-top: var(--nav-h);
+  min-height: calc(100vh - var(--nav-h));
+
+}
+
+/* ── 사이드바 ── */
+
+.app-sidebar {
+
+  flex: 0 0 var(--sidebar-w);
+  position: sticky;
+  top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  overflow-y: auto;
+  background: var(--c-white);
+  border-right:1px solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  transition: transform .3s ease;
+
+}
+
+.sidebar__title {
+
+  font-size: 11px;
+  font-weight: bold;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 8px 20px 4px;
+  margin-top: 12px;
+
+}
+
+.sidebar__link {
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  color: #555;
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 3px solid transparent;
+  transition: background .15s, color .15s, border-color .15s;
+
+}
+
+.sidebar__link:hover { background: #f0f4f8; color:
+var(--c-primary); }
+
+.sidebar__link.active {
+
+  background: #eaf4fb;
+  color: var(--c-accent);
+  border-left-color: var(--c-accent);
+  font-weight: bold;
+
+}
+
+/* ── 메인 콘텐츠 ── */
+
+.app-main {
+
+  flex: 1;
+  padding: 28px;
+  min-width: 0; /* flex 자식 overflow 방지 */
+
+}
+
+/* ── 페이지 헤더 ── */
+
+.page-header {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+
+}
+
+.page-header h1 { font-size: 1.5rem; color: var(--c-primary); }
+
+.page-header__actions { display: flex; gap: 8px; }
+
+/* ── 통계 카드 행 ── */
+
+.stat-row {
+
+  display: flex;
+  gap: var(--gap);
+  flex-wrap: wrap;
+  margin-bottom: var(--gap);
+
+}
+
+.stat-card {
+
+  flex: 1 1 180px;
+  background: var(--c-white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+}
+
+.stat-card__icon {
+
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  background: linear-gradient(135deg, var(--c-accent), #9b59b6);
+
+}
+
+.stat-card__info { flex: 1; min-width: 0; }
+
+.stat-card__value { font-size: 1.6rem; font-weight: bold; color:
+var(--c-primary); }
+
+.stat-card__label { font-size: 12px; color: #888; margin-top: 2px;
+}
+
+/* ── 콘텐츠 그리드: 메인 + 오른쪽 패널 ── */
+
+.content-area {
+
+  display: flex;
+  gap: var(--gap);
+  align-items: flex-start;
+
+}
+
+.content-area__main { flex: 3; min-width: 0; }
+
+.content-area__aside { flex: 1; min-width: 200px; }
+
+/* ── 카드 ── */
+
+.card {
+
+  background: var(--c-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction:column;
+  margin-bottom: var(--gap);
+
+}
+
+.card__header {
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+
+}
+
+.card__body { flex: 1; padding: 20px; }
+
+.card__footer{
+
+  padding: 12px 20px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto; /* 항상 하단 */
+
+}
+
+/* ── 반응형 브레이크포인트 ── */
+
+@media (max-width: 1024px) {
+
+  .content-area { flex-direction: column; }
+  .content-area__aside { flex: none; width: 100%; }
+
+}
+
+@media (max-width: 768px) {
+
+  /* 사이드바 숨기기 */
+  .app-sidebar {
+  position: fixed;
+  left: 0;
+  top: var(--nav-h);
+  transform: translateX(-100%);
+  z-index: 50;
+  }
+  .app-sidebar.open { transform: translateX(0); }
+  .app-main { padding: 16px; }
+  /* 통계 카드 2열 */
+  .stat-card { flex: 1 1 calc(50% - 10px); }
+
+}
+
+@media (max-width: 480px) {
+
+  /* 통계 카드 1열 */
+  .stat-card { flex: 1 1 100%; }
+  .top-nav__search { display: none; }
+
+}

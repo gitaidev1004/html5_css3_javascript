@@ -1,0 +1,226 @@
+<!-- 글쓰기 폼 완전 예제 -->
+<form id="writeForm" action="/api/posts" method="POST"
+enctype="multipart/form-data" novalidate>
+
+<!-- 카테고리 -->
+<div class="fg">
+<label for="p-cat">카테고리 *</label>
+<select id="p-cat" name="category" required aria-required="true">
+<option value="">-- 카테고리 선택 --</option>
+<optgroup label="기술">
+<option value="html">HTML5</option>
+<option value="css">CSS3</option>
+<option value="js">JavaScript</option>
+</optgroup>
+<optgroup label="커뮤니티">
+<option value="qna">질문·답변</option>
+<option value="share">자료 공유</option>
+<option value="free">자유 게시판</option>
+</optgroup>
+</select>
+</div>
+
+<!-- 제목 -->
+<div class="fg">
+<label for="p-title">제목 *</label>
+<input type="text" id="p-title" name="title"
+required minlength="5" maxlength="100"
+placeholder="제목을 입력하세요 (5~100자)"
+aria-required="true" aria-describedby="p-title-cnt">
+<div class="counter">
+<span id="p-title-cnt">0</span>/100자
+</div>
+</div>
+
+<!-- 본문 -->
+<div class="fg">
+<label for="p-body">본문 *</label>
+<textarea id="p-body" name="content"
+required minlength="10" maxlength="10000"
+rows="14" placeholder="내용을 입력하세요 (최소 10자)"
+aria-required="true" aria-describedby="p-body-cnt"
+style="width:100%;padding:12px;border:2px solid #ddd;
+border-radius:6px;resize:vertical;font-size:14px;">
+</textarea>
+<div class="counter">
+<span id="p-body-cnt">0</span>/10,000자
+</div>
+</div>
+
+<!-- 태그 -->
+<div class="fg">
+<label for="p-tags">태그</label>
+<input type="text" id="p-tags" name="tags"
+maxlength="200"
+placeholder="쉼표로 구분 (예: HTML5, 시맨틱, 웹표준)"
+aria-describedby="p-tags-hint">
+<span id="p-tags-hint" class="hint">태그는 최대 10개까지 입력 가능합니다.</span>
+</div>
+
+<!-- 첨부 파일 -->
+<div class="fg">
+<label for="p-files">첨부 파일</label>
+<input type="file" id="p-files" name="attachments" multiple
+accept="image/*,.pdf,.zip,.docx,.xlsx"
+aria-describedby="p-files-hint">
+<span id="p-files-hint" class="hint">
+이미지·PDF·ZIP·문서, 개당 10MB 이하, 최대 5개
+</span>
+<div id="p-file-preview"
+style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+</div>
+</div>
+
+<!-- 공개 여부 -->
+<fieldset>
+<legend>공개 여부</legend>
+<label><input type="radio" name="visibility" value="public" checked> 전체 공개</label>
+<label><input type="radio" name="visibility" value="member"> 회원 공개</label>
+<label><input type="radio" name="visibility" value="private"> 비공개</label>
+</fieldset>
+
+<!-- 댓글 허용 -->
+<div class="fg">
+<label>
+<input type="checkbox" name="allowComments" checked>
+댓글 허용
+</label>
+</div>
+
+<!-- CSRF -->
+<input type="hidden" name="csrf_token" value="CSRF_TOKEN_HERE">
+
+<!-- 버튼 영역 -->
+<div style="display:flex; gap:12px; margin-top:20px;">
+<button type="button" id="draftBtn"
+style="flex:1; padding:12px; border:2px solid #2c3e50;
+background:#fff; border-radius:6px;
+font-size:14px; cursor:pointer;">
+💾 임시 저장
+</button>
+<button type="submit" id="publishBtn" class="btn-primary" style="flex:2;">
+📝 게시하기
+</button>
+</div>
+<p id="draft-status" style="font-size:12px;color:#888;text-align:right;"></p>
+</form>
+
+<script>
+// ── 문자 수 카운터 헬퍼
+function setupCounter(inputId, countId) {
+const el  = document.getElementById(inputId);
+const cnt = document.getElementById(countId);
+const max = parseInt(el.maxLength) || Infinity;
+el.addEventListener('input', () => {
+cnt.textContent = el.value.length;
+cnt.style.color = el.value.length >= max * 0.9 ? '#e74c3c' : '#888';
+});
+}
+setupCounter('p-title', 'p-title-cnt');
+setupCounter('p-body',  'p-body-cnt');
+
+// ── 파일 미리보기 및 용량 체크
+document.getElementById('p-files').addEventListener('change', function() {
+const preview = document.getElementById('p-file-preview');
+preview.innerHTML = '';
+if (this.files.length > 5) {
+alert('파일은 최대 5개까지 첨부 가능합니다.');
+this.value = ''; return;
+}
+[...this.files].forEach(file => {
+if (file.size > 10 * 1024 * 1024) {
+alert(`${file.name} 파일이 10MB를 초과합니다.`);
+return;
+}
+const wrap = Object.assign(document.createElement('div'), {
+style: 'font-size:12px;text-align:center;color:#555;'
+});
+if (file.type.startsWith('image/')) {
+const img = Object.assign(document.createElement('img'), {
+alt:   file.name,
+style: 'width:72px;height:60px;object-fit:cover;border-radius:6px;display:block;'
+});
+const r = new FileReader();
+r.onload = e => { img.src = e.target.result; };
+r.readAsDataURL(file);
+wrap.appendChild(img);
+} else {
+wrap.style.cssText += ';width:72px;height:60px;background:#f0f4f8;
+display:flex;align-items:center;justify-content:center;border-radius:6px;';
+wrap.textContent = file.name.split('.').pop().toUpperCase();
+}
+const name = Object.assign(document.createElement('span'), {
+textContent: file.name.length > 10
+? file.name.slice(0,10)+'...' : file.name
+});
+wrap.appendChild(name);
+preview.appendChild(wrap);
+});
+});
+
+// ── 임시 저장 (localStorage)
+const DRAFT_KEY = 'post_draft';
+function saveDraft(silent = false) {
+const draft = {
+category: document.getElementById('p-cat').value,
+title:    document.getElementById('p-title').value,
+content:  document.getElementById('p-body').value,
+tags:     document.getElementById('p-tags').value,
+savedAt:  new Date().toLocaleString('ko-KR')
+};
+localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+if (!silent) {
+const st = document.getElementById('draft-status');
+st.textContent = `임시 저장됨 (${draft.savedAt})`;
+setTimeout(() => { st.textContent = ''; }, 3000);
+}
+}
+
+// 임시 저장 불러오기
+(function loadDraft() {
+const d = localStorage.getItem(DRAFT_KEY);
+if (!d) return;
+if (!confirm('저장된 임시 글이 있습니다. 불러올까요?')) return;
+const p = JSON.parse(d);
+document.getElementById('p-cat').value   = p.category || '';
+document.getElementById('p-title').value = p.title    || '';
+document.getElementById('p-body').value  = p.content  || '';
+document.getElementById('p-tags').value  = p.tags     || '';
+// 카운터 갱신
+['p-title','p-body'].forEach(id => {
+document.getElementById(id).dispatchEvent(new Event('input'));
+});
+})();
+
+// 수동 임시 저장 버튼
+document.getElementById('draftBtn').addEventListener('click', () => saveDraft());
+
+// 자동 임시 저장 (30초마다)
+setInterval(() => saveDraft(true), 30000);
+
+// ── 폼 제출
+document.getElementById('writeForm').addEventListener('submit', async e => {
+e.preventDefault();
+if (!e.target.checkValidity()) {
+e.target.querySelector(':invalid')?.focus();
+return;
+}
+const btn = document.getElementById('publishBtn');
+btn.disabled = true; btn.textContent = '게시 중...';
+try {
+const res = await fetch('/api/posts', {
+method: 'POST', body: new FormData(e.target)
+});
+if (res.ok) {
+localStorage.removeItem(DRAFT_KEY); // 임시 저장 삭제
+const data = await res.json();
+location.href = `/posts/${data.id}`;
+} else {
+const err = await res.json();
+alert(err.message || '게시 중 오류가 발생했습니다.');
+}
+} finally {
+btn.disabled = false; btn.textContent = '📝 게시하기';
+}
+});
+</script>

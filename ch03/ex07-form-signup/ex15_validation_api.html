@@ -1,0 +1,70 @@
+<!-- Constraint Validation API 종합 예제 -->
+<form id="cvForm" novalidate>
+<input type="text"  id="uid"   name="userId"
+required pattern="[A-Za-z0-9]{4,20}"
+minlength="4" maxlength="20"
+title="4~20자의 영문·숫자만 입력하세요.">
+
+<input type="email" id="uemail" name="email" required>
+
+<input type="number" id="uage"  name="age"
+required min="14" max="120" step="1">
+</form>
+
+<script>
+const form   = document.getElementById('cvForm');
+const uid    = document.getElementById('uid');
+const uemail = document.getElementById('uemail');
+const uage   = document.getElementById('uage');
+
+// 각 validity 상태에 맞는 사용자 친화적 메시지 반환
+function getMsg(input) {
+const v = input.validity;
+if (v.valueMissing)    return '필수 입력 항목입니다.';
+if (v.typeMismatch)    return '올바른 형식으로 입력하세요.';
+if (v.patternMismatch) return input.title || '입력 형식이 올바르지 않습니다.';
+if (v.tooShort)        return `최소 ${input.minLength}자 이상 입력하세요.`;
+if (v.tooLong)         return `최대 ${input.maxLength}자까지 입력 가능합니다.`;
+if (v.rangeUnderflow)  return `${input.min} 이상의 값을 입력하세요.`;
+if (v.rangeOverflow)   return `${input.max} 이하의 값을 입력하세요.`;
+if (v.stepMismatch)    return `${input.step}의 배수인 값을 입력하세요.`;
+if (v.badInput)        return '올바르지 않은 입력값입니다.';
+return '';
+}
+
+// 필드 단위 유효성 검사 + 스타일 적용
+function validate(input) {
+const errEl = document.getElementById(input.id + '-err');
+if (!input.validity.valid) {
+const msg = getMsg(input);
+input.setCustomValidity(msg);
+if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+input.classList.replace('valid', 'invalid') || input.classList.add('invalid');
+} else {
+input.setCustomValidity('');
+if (errEl) errEl.style.display = 'none';
+input.classList.replace('invalid', 'valid') || input.classList.add('valid');
+}
+}
+
+// blur(포커스 이탈) + input(입력 중) 이벤트로 실시간 피드백
+[uid, uemail, uage].forEach(inp => {
+inp.addEventListener('blur',  () => validate(inp));
+inp.addEventListener('input', () => {
+if (inp.classList.contains('invalid')) validate(inp);
+});
+});
+
+// 폼 제출 처리
+form.addEventListener('submit', e => {
+e.preventDefault();
+[uid, uemail, uage].forEach(inp => validate(inp));
+if (!form.checkValidity()) {
+// 첫 번째 오류 필드로 포커스 이동
+form.querySelector(':invalid')?.focus();
+return;
+}
+console.log('모든 유효성 통과 — 서버 전송');
+// fetch('/api/...', { method:'POST', body: new FormData(form) });
+});
+</script>

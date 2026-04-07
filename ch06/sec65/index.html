@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6.5 함수</title>
+    <style>
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:'나눔고딕',sans-serif;background:#0f0f1a;color:#e0e0e0;padding:32px 20px}
+        .wrap{max-width:960px;margin:0 auto}
+        h1{font-size:1.5rem;color:#89b4fa;margin-bottom:6px}
+        .sub{color:#6c7086;font-size:.9rem;margin-bottom:28px}
+        .card{background:#1e1e2e;border:1px solid #313244;border-radius:10px;padding:20px;margin-bottom:16px}
+        h2{font-size:1rem;color:#cba6f7;margin-bottom:12px}
+        pre{background:#11111b;border-radius:6px;padding:14px;overflow-x:auto;font-family:'D2Coding',Consolas,monospace;font-size:12.5px;line-height:1.65;color:#cdd6f4;white-space:pre-wrap}
+        .run-btn{margin-top:10px;background:#313244;border:1px solid #45475a;color:#cdd6f4;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-family:inherit}
+        .run-btn:hover{border-color:#89b4fa;color:#89b4fa}
+        .output{background:#11111b;border:1px solid #313244;border-radius:6px;padding:12px;margin-top:8px;font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#a6e3a1;min-height:48px;white-space:pre-wrap}
+        .output:empty::before{content:'▶ 실행 버튼을 누르세요';color:#45475a;font-size:11px}
+        .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+        .file-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+        .file-list li a{display:flex;align-items:center;gap:8px;background:#1e1e2e;border:1px solid #313244;border-radius:6px;padding:9px 14px;color:#cdd6f4;text-decoration:none;font-size:13px;transition:border-color .2s}
+        .file-list li a:hover{border-color:#89b4fa;color:#89b4fa}
+        .badge{font-size:10px;background:#313244;padding:2px 7px;border-radius:10px;color:#6c7086;margin-left:auto}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>📖 6.5 함수</h1>
+    <p class="sub">선언식 · 표현식 · 화살표 · 클로저 · 커링 · 디바운스 · 메모이제이션</p>
+
+    <div class="card">
+        <h2>📂 예제 파일 목록 <small style="color:#6c7086">(sec65/)</small></h2>
+        <ul class="file-list">
+            <li><a href="ex16_function_types.js">ex16_function_types.js <span class="badge">선언식·표현식·화살표·IIFE·async</span></a></li>
+            <li><a href="ex17_params_closure.js">ex17_params_closure.js <span class="badge">매개변수·클로저·커링</span></a></li>
+            <li><a href="ex18_utils_library.js">ex18_utils_library.js <span class="badge">종합 실전: 유틸 라이브러리</span></a></li>
+        </ul>
+    </div>
+
+    <div class="grid2">
+        <div class="card">
+            <h2>함수 선언식 vs 화살표</h2>
+            <pre id="c1">// 선언식: 호이스팅 지원
+console.log(add(3, 5)); // OK — 선언 전 호출
+
+function add(a, b) { return a + b; }
+
+// 화살표 함수: 간결한 표현
+const double  = n => n * 2;
+const square  = n => n ** 2;
+const greet   = name => `안녕하세요, ${name}님!`;
+const makeUser= (name, age) => ({ name, age }); // 객체는 ()로 감싸기
+
+console.log(double(7));        // 14
+console.log(square(5));        // 25
+console.log(greet('홍길동'));   // 안녕하세요, 홍길동님!
+console.log(makeUser('김철수', 32));</pre>
+            <button class="run-btn" onclick="run('c1','o1')">▶ 실행</button>
+            <div class="output" id="o1"></div>
+        </div>
+
+        <div class="card">
+            <h2>클로저 — private 상태</h2>
+            <pre id="c2">// 클로저: 함수가 외부 변수를 기억
+function makeCounter(init = 0) {
+    let count = init;  // 외부에서 접근 불가
+    return {
+        increment: () => ++count,
+        decrement: () => --count,
+        reset:     () => { count = init; return count; },
+        value:     () => count,
+    };
+}
+
+const c1 = makeCounter(0);
+const c2 = makeCounter(100);
+
+c1.increment(); c1.increment(); c1.increment();
+c2.increment();
+
+console.log('c1:', c1.value()); // 3 (독립)
+console.log('c2:', c2.value()); // 101 (독립)
+c1.reset();
+console.log('c1 reset:', c1.value()); // 0</pre>
+            <button class="run-btn" onclick="run('c2','o2')">▶ 실행</button>
+            <div class="output" id="o2"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>실전 유틸리티 — debounce · throttle · memoize</h2>
+        <pre id="c3">// 디바운스: 연속 호출 중 마지막만 실행
+function debounce(fn, delay) {
+    let timer;
+    return function(...args) {
+        clearTimeout(timer);
+        timer = setTimeout(() => fn(...args), delay);
+    };
+}
+
+// 쓰로틀: 지정 시간 내 최대 1번 실행
+function throttle(fn, interval) {
+    let last = 0;
+    return function(...args) {
+        const now = Date.now();
+        if (now - last >= interval) { last = now; return fn(...args); }
+    };
+}
+
+// 메모이제이션: 결과 캐싱
+function memoize(fn) {
+    const cache = new Map();
+    return function(...args) {
+        const key = JSON.stringify(args);
+        if (cache.has(key)) {
+            console.log('캐시 히트:', key);
+            return cache.get(key);
+        }
+        const result = fn(...args);
+        cache.set(key, result);
+        return result;
+    };
+}
+
+// 피보나치 메모이제이션
+const fib = memoize(n => n <= 1 ? n : fib(n-1) + fib(n-2));
+console.log('fib(10):', fib(10));  // 55
+console.log('fib(10):', fib(10));  // 캐시 히트
+console.log('fib(15):', fib(15));  // 610
+
+// 커링
+const multiply = a => b => a * b;
+const triple = multiply(3);
+console.log([1,2,3,4,5].map(triple)); // [3,6,9,12,15]</pre>
+        <button class="run-btn" onclick="run('c3','o3')">▶ 실행</button>
+        <div class="output" id="o3"></div>
+    </div>
+</div>
+
+<script>
+function run(codeId, outId) {
+    const code = document.getElementById(codeId).textContent;
+    const out  = document.getElementById(outId);
+    const logs = [];
+    const orig = console.log;
+    console.log = (...a) => { logs.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')); orig(...a); };
+    try { eval(code); out.style.color='#a6e3a1'; out.textContent=logs.join('\n')||'(출력없음)'; }
+    catch(e) { out.style.color='#f38ba8'; out.textContent='오류: '+e.message; }
+    console.log = orig;
+}
+</script>
+</body>
+</html>

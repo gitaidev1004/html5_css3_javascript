@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.3 목록과 링크</title>
+</head>
+<body>
+
+  <!-- 기본 비순서 목록 -->
+  <ul>
+    <li>HTML --- 구조를 담당합니다.</li>
+    <li>CSS --- 스타일을 담당합니다.</li>
+    <li>JavaScript --- 동작을 담당합니다.</li>
+  </ul>
+
+  <!-- 중첩 목록 (nested list) -->
+  <ul>
+    <li>프론트엔드 기술
+      <ul>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript (ES2022+)</li>
+        <li>프레임워크
+          <ul>
+            <li>React</li>
+            <li>Vue.js</li>
+            <li>Angular</li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>백엔드 기술
+      <ul>
+        <li>Node.js</li>
+        <li>Python (Django, Flask)</li>
+        <li>Java (Spring)</li>
+      </ul>
+    </li>
+  </ul>
+
+  <!-- CSS로 글머리 기호 변경 -->
+  <ul style="list-style-type: square;"> <!-- 사각형 -->
+    <li>square 형태의 글머리 기호</li>
+  </ul>
+
+  <ul style="list-style-type: none;"> <!-- 글머리 기호 제거 (nav 메뉴 등) -->
+    <li>글머리 기호 없는 목록</li>
+  </ul>
+
+  <!-- 기본 순서 목록 -->
+  <ol>
+    <li>HTML 기초 학습</li>
+    <li>CSS 스타일링 학습</li>
+    <li>JavaScript 기초 학습</li>
+    <li>실전 프로젝트 제작</li>
+    <li>GitHub Pages에 배포</li>
+  </ol>
+
+  <!-- 알파벳 순서, 5번부터 시작 -->
+  <ol type="A" start="5">
+    <li>E번 항목</li> <!-- E -->
+    <li>F번 항목</li> <!-- F -->
+    <li>G번 항목</li> <!-- G -->
+  </ol>
+
+  <!-- 내림차순 로마자 번호 -->
+  <ol type="I" reversed>
+    <li>첫 번째 항목</li> <!-- III -->
+    <li>두 번째 항목</li> <!-- II -->
+    <li>세 번째 항목</li> <!-- I -->
+  </ol>
+
+  <!-- 특정 li에 value로 번호 강제 지정 -->
+  <ol>
+    <li>1번 항목</li>
+    <li>2번 항목</li>
+    <li value="10">이 항목은 10번</li> <!-- 10부터 재시작 -->
+    <li>11번 항목</li>
+  </ol>
+
+  <!-- 기본 정의 목록 -->
+  <dl>
+    <dt>HTML</dt>
+    <dd>HyperText Markup Language의 약자로, 웹 페이지의 구조를 정의합니다.</dd>
+    <dt>CSS</dt>
+    <dd>Cascading Style Sheets의 약자로, 웹 페이지의 시각적 스타일을 지정합니다.</dd>
+    <dt>JavaScript</dt>
+    <dd>웹 페이지에 동적인 기능을 추가하는 프로그래밍 언어입니다.</dd>
+    <dd>브라우저 내장 엔진(V8, SpiderMonkey 등)으로 실행됩니다.</dd>
+  </dl>
+
+  <!-- 여러 dt가 하나의 dd 공유 -->
+  <dl>
+    <dt>WWW</dt>
+    <dt>Web</dt>
+    <dt>월드와이드웹</dt>
+    <dd>인터넷에서 하이퍼텍스트 문서를 공유하는 시스템입니다.</dd>
+  </dl>
+
+  <!-- 1. 절대 경로 외부 링크 -->
+  <a href="https://www.google.com">구글로 이동</a>
+
+  <!-- 2. 새 탭에서 열기 + 보안 속성 (noopener 필수) -->
+  <a href="https://www.naver.com" target="_blank" rel="noopener noreferrer">
+    네이버 (새 탭에서 열기)
+  </a>
+
+  <!-- 3. 상대 경로 내부 링크 -->
+  <a href="./about.html">소개 페이지</a>
+  <a href="../index.html">상위 폴더 메인 페이지</a>
+
+  <!-- 4. 같은 페이지 내 특정 위치로 이동 (앵커 링크) -->
+  <a href="#section-2">2절로 이동</a>
+  ...
+  <h2 id="section-2">2절 내용</h2> <!-- id가 목적지 -->
+
+  <!-- 5. 이메일 링크 (mailto:) -->
+  <a href="mailto:contact@example.com?subject=문의&body=안녕하세요">
+    이메일 보내기
+  </a>
+
+  <!-- 6. 전화 링크 (tel:) - 모바일에서 바로 전화 연결 -->
+  <a href="tel:+82-10-1234-5678">010-1234-5678</a>
+
+  <!-- 7. 파일 다운로드 -->
+  <a href="./files/report.pdf" download="2024_연간보고서.pdf">
+    보고서 다운로드 (PDF)
+  </a>
+
+  <!-- 8. 빈 링크 (JavaScript 이벤트용, href="#" 대신 권장) -->
+  <a href="javascript:void(0)" id="open-modal">모달 열기</a>
+
+  <!-- 9. 블록 요소를 감싸는 링크 (HTML5 허용) -->
+  <a href="./article.html">
+    <h3>HTML5 새 기능 소개</h3>
+    <p>HTML5에서 추가된 시맨틱 태그들을 알아봅니다.</p>
+  </a>
+
+</body>
+</html>

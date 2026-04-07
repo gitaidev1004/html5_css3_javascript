@@ -1,0 +1,107 @@
+<!-- 재사용 가능한 SVG 아이콘 시스템 -->
+<svg style="display:none">
+<defs>
+<!-- 홈 아이콘 정의 -->
+<symbol id="icon-home" viewBox="0 0 24 24">
+<path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+</symbol>
+<!-- 사용자 아이콘 -->
+<symbol id="icon-user" viewBox="0 0 24 24">
+<path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4
+7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6
+1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+</symbol>
+</defs>
+</svg>
+
+<!-- 아이콘 사용: <use href> 방식 -->
+<button>
+<svg width="24" height="24" aria-hidden="true" focusable="false">
+<use href="#icon-home"/>
+</svg>
+홈으로
+</button>
+
+<!-- SVG 막대 차트 예제 -->
+<svg id="barChart" width="500" height="300" viewBox="0 0 500 300">
+<!-- 배경 가이드 라인 -->
+<line x1="60" y1="20" x2="60" y2="250" stroke="#ccc"/>
+<line x1="60" y1="250" x2="480" y2="250" stroke="#ccc"/>
+
+<!-- 막대 데이터 -->
+<g class="bars">
+<rect class="bar" x="80"  y="80"  width="60" height="170"
+fill="#3498db" data-value="170"/>
+<rect class="bar" x="180" y="50"  width="60" height="200"
+fill="#e74c3c" data-value="200"/>
+<rect class="bar" x="280" y="110" width="60" height="140"
+fill="#27ae60" data-value="140"/>
+<rect class="bar" x="380" y="130" width="60" height="120"
+fill="#f39c12" data-value="120"/>
+</g>
+
+<!-- 레이블 -->
+<text x="110" y="270" text-anchor="middle" font-size="12">1월</text>
+<text x="210" y="270" text-anchor="middle" font-size="12">2월</text>
+<text x="310" y="270" text-anchor="middle" font-size="12">3월</text>
+<text x="410" y="270" text-anchor="middle" font-size="12">4월</text>
+</svg>
+
+<!-- CSS로 SVG 스타일링 -->
+<style>
+.bar {
+transition: opacity 0.3s ease;
+cursor: pointer;
+}
+.bar:hover { opacity: 0.7; }
+
+/* CSS 키프레임 SVG 애니메이션 */
+@keyframes spin {
+from { transform: rotate(0deg); }
+to   { transform: rotate(360deg); }
+}
+@keyframes pulse {
+0%, 100% { transform: scale(1); }
+50%       { transform: scale(1.1); }
+}
+#spinner { animation: spin 2s linear infinite;
+transform-origin: center; }
+#heartbeat { animation: pulse 1s ease-in-out infinite; }
+</style>
+
+<!-- 회전 로딩 스피너 SVG -->
+<svg width="60" height="60" viewBox="0 0 60 60">
+<circle id="spinner"
+cx="30" cy="30" r="24"
+fill="none" stroke="#3498db" stroke-width="5"
+stroke-dasharray="100 50"/>
+</svg>
+
+<!-- JavaScript로 SVG DOM 조작 -->
+<script>
+// SVG 요소 색상 동적 변경
+const bars = document.querySelectorAll('.bar');
+bars.forEach(bar => {
+bar.addEventListener('mouseenter', function() {
+this.style.filter = 'brightness(1.2)';
+});
+bar.addEventListener('mouseleave', function() {
+this.style.filter = '';
+});
+bar.addEventListener('click', function() {
+const val = this.dataset.value;
+alert(`선택한 값: ${val}`);
+});
+});
+
+// SVG 요소를 JavaScript로 동적 생성
+const svg = document.getElementById('barChart');
+const ns  = 'http://www.w3.org/2000/svg';
+
+const circle = document.createElementNS(ns, 'circle');
+circle.setAttribute('cx', '250');
+circle.setAttribute('cy', '150');
+circle.setAttribute('r',  '20');
+circle.setAttribute('fill', '#9b59b6');
+svg.appendChild(circle);
+</script>
